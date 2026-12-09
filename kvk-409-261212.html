@@ -1,0 +1,209 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta property="og:title" content="Kingdom War 410 vs 409"><meta property="og:description" content="Top-20 players per kingdom by top-squad might - 410 vs 409 matchup briefing."><meta property="og:type" content="website"><style>body{margin:0}</style></head><body><title>Kingdom War 410 vs 409</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* layout concept: single-column war briefing — KPI row, one depth chart, two data tables, scouting notes */
+:root{
+  --bg:#fcfcfb; --surface:#f4f4f1; --ink:#0b0b0b; --ink-2:#52514e; --ink-3:#898781;
+  --line:#e0dfd9; --c410:#2a78d6; --c409:#eb6834;
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1a19; --surface:#232322; --ink:#ffffff; --ink-2:#c3c2b7; --ink-3:#898781;
+    --line:#34332f; --c410:#3987e5; --c409:#d96a28; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1a19; --surface:#232322; --ink:#ffffff; --ink-2:#c3c2b7; --ink-3:#898781;
+  --line:#34332f; --c410:#3987e5; --c409:#d96a28; color-scheme:dark;
+}
+body{background:var(--bg); color:var(--ink); font-family:var(--font-body);
+  font-size:19px; line-height:1.55; margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));}
+.page{max-width:1120px; margin:0 auto; padding-block:12px 56px;}
+.eyebrow{font-size:16px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-2); margin:26px 0 6px;}
+h1{font-family:var(--font-head); font-size:40px; font-weight:700; line-height:1.1;
+  margin:0 0 10px; letter-spacing:-.01em;}
+h1 .vs{color:var(--ink-3); font-weight:500;}
+.sub{font-size:20px; color:var(--ink-2); max-width:64ch; margin:0 0 8px;}
+.stamp{font-size:16px; color:var(--ink-3);}
+section{margin-top:44px;}
+h2{font-family:var(--font-head); font-size:22px; font-weight:700; margin:0 0 4px;
+  display:flex; align-items:center; gap:10px;}
+h2 .swatch{width:12px; height:12px; border-radius:3px; flex:none;}
+h3{font-family:var(--font-head); font-size:20px; font-weight:600; margin:26px 0 8px;}
+.lead{font-size:19px; color:var(--ink-2); margin:0 0 16px;}
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:20px;}
+.tile{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px;}
+.tile .lab{font-size:16px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2);}
+.tile .val{font-family:var(--font-head); font-size:30px; font-weight:700; margin:6px 0 2px;
+  font-variant-numeric:tabular-nums; letter-spacing:-.01em;}
+.tile .det{font-size:16px; color:var(--ink-2);}
+.chartwrap{position:relative; margin-top:12px;}
+.grid{stroke:var(--line); stroke-width:1;}
+.tick{font-size:16px; fill:var(--ink-2); font-family:var(--font-body);}
+.axlab{font-size:16px; fill:var(--ink-3); font-family:var(--font-body);}
+.endlab{font-size:18px; font-weight:600; fill:var(--ink); font-family:var(--font-body);}
+.dot{stroke:var(--bg); stroke-width:2;}
+.d410{fill:var(--c410);} .d409{fill:var(--c409);}
+.xhair{stroke:var(--ink-3); stroke-width:1; stroke-dasharray:3 3;}
+#tip{position:absolute; pointer-events:none; background:var(--bg); border:1px solid var(--line);
+  border-radius:8px; padding:10px 12px; font-size:16px; line-height:1.45; min-width:210px;
+  box-shadow:0 4px 14px rgba(0,0,0,.14); display:none; z-index:5;}
+#tip .tr{color:var(--ink-2);}
+#tip b{font-variant-numeric:tabular-nums;}
+#tip .row{display:flex; align-items:center; gap:8px; margin-top:2px;}
+#tip .row .sw{width:9px; height:9px; border-radius:50%; flex:none;}
+.tablewrap{overflow-x:auto; margin-top:12px;}
+table.squads{border-collapse:collapse; width:100%; min-width:640px; font-variant-numeric:tabular-nums;}
+table.squads th{font-size:16px; font-weight:600; text-transform:uppercase; letter-spacing:.07em;
+  color:var(--ink-2); text-align:left; padding:8px 10px; border-bottom:2px solid var(--line);}
+table.squads th.num, table.squads td.num{text-align:right;}
+table.squads td{font-size:19px; padding:7px 10px; border-bottom:1px solid var(--line);}
+table.squads td.rank{color:var(--ink-2);}
+table.squads td.player{font-weight:500;}
+table.squads td.tag{color:var(--ink-2); font-size:16px;}
+table.squads td.top-slot{font-weight:600;}
+table.squads td.best{font-weight:700;}
+table.squads td.dim{color:var(--ink-3);}
+table.squads td.num[title="no squad in this slot"]{color:var(--ink-3);}
+.chiprow{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center;}
+.chip{font-size:16px; font-weight:600; border:1px solid var(--line); border-radius:999px;
+  padding:4px 12px; background:var(--surface); font-variant-numeric:tabular-nums;}
+.chip.dim{color:var(--ink-2); font-weight:500;}
+ul.notes{margin:0; padding-left:22px;}
+ul.notes li{margin-bottom:8px;}
+footer{margin-top:52px; border-top:1px solid var(--line); padding-top:16px;
+  font-size:16px; color:var(--ink-3); line-height:1.5;}
+footer b{color:var(--ink-2); font-weight:600;}
+@media (max-width:560px){
+  h1{font-size:32px;}
+  .sub{font-size:19px;}
+}
+</style>
+<div class="page">
+<header>
+  <div class="eyebrow">Kingdom War · Intelligence Brief</div>
+  <h1>410 <span class="vs">vs</span> 409</h1>
+  <p class="sub">The top 20 players of each kingdom, ranked by the might of their strongest squad, with every squad slot for reference. We lead the combined top-20 total by 12.3M (5.1%) and hold 3 of the four strongest squads in the matchup.</p>
+  <p class="stamp">Squad data live-verified from the game Dec 9, 2026 · might in millions</p>
+</header>
+
+<section class="kpis" aria-label="Head-to-head summary">
+  <div class="tile"><div class="lab">Top-20 combined might</div>
+      <div class="val">254M <span class="vs">vs</span> 242M</div>
+      <div class="det">we lead by 12.3M (5.1%)</div></div><div class="tile"><div class="lab">Strongest squad</div>
+      <div class="val">19.11M</div>
+      <div class="det">Nova0ne · their best: X-WOMAN 16.04M</div></div><div class="tile"><div class="lab">First + second squads over 12M</div>
+      <div class="val">13 <span class="vs">vs</span> 10</div>
+      <div class="det">across each kingdom's top 20</div></div><div class="tile"><div class="lab">Third squads over 7M</div>
+      <div class="val">6 <span class="vs">vs</span> 5</div>
+      <div class="det">meaningful third squads, ours vs theirs</div></div>
+</section>
+
+<section>
+  <h2><span class="swatch" style="background:var(--c410)"></span><span class="swatch" style="background:var(--c409)"></span>
+  Top-squad might across the top 20</h2>
+  <p class="lead">Each line is a kingdom's players ordered by their strongest squad. Hover for the matchup at any rank.</p>
+  <div class="chartwrap">
+    <svg viewBox="0 0 1000 430" role="img" aria-label="Top-squad might by rank, servers 410 and 409"
+  style="max-width:100%; height:auto; display:block; font-family:var(--font-body);">
+  <g><line x1="84" y1="378.9" x2="904" y2="378.9" class="grid"/><text x="74" y="383.9" class="tick" text-anchor="end">10M</text><line x1="84" y1="295.2" x2="904" y2="295.2" class="grid"/><text x="74" y="300.2" class="tick" text-anchor="end">12M</text><line x1="84" y1="211.4" x2="904" y2="211.4" class="grid"/><text x="74" y="216.4" class="tick" text-anchor="end">14M</text><line x1="84" y1="127.7" x2="904" y2="127.7" class="grid"/><text x="74" y="132.7" class="tick" text-anchor="end">16M</text><line x1="84" y1="44.0" x2="904" y2="44.0" class="grid"/><text x="74" y="49.0" class="tick" text-anchor="end">18M</text><text x="84.0" y="412" class="tick" text-anchor="middle">1</text><text x="256.6" y="412" class="tick" text-anchor="middle">5</text><text x="472.4" y="412" class="tick" text-anchor="middle">10</text><text x="688.2" y="412" class="tick" text-anchor="middle">15</text><text x="904.0" y="412" class="tick" text-anchor="middle">20</text></g>
+  <line id="xhair" x1="0" y1="26" x2="0" y2="386" class="xhair" visibility="hidden"/>
+  <polyline points="84.0,-2.4 127.2,117.3 170.3,121.4 213.5,206.1 256.6,232.1 299.8,243.1 342.9,247.5 386.1,256.4 429.3,256.8 472.4,277.9 515.6,280.0 558.7,286.3 601.9,306.3 645.1,343.6 688.2,344.8 731.4,350.0 774.5,350.4 817.7,351.6 860.8,365.2 904.0,370.6" fill="none" stroke="var(--c410)" stroke-width="2.5"/>
+  <polyline points="84.0,126.2 127.2,153.6 170.3,180.1 213.5,203.4 256.6,215.5 299.8,219.1 342.9,220.1 386.1,262.6 429.3,262.8 472.4,316.0 515.6,329.1 558.7,353.4 601.9,358.0 645.1,361.4 688.2,372.2 731.4,375.4 774.5,375.4 817.7,375.8 860.8,378.7 904.0,380.9" fill="none" stroke="var(--c409)" stroke-width="2.5"/>
+  <g><circle cx="84.0" cy="-2.4" r="4" class="dot d410" data-rank="0"/><circle cx="127.2" cy="117.3" r="4" class="dot d410" data-rank="1"/><circle cx="170.3" cy="121.4" r="4" class="dot d410" data-rank="2"/><circle cx="213.5" cy="206.1" r="4" class="dot d410" data-rank="3"/><circle cx="256.6" cy="232.1" r="4" class="dot d410" data-rank="4"/><circle cx="299.8" cy="243.1" r="4" class="dot d410" data-rank="5"/><circle cx="342.9" cy="247.5" r="4" class="dot d410" data-rank="6"/><circle cx="386.1" cy="256.4" r="4" class="dot d410" data-rank="7"/><circle cx="429.3" cy="256.8" r="4" class="dot d410" data-rank="8"/><circle cx="472.4" cy="277.9" r="4" class="dot d410" data-rank="9"/><circle cx="515.6" cy="280.0" r="4" class="dot d410" data-rank="10"/><circle cx="558.7" cy="286.3" r="4" class="dot d410" data-rank="11"/><circle cx="601.9" cy="306.3" r="4" class="dot d410" data-rank="12"/><circle cx="645.1" cy="343.6" r="4" class="dot d410" data-rank="13"/><circle cx="688.2" cy="344.8" r="4" class="dot d410" data-rank="14"/><circle cx="731.4" cy="350.0" r="4" class="dot d410" data-rank="15"/><circle cx="774.5" cy="350.4" r="4" class="dot d410" data-rank="16"/><circle cx="817.7" cy="351.6" r="4" class="dot d410" data-rank="17"/><circle cx="860.8" cy="365.2" r="4" class="dot d410" data-rank="18"/><circle cx="904.0" cy="370.6" r="4" class="dot d410" data-rank="19"/></g>
+  <g><circle cx="84.0" cy="126.2" r="4" class="dot d409" data-rank="0"/><circle cx="127.2" cy="153.6" r="4" class="dot d409" data-rank="1"/><circle cx="170.3" cy="180.1" r="4" class="dot d409" data-rank="2"/><circle cx="213.5" cy="203.4" r="4" class="dot d409" data-rank="3"/><circle cx="256.6" cy="215.5" r="4" class="dot d409" data-rank="4"/><circle cx="299.8" cy="219.1" r="4" class="dot d409" data-rank="5"/><circle cx="342.9" cy="220.1" r="4" class="dot d409" data-rank="6"/><circle cx="386.1" cy="262.6" r="4" class="dot d409" data-rank="7"/><circle cx="429.3" cy="262.8" r="4" class="dot d409" data-rank="8"/><circle cx="472.4" cy="316.0" r="4" class="dot d409" data-rank="9"/><circle cx="515.6" cy="329.1" r="4" class="dot d409" data-rank="10"/><circle cx="558.7" cy="353.4" r="4" class="dot d409" data-rank="11"/><circle cx="601.9" cy="358.0" r="4" class="dot d409" data-rank="12"/><circle cx="645.1" cy="361.4" r="4" class="dot d409" data-rank="13"/><circle cx="688.2" cy="372.2" r="4" class="dot d409" data-rank="14"/><circle cx="731.4" cy="375.4" r="4" class="dot d409" data-rank="15"/><circle cx="774.5" cy="375.4" r="4" class="dot d409" data-rank="16"/><circle cx="817.7" cy="375.8" r="4" class="dot d409" data-rank="17"/><circle cx="860.8" cy="378.7" r="4" class="dot d409" data-rank="18"/><circle cx="904.0" cy="380.9" r="4" class="dot d409" data-rank="19"/></g>
+  <circle cx="916" cy="362.7" r="5" fill="var(--c410)"/><text x="928" y="367.7" class="endlab">410</text><circle cx="916" cy="388.7" r="5" fill="var(--c409)"/><text x="928" y="393.7" class="endlab">409</text>
+  <text x="494" y="424" class="axlab" text-anchor="middle">rank by top-squad might</text>
+  <rect id="hoverzone" x="84" y="26" width="820" height="360" fill="transparent"/>
+</svg>
+    <div id="tip"></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="swatch" style="background:var(--c410)"></span>Server 410 — our top 20</h2>
+  <p class="lead">Ranked by top-squad might. Bold marks the strongest slot; third squads count only above 7M; fourth squads are muted.</p>
+  <div class="tablewrap"><table class="squads t410"><thead><tr><th class="num">#</th><th>Player</th><th>Tag</th><th class="num">S1</th><th class="num">S2</th><th class="num">S3</th><th class="num">S4</th><th class="num">Top</th></tr></thead><tbody><tr><td class="num rank">1</td><td class="player">Nova0ne</td><td class="tag">RIOT</td><td class="num top-slot" title="19,108,713">19.11M</td><td class="num" title="14,128,523">14.13M</td><td class="num" title="12,910,093">12.91M</td><td class="num dim" title="11,090,574">11.09M</td><td class="num best" title="19,108,713">19.11M</td></tr><tr><td class="num rank">2</td><td class="player">Jneils</td><td class="tag">RIOT</td><td class="num top-slot" title="16,248,152">16.25M</td><td class="num" title="9,105,095">9.11M</td><td class="num dim" title="6,489,192">6.49M</td><td class="num dim" title="12,551,026">12.55M</td><td class="num best" title="16,248,152">16.25M</td></tr><tr><td class="num rank">3</td><td class="player">Ѧlpha</td><td class="tag">HELL</td><td class="num top-slot" title="16,149,894">16.15M</td><td class="num" title="9,714,929">9.71M</td><td class="num" title="8,457,370">8.46M</td><td class="num dim" title="11,541,289">11.54M</td><td class="num best" title="16,149,894">16.15M</td></tr><tr><td class="num rank">4</td><td class="player">Bratty-Tali</td><td class="tag">RIOT</td><td class="num top-slot" title="14,128,580">14.13M</td><td class="num" title="7,812,615">7.81M</td><td class="num dim" title="6,648,742">6.65M</td><td class="num dim" title="9,831,275">9.83M</td><td class="num best" title="14,128,580">14.13M</td></tr><tr><td class="num rank">5</td><td class="player">uncleShark</td><td class="tag">HELL</td><td class="num top-slot" title="13,507,107">13.51M</td><td class="num" title="8,995,052">9.00M</td><td class="num dim" title="5,970,118">5.97M</td><td class="num dim" title="6,602,449">6.60M</td><td class="num best" title="13,507,107">13.51M</td></tr><tr><td class="num rank">6</td><td class="player">OracleMouse</td><td class="tag">RIOT</td><td class="num top-slot" title="13,243,564">13.24M</td><td class="num" title="7,731,791">7.73M</td><td class="num" title="7,312,212">7.31M</td><td class="num dim" title="6,305,017">6.31M</td><td class="num best" title="13,243,564">13.24M</td></tr><tr><td class="num rank">7</td><td class="player">crac38</td><td class="tag">HELL</td><td class="num top-slot" title="13,138,750">13.14M</td><td class="num" title="9,277,968">9.28M</td><td class="num" title="7,265,581">7.27M</td><td class="num dim" title="5,939,948">5.94M</td><td class="num best" title="13,138,750">13.14M</td></tr><tr><td class="num rank">8</td><td class="player">BoloBoy</td><td class="tag">RIOT</td><td class="num top-slot" title="12,925,998">12.93M</td><td class="num" title="9,661,436">9.66M</td><td class="num dim" title="6,985,739">6.99M</td><td class="num dim" title="6,157,108">6.16M</td><td class="num best" title="12,925,998">12.93M</td></tr><tr><td class="num rank">9</td><td class="player">CatWhoWalksAlone</td><td class="tag">DGT</td><td class="num top-slot" title="12,916,018">12.92M</td><td class="num" title="10,283,163">10.28M</td><td class="num" title="8,592,320">8.59M</td><td class="num dim" title="7,681,929">7.68M</td><td class="num best" title="12,916,018">12.92M</td></tr><tr><td class="num rank">10</td><td class="player">K4J7</td><td class="tag">HELL</td><td class="num top-slot" title="12,411,234">12.41M</td><td class="num" title="6,339,508">6.34M</td><td class="num dim" title="5,404,923">5.40M</td><td class="num dim" title="7,547,998">7.55M</td><td class="num best" title="12,411,234">12.41M</td></tr><tr><td class="num rank">11</td><td class="player">ㅤArtㅤ</td><td class="tag">Catz</td><td class="num top-slot" title="12,362,272">12.36M</td><td class="num" title="9,818,919">9.82M</td><td class="num" title="8,333,121">8.33M</td><td class="num dim" title="7,492,554">7.49M</td><td class="num best" title="12,362,272">12.36M</td></tr><tr><td class="num rank">12</td><td class="player">SpyMaster</td><td class="tag">HELL</td><td class="num top-slot" title="12,212,514">12.21M</td><td class="num" title="6,040,871">6.04M</td><td class="num dim" title="5,588,559">5.59M</td><td class="num dim" title="8,198,721">8.20M</td><td class="num best" title="12,212,514">12.21M</td></tr><tr><td class="num rank">13</td><td class="player">Prеаchеr</td><td class="tag">LaF</td><td class="num top-slot" title="11,733,623">11.73M</td><td class="num" title="6,879,323">6.88M</td><td class="num dim" title="6,260,177">6.26M</td><td class="num dim" title="no squad in this slot">—</td><td class="num best" title="11,733,623">11.73M</td></tr><tr><td class="num rank">14</td><td class="player">Gеminus</td><td class="tag">HELL</td><td class="num top-slot" title="10,842,223">10.84M</td><td class="num" title="4,686,008">4.69M</td><td class="num dim" title="5,749,320">5.75M</td><td class="num dim" title="5,210,734">5.21M</td><td class="num best" title="10,842,223">10.84M</td></tr><tr><td class="num rank">15</td><td class="player">TwistedDreamer</td><td class="tag">ZERO</td><td class="num top-slot" title="10,814,719">10.81M</td><td class="num" title="7,991,415">7.99M</td><td class="num dim" title="5,805,898">5.81M</td><td class="num dim" title="4,961,683">4.96M</td><td class="num best" title="10,814,719">10.81M</td></tr><tr><td class="num rank">16</td><td class="player">PunchyPuff</td><td class="tag">AG1</td><td class="num top-slot" title="10,688,836">10.69M</td><td class="num" title="7,265,452">7.27M</td><td class="num dim" title="6,167,260">6.17M</td><td class="num dim" title="5,727,121">5.73M</td><td class="num best" title="10,688,836">10.69M</td></tr><tr><td class="num rank">17</td><td class="player">Alagon</td><td class="tag">ZERO</td><td class="num top-slot" title="10,680,583">10.68M</td><td class="num" title="7,036,740">7.04M</td><td class="num dim" title="6,100,858">6.10M</td><td class="num dim" title="5,508,889">5.51M</td><td class="num best" title="10,680,583">10.68M</td></tr><tr><td class="num rank">18</td><td class="player">ItBurnsWhenIShit</td><td class="tag">RIOT</td><td class="num top-slot" title="10,650,899">10.65M</td><td class="num" title="7,178,202">7.18M</td><td class="num dim" title="6,940,149">6.94M</td><td class="num dim" title="5,851,212">5.85M</td><td class="num best" title="10,650,899">10.65M</td></tr><tr><td class="num rank">19</td><td class="player">StepSisterChew</td><td class="tag">RIOT</td><td class="num top-slot" title="10,326,252">10.33M</td><td class="num" title="4,957,784">4.96M</td><td class="num dim" title="4,413,602">4.41M</td><td class="num dim" title="5,930,789">5.93M</td><td class="num best" title="10,326,252">10.33M</td></tr><tr><td class="num rank">20</td><td class="player">KenzieBaby</td><td class="tag">RIOT</td><td class="num top-slot" title="10,197,177">10.20M</td><td class="num" title="5,656,748">5.66M</td><td class="num dim" title="4,812,903">4.81M</td><td class="num dim" title="4,310,275">4.31M</td><td class="num best" title="10,197,177">10.20M</td></tr></tbody></table></div>
+  <div class="chiprow"><span class="chip">RIOT&nbsp;×8</span> <span class="chip">HELL&nbsp;×6</span> <span class="chip">ZERO&nbsp;×2</span> <span class="chip dim">4 alliances&nbsp;×1</span></div>
+</section>
+
+<section>
+  <h2><span class="swatch" style="background:var(--c409)"></span>Server 409 — opposition top 20</h2>
+  <p class="lead">Same treatment: third squads count only above 7M, fourth squads muted.</p>
+  <div class="tablewrap"><table class="squads t409"><thead><tr><th class="num">#</th><th>Player</th><th>Tag</th><th class="num">S1</th><th class="num">S2</th><th class="num">S3</th><th class="num">S4</th><th class="num">Top</th></tr></thead><tbody><tr><td class="num rank">1</td><td class="player">X-WOMAN</td><td class="tag">IMPA</td><td class="num top-slot" title="16,035,790">16.04M</td><td class="num" title="12,140,660">12.14M</td><td class="num" title="10,452,216">10.45M</td><td class="num dim" title="8,810,148">8.81M</td><td class="num best" title="16,035,790">16.04M</td></tr><tr><td class="num rank">2</td><td class="player">PrincessaLeya</td><td class="tag">IMPA</td><td class="num top-slot" title="15,381,245">15.38M</td><td class="num" title="11,733,824">11.73M</td><td class="num" title="11,396,127">11.40M</td><td class="num dim" title="5,946,906">5.95M</td><td class="num best" title="15,381,245">15.38M</td></tr><tr><td class="num rank">3</td><td class="player">godrIc</td><td class="tag">FAFO</td><td class="num top-slot" title="14,749,175">14.75M</td><td class="num" title="10,551,224">10.55M</td><td class="num" title="8,709,628">8.71M</td><td class="num dim" title="7,536,291">7.54M</td><td class="num best" title="14,749,175">14.75M</td></tr><tr><td class="num rank">4</td><td class="player">〇</td><td class="tag">AllW</td><td class="num top-slot" title="14,191,199">14.19M</td><td class="num" title="10,611,060">10.61M</td><td class="num dim" title="6,686,595">6.69M</td><td class="num dim" title="1,694,223">1.69M</td><td class="num best" title="14,191,199">14.19M</td></tr><tr><td class="num rank">5</td><td class="player">KatiekitkatAZ</td><td class="tag">FAFO</td><td class="num top-slot" title="13,902,695">13.90M</td><td class="num" title="8,691,147">8.69M</td><td class="num" title="7,698,353">7.70M</td><td class="num dim" title="11,563,605">11.56M</td><td class="num best" title="13,902,695">13.90M</td></tr><tr><td class="num rank">6</td><td class="player">Kerrıgan</td><td class="tag">FAFO</td><td class="num top-slot" title="13,817,823">13.82M</td><td class="num" title="6,306,123">6.31M</td><td class="num" title="7,435,801">7.44M</td><td class="num dim" title="8,378,213">8.38M</td><td class="num best" title="13,817,823">13.82M</td></tr><tr><td class="num rank">7</td><td class="player">DamDan2</td><td class="tag">FAFO</td><td class="num top-slot" title="13,794,296">13.79M</td><td class="num" title="7,635,197">7.64M</td><td class="num dim" title="6,808,516">6.81M</td><td class="num dim" title="9,983,796">9.98M</td><td class="num best" title="13,794,296">13.79M</td></tr><tr><td class="num rank">8</td><td class="player">ぺぇさん</td><td class="tag">404</td><td class="num top-slot" title="12,777,796">12.78M</td><td class="num" title="9,490,024">9.49M</td><td class="num dim" title="6,574,349">6.57M</td><td class="num dim" title="5,514,050">5.51M</td><td class="num best" title="12,777,796">12.78M</td></tr><tr><td class="num rank">9</td><td class="player">xGODxFREEx</td><td class="tag">FAFO</td><td class="num top-slot" title="12,773,579">12.77M</td><td class="num" title="8,142,824">8.14M</td><td class="num dim" title="6,104,503">6.10M</td><td class="num dim" title="4,938,080">4.94M</td><td class="num best" title="12,773,579">12.77M</td></tr><tr><td class="num rank">10</td><td class="player">●●Yura●●</td><td class="tag">WINN</td><td class="num top-slot" title="11,501,326">11.50M</td><td class="num" title="7,582,922">7.58M</td><td class="num dim" title="6,109,832">6.11M</td><td class="num dim" title="no squad in this slot">—</td><td class="num best" title="11,501,326">11.50M</td></tr><tr><td class="num rank">11</td><td class="player">Raël</td><td class="tag">FAFO</td><td class="num top-slot" title="11,190,420">11.19M</td><td class="num" title="7,178,013">7.18M</td><td class="num dim" title="5,459,408">5.46M</td><td class="num dim" title="4,147,752">4.15M</td><td class="num best" title="11,190,420">11.19M</td></tr><tr><td class="num rank">12</td><td class="player">OmenKhb</td><td class="tag">NFB</td><td class="num top-slot" title="10,608,980">10.61M</td><td class="num" title="5,236,962">5.24M</td><td class="num dim" title="5,051,234">5.05M</td><td class="num dim" title="4,325,659">4.33M</td><td class="num best" title="10,608,980">10.61M</td></tr><tr><td class="num rank">13</td><td class="player">lord-blödwolf</td><td class="tag">RVN</td><td class="num top-slot" title="10,499,885">10.50M</td><td class="num" title="7,603,975">7.60M</td><td class="num dim" title="6,597,101">6.60M</td><td class="num dim" title="no squad in this slot">—</td><td class="num best" title="10,499,885">10.50M</td></tr><tr><td class="num rank">14</td><td class="player">YoAsakuraa</td><td class="tag">des</td><td class="num top-slot" title="10,416,970">10.42M</td><td class="num" title="4,558,776">4.56M</td><td class="num dim" title="4,660,720">4.66M</td><td class="num dim" title="7,096,908">7.10M</td><td class="num best" title="10,416,970">10.42M</td></tr><tr><td class="num rank">15</td><td class="player">●AngryLis●</td><td class="tag">IMPA</td><td class="num top-slot" title="10,158,846">10.16M</td><td class="num" title="5,066,759">5.07M</td><td class="num dim" title="4,654,421">4.65M</td><td class="num dim" title="5,219,110">5.22M</td><td class="num best" title="10,158,846">10.16M</td></tr><tr><td class="num rank">16</td><td class="player">ConfusedPigeon</td><td class="tag">FAFO</td><td class="num top-slot" title="10,083,678">10.08M</td><td class="num" title="6,853,902">6.85M</td><td class="num dim" title="6,021,461">6.02M</td><td class="num dim" title="no squad in this slot">—</td><td class="num best" title="10,083,678">10.08M</td></tr><tr><td class="num rank">17</td><td class="player">B4TM4N781</td><td class="tag">WINN</td><td class="num top-slot" title="10,082,462">10.08M</td><td class="num" title="7,023,387">7.02M</td><td class="num dim" title="5,835,502">5.84M</td><td class="num dim" title="no squad in this slot">—</td><td class="num best" title="10,082,462">10.08M</td></tr><tr><td class="num rank">18</td><td class="player">Killazilla</td><td class="tag">FAFO</td><td class="num top-slot" title="10,074,762">10.07M</td><td class="num" title="6,698,773">6.70M</td><td class="num dim" title="4,863,809">4.86M</td><td class="num dim" title="5,031,146">5.03M</td><td class="num best" title="10,074,762">10.07M</td></tr><tr><td class="num rank">19</td><td class="player">AlexNoo</td><td class="tag">FAFO</td><td class="num top-slot" title="10,003,453">10.00M</td><td class="num" title="6,563,146">6.56M</td><td class="num dim" title="6,348,822">6.35M</td><td class="num dim" title="7,328,194">7.33M</td><td class="num best" title="10,003,453">10.00M</td></tr><tr><td class="num rank">20</td><td class="player">●AngryELIS●</td><td class="tag">IMPA</td><td class="num top-slot" title="9,952,867">9.95M</td><td class="num" title="6,355,716">6.36M</td><td class="num dim" title="4,920,037">4.92M</td><td class="num dim" title="4,544,942">4.54M</td><td class="num best" title="9,952,867">9.95M</td></tr></tbody></table></div>
+  <div class="chiprow"><span class="chip">FAFO&nbsp;×9</span> <span class="chip">IMPA&nbsp;×4</span> <span class="chip">WINN&nbsp;×2</span> <span class="chip dim">5 alliances&nbsp;×1</span></div>
+</section>
+
+<section>
+  <h2>Scouting notes</h2>
+  
+<h3>Third squads — counted only above 7M</h3>
+<ul class="notes">
+  <li>Their third squads above 7M (5): PrincessaLeya 11.40M · X-WOMAN 10.45M · godrIc 8.71M · KatiekitkatAZ 7.70M · Kerrıgan 7.44M.</li>
+  <li>Our third squads above 7M (6): Nova0ne 12.91M · CatWhoWalksAlone 8.59M · Ѧlpha 8.46M · ㅤArtㅤ 8.33M · OracleMouse 7.31M · crac38 7.27M.</li>
+</ul>
+<h3>Matchup shape</h3>
+<ul class="notes">
+  <li>Their strongest squad is X-WOMAN at 16.04M — below our Nova0ne at 19.11M. We hold 3 of the four strongest squads in the matchup.</li>
+  <li>We lead combined top-20 top-squad might by 12.3M — but the tail is even: their #20 sits 9.95M against our 10.20M.</li>
+  <li>Their top 20 is concentrated in two alliances (FAFO ×9 and IMPA ×4); ours mirrors that (RIOT ×8 and HELL ×6). Their lead alliance will likely carry the bulk of their point defense.</li>
+</ul>
+</section>
+
+<footer>
+  <p><b>Method.</b> Candidate pool: top 100 players per kingdom by total hero might (lastasylum.gg leaderboards, Dec 9). Squad might, slots, compositions and alliance tags via the Last Asylum Tracker API, force-refreshed live for every top-20 player — the live game tags supersede lastasylum.gg's leaderboard tags, which lag. Top-squad might is the strongest slot of the four; an em-dash means that slot holds no squad.</p>
+  <p><b>Squad might.</b> The tracker reports squad strength as “power” — equivalent to in-game squad might. Re-run the pipeline the day before the war for fresh numbers.</p>
+</footer>
+</div>
+<script>
+(function () {
+  var svg = document.querySelector('.chartwrap svg');
+  if (!svg) return;
+  var tip = document.getElementById('tip');
+  var zone = document.getElementById('hoverzone');
+  var xhair = document.getElementById('xhair');
+  var DATA = [{"rank": 1, "p410": "Nova0ne", "v410": 19108713, "p409": "X-WOMAN", "v409": 16035790}, {"rank": 2, "p410": "Jneils", "v410": 16248152, "p409": "PrincessaLeya", "v409": 15381245}, {"rank": 3, "p410": "\u0466lpha", "v410": 16149894, "p409": "godrIc", "v409": 14749175}, {"rank": 4, "p410": "Bratty-Tali", "v410": 14128580, "p409": "\u3007", "v409": 14191199}, {"rank": 5, "p410": "uncleShark", "v410": 13507107, "p409": "KatiekitkatAZ", "v409": 13902695}, {"rank": 6, "p410": "OracleMouse", "v410": 13243564, "p409": "Kerr\u0131gan", "v409": 13817823}, {"rank": 7, "p410": "crac38", "v410": 13138750, "p409": "DamDan2", "v409": 13794296}, {"rank": 8, "p410": "BoloBoy", "v410": 12925998, "p409": "\u307a\u3047\u3055\u3093", "v409": 12777796}, {"rank": 9, "p410": "CatWhoWalksAlone", "v410": 12916018, "p409": "xGODxFREEx", "v409": 12773579}, {"rank": 10, "p410": "K4J7", "v410": 12411234, "p409": "\u25cf\u25cfYura\u25cf\u25cf", "v409": 11501326}, {"rank": 11, "p410": "\u3164Art\u3164", "v410": 12362272, "p409": "Ra\u00ebl", "v409": 11190420}, {"rank": 12, "p410": "SpyMaster", "v410": 12212514, "p409": "OmenKhb", "v409": 10608980}, {"rank": 13, "p410": "Pr\u0435\u0430ch\u0435r", "v410": 11733623, "p409": "lord-bl\u00f6dwolf", "v409": 10499885}, {"rank": 14, "p410": "G\u0435minus", "v410": 10842223, "p409": "YoAsakuraa", "v409": 10416970}, {"rank": 15, "p410": "TwistedDreamer", "v410": 10814719, "p409": "\u25cfAngryLis\u25cf", "v409": 10158846}, {"rank": 16, "p410": "PunchyPuff", "v410": 10688836, "p409": "ConfusedPigeon", "v409": 10083678}, {"rank": 17, "p410": "Alagon", "v410": 10680583, "p409": "B4TM4N781", "v409": 10082462}, {"rank": 18, "p410": "ItBurnsWhenIShit", "v410": 10650899, "p409": "Killazilla", "v409": 10074762}, {"rank": 19, "p410": "StepSisterChew", "v410": 10326252, "p409": "AlexNoo", "v409": 10003453}, {"rank": 20, "p410": "KenzieBaby", "v410": 10197177, "p409": "\u25cfAngryELIS\u25cf", "v409": 9952867}];
+  var PLOT_X = 84, PLOT_W = 820, N = 20;
+  function pt(i) {
+    var dots = svg.querySelectorAll('.d410[data-rank="' + i + '"], .d409[data-rank="' + i + '"]');
+    return dots;
+  }
+  function move(ev) {
+    var rect = svg.getBoundingClientRect();
+    var scale = 1000 / rect.width;
+    var xSvg = (ev.clientX - rect.left) * scale;
+    var i = Math.max(0, Math.min(N - 1, Math.round((xSvg - PLOT_X) / (PLOT_W / (N - 1)))));
+    var d = DATA[i];
+    xhair.setAttribute('x1', PLOT_X + i * (PLOT_W / (N - 1)));
+    xhair.setAttribute('x2', PLOT_X + i * (PLOT_W / (N - 1)));
+    xhair.removeAttribute('visibility');
+    svg.querySelectorAll('.dot.hi').forEach(function (e) { e.classList.remove('hi'); e.setAttribute('r', 4); });
+    pt(i).forEach(function (e) { e.setAttribute('r', 6); e.classList.add('hi'); });
+    tip.innerHTML = '<div class="tr">Rank ' + d.rank + ' by top-squad might</div>'
+      + '<div class="row"><span class="sw" style="background:var(--c410)"></span>410 · ' + d.p410
+      + ' — <b>' + (d.v410 / 1e6).toFixed(2) + 'M</b></div>'
+      + '<div class="row"><span class="sw" style="background:var(--c409)"></span>409 · ' + d.p409
+      + ' — <b>' + (d.v409 / 1e6).toFixed(2) + 'M</b></div>';
+    tip.style.display = 'block';
+    var wrap = svg.parentElement.getBoundingClientRect();
+    var tx = ev.clientX - wrap.left + 16, ty = ev.clientY - wrap.top - 10;
+    if (tx + 230 > wrap.width) tx = ev.clientX - wrap.left - 246;
+    tip.style.left = tx + 'px'; tip.style.top = Math.max(0, ty) + 'px';
+  }
+  function out() {
+    tip.style.display = 'none';
+    xhair.setAttribute('visibility', 'hidden');
+    svg.querySelectorAll('.dot.hi').forEach(function (e) { e.classList.remove('hi'); e.setAttribute('r', 4); });
+  }
+  zone.addEventListener('mousemove', move);
+  zone.addEventListener('mouseleave', out);
+  zone.addEventListener('touchmove', function (ev) { if (ev.touches[0]) move(ev.touches[0]); }, {passive: true});
+  zone.addEventListener('touchend', out);
+})();
+</script>
