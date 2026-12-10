@@ -89,7 +89,7 @@ footer b{color:var(--ink-2); font-weight:600;}
 <section>
   <h2>Method & caveats</h2>
   <ul class="notes">
-    <li>Scan covered every alliance ranked 16+ on server 410 (70 active alliances, ~5,600 members), filtered on roster data: level ≥21, power ≥20M, weekly active ≥200. All 107 survivors got a live profile; 14 cleared the 6.5M top-squad bar.</li>
+    <li>Scan covered every alliance outside the top 15 — ranks 16 through 86 on server 410's power leaderboard (71 alliances, 2,686 roster entries) — filtered on roster data: level ≥21, power ≥20M, weekly active ≥200. All 107 survivors got a live profile; 14 cleared the 6.5M top-squad bar.</li>
     <li>Player power predicts squad might only loosely, so roster filtering is a pre-filter — every number above is from the live profile.</li>
     <li>KvK signal: power drops when troops die. Absence of a drop does not prove absence — an idle player, a sparse observation gap, or quick retraining can hide it. The tracker keeps 40 rolling observations per player (1–2 weeks); this pipeline appends every fetch to a local store, so coverage grows from here.</li>
     <li>Alliance shown is current at profile time; the rank is the alliance's rank on this server's power leaderboard when scanned. Recruiting itself is social, not data.</li>
