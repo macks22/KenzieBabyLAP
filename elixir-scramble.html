@@ -14,9 +14,9 @@
 :root{
   --bg:#fcfcfb; --surface:#f4f4f1; --ink:#0b0b0b; --ink-2:#52514e; --ink-3:#898781;
   --line:#e0dfd9;
-  --wolves:#2a78d6; --bears:#eb6834; --castle:#7c5cd6; --gather:#1f9e63;
+  --wolves:#2a78d6; --bears:#eb6834; --gather:#1f9e63;
   --wolves-tint:rgba(42,120,214,.10); --bears-tint:rgba(235,104,52,.10);
-  --castle-tint:rgba(124,92,214,.10); --gather-tint:rgba(31,158,99,.10);
+  --gather-tint:rgba(31,158,99,.10);
   --font-body:'Inter',system-ui,-apple-system,sans-serif;
   --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
   --radius:10px;
@@ -25,18 +25,18 @@
   :root:not([data-theme="light"]){
     --bg:#1a1a19; --surface:#232322; --ink:#ffffff; --ink-2:#c3c2b7; --ink-3:#898781;
     --line:#34332f;
-    --wolves:#3987e5; --bears:#d96a28; --castle:#8a6fd8; --gather:#28a866;
+    --wolves:#3987e5; --bears:#d96a28; --gather:#28a866;
     --wolves-tint:rgba(57,135,229,.17); --bears-tint:rgba(217,106,40,.17);
-    --castle-tint:rgba(138,111,216,.17); --gather-tint:rgba(40,168,102,.17);
+    --gather-tint:rgba(40,168,102,.17);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#1a1a19; --surface:#232322; --ink:#ffffff; --ink-2:#c3c2b7; --ink-3:#898781;
   --line:#34332f;
-  --wolves:#3987e5; --bears:#d96a28; --castle:#8a6fd8; --gather:#28a866;
+  --wolves:#3987e5; --bears:#d96a28; --gather:#28a866;
   --wolves-tint:rgba(57,135,229,.17); --bears-tint:rgba(217,106,40,.17);
-  --castle-tint:rgba(138,111,216,.17); --gather-tint:rgba(40,168,102,.17);
+  --gather-tint:rgba(40,168,102,.17);
   color-scheme:dark;
 }
 *{box-sizing:border-box;}
@@ -81,30 +81,36 @@ h1{font-family:var(--font-head); font-size:34px; line-height:1.12; letter-spacin
 .small{font-size:16px;}
 /* concepts */
 #concepts{margin-top:6px;}
-.concepts-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
-.concepts-head h2{font-family:var(--font-head); font-size:20px; margin:0;}
-.concept-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px;}
+.concepts-head{margin-bottom:10px;}
+.concepts-head h2{font-family:var(--font-head); font-size:36px; line-height:1.12; letter-spacing:-.01em; margin:0;}
+.concept-row1{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
+.concept-row2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
 .concept{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:12px; display:flex; flex-direction:column; gap:8px; color:var(--c); border-top:3px solid transparent;}
 .concept.active{border-color:var(--c); border-top-color:var(--c); background:var(--tint);}
 .concept-ic{width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:var(--bg); color:var(--c); border:1px solid var(--line);}
+.concept-body{min-width:0;}
 .concept-name{font-family:var(--font-head); font-weight:700; font-size:18px; color:var(--ink); line-height:1.2; margin-bottom:2px;}
 .concept-text{font-size:16px; color:var(--ink-2); line-height:1.35;}
 .concept-chips{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;}
+.concept-row2 .concept{flex-direction:row; align-items:flex-start; gap:12px; padding:14px 16px;}
+.concept-row2 .concept-ic{width:48px; height:48px;}
+.concept-row2 .concept-name{font-size:21px;}
+.concept-row2 .concept-text{font-size:17px;}
 .mini-chip{font-size:13px; font-weight:600; color:var(--ink-2); border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:1px 7px; white-space:nowrap;}
-/* welcome / role picker */
+.pair-branch{position:relative; height:72px; margin:0;}
+.branch-stem{position:absolute; left:calc((100% - 20px) / 6); top:0; height:8px; width:2px; transform:translateX(-50%); background:var(--ink-3);}
+.branch-bar{position:absolute; left:calc((100% - 20px) / 6); right:calc(25% - 2.5px); top:8px; height:2px; background:var(--ink-3);}
+.branch-drop{position:absolute; top:8px; width:2px; height:56px; background:var(--ink-3);}
+.branch-drop.drop-left{left:calc(25% - 2.5px); transform:translateX(-50%);}
+.branch-drop.drop-right{right:calc(25% - 2.5px); transform:translateX(50%);}
+.branch-drop::after{content:""; position:absolute; left:50%; bottom:-2px; transform:translateX(-50%); border-left:6px solid transparent; border-right:6px solid transparent; border-top:8px solid var(--ink-3);}
+.branch-mobile-arrow{display:none;}
+.pair-note{position:absolute; left:calc(25% + 16px); right:calc(25% + 16px); top:16px; margin:0; text-align:center; font-size:17px; line-height:1.35; color:var(--ink-2);}
+.principles-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px;}
+.principles-label{font-family:var(--font-head); font-weight:700; font-size:16px; color:var(--ink-2); margin-right:4px;}
+.principle-chip{display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:600; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:5px 12px; color:var(--ink);}
+.principle-chip .ic{width:15px; height:15px; color:var(--ink-2);}
 .welcome h1{font-size:36px;}
-.pick-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:14px;}
-.pick-card{
-  font:inherit; text-align:left; color:var(--ink); cursor:pointer;
-  border:1px solid var(--line); border-left:5px solid var(--c); border-radius:var(--radius);
-  background:var(--surface); padding:12px 14px; display:flex; flex-direction:column; gap:4px;
-}
-.pick-card:hover{border-color:var(--c); background:var(--tint);}
-.pick-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
-.pick-code{font-family:var(--font-head); font-weight:700; font-size:17px; color:#fff; background:var(--c); border-radius:6px; padding:2px 7px; line-height:1.2;}
-.pick-team{display:inline-flex; align-items:center; gap:5px; font-size:14px; font-weight:600; color:var(--c);}
-.pick-team .ic{width:15px; height:15px;}
-.pick-title{font-family:var(--font-head); font-weight:600; font-size:18px; line-height:1.25;}
 /* role sheet */
 .role-head{
   border:1px solid var(--line); border-left:6px solid var(--c); border-radius:var(--radius);
@@ -154,14 +160,18 @@ table.matrix td.obj{font-weight:500;}
 table.matrix .subline{display:block; font-size:15px; color:var(--ink-2);}
 table.matrix .dash{color:var(--ink-3);}
 /* map */
-.mapwrap{overflow-x:auto; max-width:100%; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:8px 10px;}
-.mapwrap svg{display:block; width:100%; height:auto; min-width:560px;}
+.mapwrap{overflow-x:auto; max-width:660px; margin-left:auto; margin-right:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:8px 10px;}
+.mapwrap svg{display:block; width:100%; max-width:640px; height:auto; min-width:520px; margin:0 auto;}
+.map-key{max-width:660px; margin:8px auto 0; display:grid; gap:6px;}
+.key-row{display:flex; flex-wrap:wrap; gap:5px 8px; align-items:center;}
+.key-item{display:inline-flex; align-items:center; gap:5px; font-size:15px; color:var(--ink-2); border:1px solid var(--line); border-radius:999px; padding:2px 9px; background:var(--surface);}
+.key-item .ic{width:15px; height:15px;}
+.key-item .key-dot{width:10px; height:10px; border-radius:50%; flex:none;}
+.key-item.key-wolves{color:var(--wolves);}
+.key-item.key-bears{color:var(--bears);}
+.key-item.key-wolves .key-label,.key-item.key-bears .key-label{color:var(--ink);}
 .mapcaption{font-size:16px; color:var(--ink-2); margin:8px 0 0;}
 .mapnote{font-size:17px; margin:8px 0 0; color:var(--ink-2);}
-/* standing chips */
-.standing{margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
-.standing .s-chip{display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:600; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:5px 12px; color:var(--ink-2);}
-.standing .s-chip .ic{width:15px; height:15px; color:var(--c);}
 /* overview */
 .overview{margin-top:36px;}
 .overview > h2{font-family:var(--font-head); font-size:26px; margin:0 0 4px;}
@@ -226,7 +236,7 @@ details.ov > summary:hover{background:var(--bg);}
 .priopills .arrow{color:var(--ink-3); font-weight:600;}
 .chip{font-size:16px; border:1px solid var(--line); border-radius:999px; padding:3px 11px; background:var(--bg); font-variant-numeric:tabular-nums;}
 .chip.w{border-color:var(--wolves); color:var(--wolves);}
-.chip.c{border-color:var(--castle); color:var(--castle);}
+.chip.b{border-color:var(--bears); color:var(--bears);}
 /* modes */
 .mode-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:10px 0;}
 .mode{border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--bg); font-size:16px;}
@@ -238,19 +248,23 @@ details.ov > summary:hover{background:var(--bg);}
 .srces{margin:8px 0 0; padding-left:20px; font-size:17px;}
 .srces li{margin-bottom:4px;}
 @media (max-width:760px){
-  .concept-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
   .score-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   .phases{grid-template-columns:1fr;}
   .roster-grid{grid-template-columns:1fr;}
   .mode-grid{grid-template-columns:1fr;}
 }
 @media (max-width:640px){
-  .concept-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .concepts-head h2{font-size:30px;}
+  .concept-row1,.concept-row2{grid-template-columns:1fr;}
+  .branch-stem,.branch-bar,.branch-drop{display:none;}
+  .pair-branch{height:auto; display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 0;}
+  .branch-mobile-arrow{display:block; font-size:22px; line-height:1; color:var(--ink-3);}
+  .pair-note{position:static; left:auto; right:auto; top:auto; max-width:38ch;}
   .topbar-inner{align-items:flex-start; flex-direction:column; gap:8px;}
   .controls{width:100%;}
   .field{flex:1 1 140px;}
   .field select{width:100%; font-size:16px;}
-  h1{font-size:30px;}
+  h1, .welcome h1{font-size:30px;}
   .tl-h{grid-template-columns:1fr; gap:0; padding-top:0;}
   .tl-h::before{left:11px; right:auto; top:12px; bottom:12px; width:2px; height:auto;}
   .tl-step{padding:0 0 14px 40px; text-align:left;}
@@ -302,7 +316,7 @@ details.ov > summary:hover{background:var(--bg);}
 /* ---------------- data ---------------- */
 
 var BUILDINGS = {
-  castle:     { points:48, opens:"10:00", kind:"castle" },
+  castle:     { points:48, opens:"10:00", kind:"wolves" },
   workshopW:  { points:30, opens:"00:00", kind:"wolves" },
   workshopE:  { points:30, opens:"00:00", kind:"wolves" },
   tentTopA:   { points:18, opens:"00:00", kind:"bears" },
@@ -324,17 +338,21 @@ var LEGACY_ROLES = { W1:"WA1", W2:"WA2", W3:"WA3", W4:"WA4", W5:"WR1", W6:"WR2",
                      B1:"BA1", B2:"BA2", B3:"BR1", B4:"BR2" };
 
 var MAP_NODES = {
-  observatory:{ x:195, y:100, b:"observatory", role:"WA2", kind:"wolves" },
-  tentTopA:   { x:565, y:100, b:"tentTopA", role:"BA1", kind:"bears" },
-  relics:     { x:385, y:175, b:"relics", role:"BR1", kind:"bears" },
-  workshopW:  { x:118, y:270, b:"workshopW", role:"WA3", kind:"wolves" },
-  tentTopB:   { x:645, y:300, b:"tentTopB", role:"BA1", kind:"bears" },
-  castle:     { x:385, y:360, b:"castle", role:"WR1", kind:"castle" },
-  tentBotA:   { x:118, y:425, b:"tentBotA", role:"BA2", kind:"bears" },
-  workshopE:  { x:645, y:455, b:"workshopE", role:"WA4", kind:"wolves" },
-  altar:      { x:385, y:525, b:"altar", role:"BR2", kind:"bears" },
-  tentBotB:   { x:205, y:605, b:"tentBotB", role:"BA2", kind:"bears" },
-  portal:     { x:545, y:605, b:"portal", role:"WA1", kind:"wolves" }
+  observatory:{ x:160, y:78, b:"observatory", role:"WA2", kind:"wolves" },
+  tentTopA:   { x:475, y:78, b:"tentTopA", role:"BA1", kind:"bears" },
+  relics:     { x:320, y:142, b:"relics", role:"BR1", kind:"bears" },
+  workshopW:  { x:92, y:205, b:"workshopW", role:"WA3", kind:"wolves" },
+  tentTopB:   { x:520, y:232, b:"tentTopB", role:"BA1", kind:"bears" },
+  castle:     { x:320, y:282, b:"castle", role:"WR1", kind:"wolves" },
+  tentBotA:   { x:92, y:342, b:"tentBotA", role:"BA2", kind:"bears" },
+  workshopE:  { x:520, y:362, b:"workshopE", role:"WA4", kind:"wolves" },
+  altar:      { x:320, y:418, b:"altar", role:"BR2", kind:"bears" },
+  tentBotB:   { x:150, y:478, b:"tentBotB", role:"BA2", kind:"bears" },
+  portal:     { x:475, y:478, b:"portal", role:"WA1", kind:"wolves" }
+};
+var NODE_ICON = {
+  castle:"castle", workshopW:"workshop", workshopE:"workshop", tentTopA:"tent", tentTopB:"tent",
+  tentBotA:"tent", tentBotB:"tent", observatory:"observatory", relics:"relics", altar:"altar", portal:"portal"
 };
 
 var ROLE_MAP = {
@@ -352,17 +370,17 @@ var ROLE_MAP = {
 
 var RESPONSE = [
   { key:"portal", label:"Migration Portal", anchor:"WA1",
-    opening:{ primary:"WR2", backup:"WR1" }, mid:{ primary:"WR2", backup:"WR1 if free" } },
+    opening:{ primary:"WR2", backup:"WR1" }, mid:{ primary:"WR2", backup:"WR1 if available" } },
   { key:"observatory", label:"Observatory", anchor:"WA2",
-    opening:{ primary:"WR1", backup:"WR2" }, mid:{ primary:"WR2", backup:"WR1 if free" } },
+    opening:{ primary:"WR1", backup:"WR2" }, mid:{ primary:"WR2", backup:"WR1 if available" } },
   { key:"workshopW", label:"West Alchemy Workshop", anchor:"WA3",
-    opening:{ primary:"WR1", backup:"WR2" }, mid:{ primary:"WR2", backup:"WR1 if free" } },
+    opening:{ primary:"WR1", backup:"WR2" }, mid:{ primary:"WR2", backup:"WR1 if available" } },
   { key:"workshopE", label:"East Alchemy Workshop", anchor:"WA4",
-    opening:{ primary:"WR2", backup:"WR1" }, mid:{ primary:"WR2", backup:"WR1 if free" } },
+    opening:{ primary:"WR2", backup:"WR1" }, mid:{ primary:"WR2", backup:"WR1 if available" } },
   { key:"tentsTop", label:"Top Healing Tents", anchor:"BA1",
-    opening:{ primary:"BR1", backup:"BR2" }, mid:{ primary:"WR2", backup:"BR1 if Relics safe" } },
+    opening:{ primary:"BR1", backup:"BR2" }, mid:{ primary:"WR2", backup:"BR1 if War Relics is safe" } },
   { key:"tentsBot", label:"Bottom Healing Tents", anchor:"BA2",
-    opening:{ primary:"BR2", backup:"BR1" }, mid:{ primary:"WR2", backup:"BR2 if Altar safe" } },
+    opening:{ primary:"BR2", backup:"BR1" }, mid:{ primary:"WR2", backup:"BR2 if Cursed Altar is safe" } },
   { key:"castle", label:"Elixir Castle", anchor:"WR1", opening:null,
     mid:{ primary:"WR1 attack", backup:"WR2 on link" } },
   { key:"relics", label:"War Relics", anchor:"BR1", opening:null,
@@ -390,6 +408,8 @@ var I18N = {
     teamNames:{ wolves:"Wolves", bears:"Bears" },
     typeNames:{ anchor:"Anchor", reaction:"Reaction" },
     conceptsTitle:"How RIOT plays",
+    principlesTitle:"Key principles",
+    principles:["Link a building for help","Relocate to fight, not to patrol","Fight for points, not kills"],
     labels:{
       wolves:"Wolves", bears:"Bears",
       twoPlayers:"2 players",
@@ -405,42 +425,45 @@ var I18N = {
       jobPrimary:"Primary", jobBackup:"Backup",
       mapNote:"Numbers: 1 = opening objective · 2 = from 10:00. Other buildings are dimmed.",
       mapSource:"Map redrawn from the Last Asylum wiki Elixir Race map.",
-      standing:["Link a building for help","Relocate to fight, not to patrol","Fight for points, not kills"],
+      keyHerb:"Herb camp",
+      keyWolves:"Wolves objective",
+      keyBears:"Bears objective",
       dash:"—",
       modesTitle:"When troops run low"
     },
-    concepts:[
-      { key:"wolves", icon:"wolf", title:"Wolves", text:"Strong fighters. Take the key objectives.", chips:["WA1–WA4 anchors","WR1–WR2 reaction"] },
-      { key:"bears", icon:"bear", title:"Bears", text:"Hold tents and buffs. Gather herbs.", chips:["BA1–BA2 anchors","BR1–BR2 reaction"] },
-      { key:"pairs", icon:"pair", title:"Pairs", text:"Every role has 2 players. Stay together.", chips:[] },
-      { key:"anchors", icon:"anchor", title:"Anchors (A)", text:"Hold your building. Link it for help.", chips:["WA1–WA4","BA1–BA2"] },
-      { key:"reaction", icon:"bolt", title:"Reaction (R)", text:"Move to linked fights. Stay after.", chips:["WR1–WR2","BR1–BR2"] }
-    ],
+    concepts:{
+      pairs:{ icon:"pair", title:"Pairs", text:"Every role is a pair of 2 players. Stay together.", chips:[] },
+      anchors:{ icon:"anchor", title:"Anchors (A)", text:"Hold one building. Stay close to it. Link it for help.", chips:["WA1–WA4","BA1–BA2"] },
+      reaction:{ icon:"bolt", title:"Reaction (R)", text:"Move to linked fights. Stay after.", chips:["WR1–WR2","BR1–BR2"] },
+      wolves:{ icon:"wolf", title:"Wolves", text:"Strong fighters. Take the key objectives and the Castle.", chips:["WA1–WA4 anchors","WR1–WR2 reaction"] },
+      bears:{ icon:"bear", title:"Bears", text:"Hold the Healing Tents and buffs. Gather herbs.", chips:["BA1–BA2 anchors","BR1–BR2 reaction"] },
+      connector:"Every pair takes an objective. Objectives are split into two teams: Wolves and Bears."
+    },
     welcome:{
       eyebrow:"Elixir Scramble · RIOT",
       title:"Know your job before the gate opens.",
-      body:"Pick your role. See your buildings, your plan, and your map."
+      body:"Pick your role in the menu above to see your objectives, your plan, and your map."
     },
     buildings:{
-      castle:{ name:"Elixir Castle", short:"Elixir Castle", buff:"Highest direct scoring" },
-      workshopW:{ name:"West Alchemy Workshop", short:"West Workshop", buff:"High continuous scoring" },
-      workshopE:{ name:"East Alchemy Workshop", short:"East Workshop", buff:"High continuous scoring" },
-      tentTopA:{ name:"Healing Tent", short:"Top Healing Tent", buff:"Heals wounded troops" },
-      tentTopB:{ name:"Healing Tent", short:"Top Healing Tent", buff:"Heals wounded troops" },
-      tentBotA:{ name:"Healing Tent", short:"Bottom Healing Tent", buff:"Heals wounded troops" },
-      tentBotB:{ name:"Healing Tent", short:"Bottom Healing Tent", buff:"Heals wounded troops" },
-      observatory:{ name:"Observatory", short:"Observatory", buff:"+10% allied scoring" },
-      relics:{ name:"War Relics", short:"War Relics", buff:"+15% allied hero atk, def, hp" },
-      altar:{ name:"Cursed Altar", short:"Cursed Altar", buff:"−15% enemy hero atk, def, hp" },
-      portal:{ name:"Migration Portal", short:"Migration Portal", buff:"−50% relocation cooldown" }
+      castle:{ name:"Elixir Castle", short:"Elixir Castle", map:"Castle", buff:"Highest direct scoring" },
+      workshopW:{ name:"West Alchemy Workshop", short:"West Workshop", map:"West Workshop", buff:"High continuous scoring" },
+      workshopE:{ name:"East Alchemy Workshop", short:"East Workshop", map:"East Workshop", buff:"High continuous scoring" },
+      tentTopA:{ name:"Healing Tent", short:"Top Healing Tent", map:"Top Tent", buff:"Heals wounded troops" },
+      tentTopB:{ name:"Healing Tent", short:"Top Healing Tent", map:"Top Tent", buff:"Heals wounded troops" },
+      tentBotA:{ name:"Healing Tent", short:"Bottom Healing Tent", map:"Bottom Tent", buff:"Heals wounded troops" },
+      tentBotB:{ name:"Healing Tent", short:"Bottom Healing Tent", map:"Bottom Tent", buff:"Heals wounded troops" },
+      observatory:{ name:"Observatory", short:"Observatory", map:"Observatory", buff:"+10% allied scoring" },
+      relics:{ name:"War Relics", short:"War Relics", map:"War Relics", buff:"+15% allied hero atk, def, hp" },
+      altar:{ name:"Cursed Altar", short:"Cursed Altar", map:"Cursed Altar", buff:"−15% enemy hero atk, def, hp" },
+      portal:{ name:"Migration Portal", short:"Migration Portal", map:"Portal", buff:"−50% relocation cooldown" }
     },
     roles:{
       WA1:{
         title:"Migration Portal",
         summary:"Hold the Portal. It halves relocation cooldowns.",
-        objectives:[{ b:"portal", n:1, note:"Hold from 00:00. Stay near your base." }],
+        objectives:[{ b:"portal", n:1, note:"Hold from 00:00. Stay near the Portal." }],
         phases:[
-          ["Capture the Portal at 00:00 and hold it.","Relocate once, then stay."],
+          ["Capture the Portal at 00:00 and hold it.","Relocate to the Portal, then stay near it."],
           ["Keep holding.","Do not leave for fights or gathering."],
           ["Hold while safe.","Gather with spare squads. Pick up Medkits."]
         ],
@@ -449,9 +472,9 @@ var I18N = {
       WA2:{
         title:"Observatory",
         summary:"Hold the Observatory for the +10% scoring bonus.",
-        objectives:[{ b:"observatory", n:1, note:"Hold from 00:00. Stay on the point." }],
+        objectives:[{ b:"observatory", n:1, note:"Hold from 00:00. Stay near the Observatory." }],
         phases:[
-          ["Capture the Observatory at 00:00 and hold it.","Relocate once, then stay."],
+          ["Capture the Observatory at 00:00 and hold it.","Relocate to the Observatory, then stay near it."],
           ["Keep holding.","Do not leave for fights or gathering."],
           ["Hold while safe.","Gather with spare squads. Pick up Medkits."]
         ],
@@ -460,9 +483,9 @@ var I18N = {
       WA3:{
         title:"West Alchemy Workshop",
         summary:"Hold the West Workshop. It scores 30 points each second.",
-        objectives:[{ b:"workshopW", n:1, note:"Hold from 00:00. Guard your base." }],
+        objectives:[{ b:"workshopW", n:1, note:"Hold from 00:00. Stay near the Workshop." }],
         phases:[
-          ["Capture the West Workshop at 00:00 and hold it.","Relocate once, then stay."],
+          ["Capture the West Workshop at 00:00 and hold it.","Relocate to the Workshop, then stay near it."],
           ["Keep holding.","Do not leave for fights or gathering."],
           ["Hold while safe.","Gather with spare squads. Pick up Medkits."]
         ],
@@ -471,9 +494,9 @@ var I18N = {
       WA4:{
         title:"East Alchemy Workshop",
         summary:"Hold the East Workshop. It scores 30 points each second.",
-        objectives:[{ b:"workshopE", n:1, note:"Hold from 00:00. Guard your base." }],
+        objectives:[{ b:"workshopE", n:1, note:"Hold from 00:00. Stay near the Workshop." }],
         phases:[
-          ["Capture the East Workshop at 00:00 and hold it.","Relocate once, then stay."],
+          ["Capture the East Workshop at 00:00 and hold it.","Relocate to the Workshop, then stay near it."],
           ["Keep holding.","Do not leave for fights or gathering."],
           ["Hold while safe.","Gather with spare squads. Pick up Medkits."]
         ],
@@ -503,7 +526,7 @@ var I18N = {
         phases:[
           ["Go to the linked building. Fight together.","Stay after the fight. Never patrol or chase."],
           ["Answer links from all anchors and both tent pairs.","Call order: Portal, Workshops, Observatory, Castle, Relics, Altar, Tents."],
-          ["Keep answering calls.","If WR1 leaves the Castle after 13:00, split the map together. Gather between calls."]
+          ["Keep answering calls.","If WR1 leaves the Castle after 13:00, roam as two pairs. Gather between calls."]
         ],
         mapNote:"1 = opening calls. 2 = Castle backup. From 10:00 answer every link and both tent pairs."
       },
@@ -511,7 +534,7 @@ var I18N = {
         title:"Top Healing Tents",
         summary:"Hold the two Top Healing Tents. One player on each tent.",
         objectives:[
-          { n:1, kind:"bears", title:"Top Healing Tents ×2", meta:"18 pts/s* each · opens 00:00", buff:"Heals wounded troops", note:"One player on each tent. Support your partner." }
+          { n:1, kind:"bears", title:"Top Healing Tents ×2", meta:"Opens 00:00", buff:"Heals wounded troops", note:"One player on each tent. Support your partner." }
         ],
         phases:[
           ["One player takes each tent and holds it.","Support your partner if they link their tent."],
@@ -524,7 +547,7 @@ var I18N = {
         title:"Bottom Healing Tents",
         summary:"Hold the two Bottom Healing Tents. One player on each tent.",
         objectives:[
-          { n:1, kind:"bears", title:"Bottom Healing Tents ×2", meta:"18 pts/s* each · opens 00:00", buff:"Heals wounded troops", note:"One player on each tent. Support your partner." }
+          { n:1, kind:"bears", title:"Bottom Healing Tents ×2", meta:"Opens 00:00", buff:"Heals wounded troops", note:"One player on each tent. Support your partner." }
         ],
         phases:[
           ["One player takes each tent and holds it.","Support your partner if they link their tent."],
@@ -567,11 +590,11 @@ var I18N = {
       intro:"Shared rules and the full team plan.",
       glance:{
         title:"Battle at a glance",
-        lead:"30 minutes of battle. 5 minutes to prepare. 20 players start, plus up to 10 subs. Most points wins.",
+        lead:"30 minutes of battle. 5 minutes to prepare. 20 players start, plus up to 10 subs. Subs only join if one of the main 20 cannot play. Most points wins.",
         timeline:[
           { time:"−5:00", title:"Prepare", text:"Check roles. Get ready to move.", color:"var(--ink-3)" },
           { time:"00:00", title:"Open", text:"2 Workshops, 4 Tents, Observatory, Portal.", color:"var(--wolves)" },
-          { time:"10:00", title:"Center opens", text:"Castle, War Relics, Cursed Altar.", color:"var(--castle)" },
+          { time:"10:00", title:"Center opens", text:"Castle, War Relics, Cursed Altar.", color:"var(--ink-2)" },
           { time:"13:00", title:"Camps open", text:"2 herb camps. Gather for points.", color:"var(--gather)" },
           { time:"30:00", title:"End", text:"Highest score wins.", color:"var(--ink-2)" }
         ],
@@ -587,14 +610,14 @@ var I18N = {
       buildings:{
         title:"Buildings & buffs",
         lead:"Points earned each second while we hold a building.",
-        legend:{ wolves:"Wolves target", bears:"Bears target", castle:"Castle" },
+        legend:{ wolves:"Wolves target", bears:"Bears target" },
         combined:"All 4 Tents: 72 pts/s. Both Workshops: 60 pts/s.",
         note:"* Rates are reported by community guides. Confirm them in game. Buffs are confirmed."
       },
       assignments:{
         title:"Roles, map & response",
         lead:"Wolves take critical points. Bears hold the rest, take buffs, and gather.",
-        mapCaption:"All roles on the map. Herb camps appear at 13:00.",
+        mapCaption:"All roles on the map. West and East mark the two spawn points. Herb camps appear at 13:00.",
         rosterTitle:"Roles",
         responseTitle:"Response matrix",
         responseHead:["Objective","Anchor","00:00–10:00","10:00 onward"],
@@ -605,12 +628,13 @@ var I18N = {
         lead:"Relocation is free but has a cooldown. It is about 2 minutes. Hold the Portal to cut it to 1 minute.",
         barLabels:{ none:"No Portal", portal:"Portal held" },
         barNote:"Reported cooldown times.",
+        baseNote:"Your base means your position on the field. You move it when you relocate. The safe zone is only the spawn point you return to if your base is burned to zero.",
         items:[
-          "Relocating recalls marching troops.",
-          "Burned to zero? You go to the safe zone. Wait for relocation, or march at nearby buildings.",
-          "Anchors: relocate once. Stay on your building.",
-          "Reaction: move straight to the linked fight. Stay after. Never patrol or chase.",
-          "Save your cooldown for big fights and the 10:00 Castle. WR1 and WR2 stop moving from 09:00."
+          "When you relocate, troops that are marching are called back.",
+          "If your base is burned to zero, you go back to the safe zone. Wait for the cooldown, or march from the safe zone at nearby buildings.",
+          "Anchors: relocate to your building, then stay close to it.",
+          "Reaction: relocate straight to the linked fight. Stay there after. Never patrol or chase.",
+          "Save cooldowns for big fights and the 10:00 Castle. WR1 and WR2 avoid relocations from 09:00."
         ]
       },
       help:{
@@ -618,7 +642,7 @@ var I18N = {
         lead:"One signal in chat: link the building.",
         flow:["Link the building","Assigned responder moves","Need more? Link again"],
         priorityTitle:"Call order when one pair cannot take every call",
-        priority:["Migration Portal","Workshops","Observatory","Castle","Relics / Altar","Healing Tents","Open captures"],
+        priority:["Migration Portal","Workshops","Observatory","Castle","Relics / Altar","Healing Tents","Unclaimed buildings"],
         rules:["If the primary is busy or on cooldown, the backup goes.","If both are down, anchors hold, or give up the building."]
       },
       castle:{
@@ -635,9 +659,9 @@ var I18N = {
         title:"Short-handed, depleted & gathering",
         lead:"Fewer players or fewer troops? Drop low-value jobs first. Keep every player busy.",
         partnerTitle:"One partner missing",
-        partner:["Hold your main building alone. Skip extra duties. Link early.","A tent pair with one player only holds the tent near our spawn.","An extra player joins the nearest pair."],
+        partner:["Hold your main building alone. Skip extra duties. Link early.","A tent pair with one player holds only the tent closer to our spawn.","An extra player joins the closest active pair."],
         roleTitle:"Role missing: drop in this order",
-        order:["Drop Healing Tents first. Start with the pair far from our spawn.","War Relics and Cursed Altar anchors.","Castle attack. Drop WR1.","Keep at least one reaction pair, the Portal, both Workshops, and the Observatory."],
+        order:["Drop Healing Tents first. Start with the tent pair farther from our spawn.","War Relics and Cursed Altar anchors.","Castle attack. Drop WR1.","Keep at least one reaction pair, the Portal, both Workshops, and the Observatory."],
         countsTitle:"By players",
         counts:[
           { label:"20", text:"All 10 roles." },
@@ -732,19 +756,38 @@ function icon(name, size){
     g.append(sv("path", { d:"M10 14 a4 4 0 0 0 5.7 0 l3 -3 a4 4 0 0 0 -5.7 -5.7 l-1 1" }));
     g.append(sv("path", { d:"M14 10 a4 4 0 0 0 -5.7 0 l-3 3 a4 4 0 0 0 5.7 5.7 l1 -1" }));
     s.append(g);
+  } else if (name === "target"){
+    s.append(sv("circle", { cx:"12", cy:"12", r:"7.5", fill:"none", stroke:"currentColor", "stroke-width":"2" }));
+    s.append(sv("circle", { cx:"12", cy:"12", r:"3.2", fill:"currentColor" }));
+  } else if (name === "castle"){
+    s.append(sv("path", { d:"M3 18 L5 8 L9 12 L12 4 L15 12 L19 8 L21 18 Z", fill:"currentColor" }));
+  } else if (name === "workshop"){
+    s.append(sv("path", { d:"M9 3 h6 v2 h-1 v4 l5 9 a2.5 2.5 0 0 1 -2.2 3.6 H7.2 A2.5 2.5 0 0 1 5 18 l5 -9 V5 H9 Z", fill:"currentColor" }));
+  } else if (name === "tent"){
+    s.append(sv("path", { d:"M12 3 L22 20 H2 Z", fill:"currentColor" }));
+    s.append(sv("path", { d:"M12 11 L16.5 20 H7.5 Z", fill:"var(--bg)" }));
+  } else if (name === "observatory"){
+    s.append(sv("path", { d:"M4 20 v-7 a8 8 0 0 1 16 0 v7 Z", fill:"currentColor" }));
+  } else if (name === "relics"){
+    s.append(sv("path", { d:"M12 2 l2.9 6.3 6.9 .8 -5.1 4.7 1.4 6.8 L12 17.3 5.9 20.6 l1.4 -6.8 L2.2 9.1 l6.9 -.8 Z", fill:"currentColor" }));
+  } else if (name === "altar"){
+    s.append(sv("path", { d:"M12 2 c2.5 4.5 6 6.5 6 11 a6 6 0 0 1 -12 0 c0 -2.4 1.2 -4.2 2.4 -5.4 c0 2.4 1 3.6 2.2 3.6 c0 -3.4 -1.4 -5.6 1.4 -9.2 Z", fill:"currentColor" }));
+  } else if (name === "portal"){
+    s.append(sv("circle", { cx:"12", cy:"12", r:"8", fill:"none", stroke:"currentColor", "stroke-width":"2.2" }));
+    s.append(sv("circle", { cx:"12", cy:"12", r:"3.8", fill:"currentColor" }));
+  } else if (name === "leaf"){
+    s.append(sv("path", { d:"M5 19 c0 -8 6 -13 14 -14 c-1 8 -6 14 -14 14 Z", fill:"currentColor" }));
   }
   return s;
 }
 function colorVar(kind){
   if (kind === "wolves") return "var(--wolves)";
   if (kind === "bears") return "var(--bears)";
-  if (kind === "castle") return "var(--castle)";
   return "var(--gather)";
 }
 function tintVar(kind){
   if (kind === "wolves") return "var(--wolves-tint)";
   if (kind === "bears") return "var(--bears-tint)";
-  if (kind === "castle") return "var(--castle-tint)";
   return "var(--gather-tint)";
 }
 
@@ -752,27 +795,32 @@ function tintVar(kind){
 
 function renderMap(roleCode, mode, L){
   var svg = sv("svg", {
-    viewBox:"0 0 760 690", role:"img",
+    viewBox:"0 0 640 540", role:"img",
     "aria-label": mode === "role" ? "Battlefield map with your objectives highlighted" : "Full battlefield map with all roles",
     style:"font-family:var(--font-body);"
   });
-  svg.append(sv("rect", { x:"4", y:"4", width:"752", height:"682", rx:"14", fill:"var(--bg)", stroke:"var(--line)", "stroke-width":"1.5" }));
-  svg.append(sv("line", { x1:"380", y1:"28", x2:"380", y2:"662", stroke:"var(--line)", "stroke-width":"1", "stroke-dasharray":"4 6" }));
+  svg.append(sv("rect", { x:"4", y:"4", width:"632", height:"532", rx:"14", fill:"var(--bg)", stroke:"var(--line)", "stroke-width":"1.5" }));
+  svg.append(sv("line", { x1:"320", y1:"24", x2:"320", y2:"516", stroke:"var(--line)", "stroke-width":"1", "stroke-dasharray":"4 6" }));
   function spawn(label, left){
     var g = sv("g", {});
-    var rx = left ? 6 : 730;
-    g.append(sv("rect", { x:String(rx), y:"315", width:"26", height:"90", rx:"6", fill:"var(--surface)", stroke:"var(--ink-3)", "stroke-width":"1.5" }));
-    var tx = left ? 19 : 743;
+    var rx = left ? 6 : 612;
+    g.append(sv("rect", { x:String(rx), y:"240", width:"22", height:"64", rx:"6", fill:"var(--surface)", stroke:"var(--ink-3)", "stroke-width":"1.5" }));
+    var tx = left ? 17 : 623;
     var rot = left ? "-90" : "90";
-    g.append(sv("text", { x:String(tx), y:"360", "text-anchor":"middle", "font-size":"16", "font-weight":"600", fill:"var(--ink-2)", transform:"rotate(" + rot + " " + tx + " 360)" }, label));
+    g.append(sv("text", { x:String(tx), y:"272", "text-anchor":"middle", "font-size":"15", "font-weight":"600", fill:"var(--ink-2)", transform:"rotate(" + rot + " " + tx + " 272)" }, label));
     svg.append(g);
   }
   spawn("West", true);
   spawn("East", false);
-  [{ x:545, y:190 }, { x:275, y:470 }].forEach(function(c){
+  [{ x:470, y:155 }, { x:285, y:478 }].forEach(function(c){
     var g = sv("g", {});
-    g.append(sv("rect", { x:String(c.x-70), y:String(c.y-15), width:"140", height:"30", rx:"7", fill:"var(--gather-tint)", stroke:"var(--gather)", "stroke-width":"1.5", "stroke-dasharray":"4 3" }));
-    g.append(sv("text", { x:String(c.x), y:String(c.y+5), "text-anchor":"middle", "font-size":"16", "font-weight":"600", fill:"var(--ink)" }, "Herb camp · 13:00"));
+    g.append(sv("rect", { x:String(c.x-43), y:String(c.y-13), width:"86", height:"26", rx:"13", fill:"var(--gather-tint)", stroke:"var(--gather)", "stroke-width":"1.5" }));
+    var ic = icon("leaf", 14);
+    ic.setAttribute("x", String(c.x-33));
+    ic.setAttribute("y", String(c.y-7));
+    ic.style.color = "var(--gather)";
+    g.append(ic);
+    g.append(sv("text", { x:String(c.x-14), y:String(c.y+5), "text-anchor":"start", "font-size":"15", "font-weight":"600", fill:"var(--ink)" }, "13:00"));
     svg.append(g);
   });
   var hlMap = {};
@@ -781,7 +829,6 @@ function renderMap(roleCode, mode, L){
   }
   Object.keys(MAP_NODES).forEach(function(id){
     var n = MAP_NODES[id];
-    var binfo = BUILDINGS[n.b];
     var btext = L.buildings[n.b];
     var color = colorVar(n.kind);
     var tint = tintVar(n.kind);
@@ -790,49 +837,112 @@ function renderMap(roleCode, mode, L){
     var isDim = isRoleMode && !isHl;
     var g = sv("g", { opacity: isDim ? "0.32" : "1" });
     g.append(sv("rect", {
-      x:String(n.x-82), y:String(n.y-32), width:"164", height:"64", rx:"10",
+      x:String(n.x-84), y:String(n.y-27), width:"168", height:"54", rx:"10",
       fill: isHl ? tint : "var(--surface)", stroke: color, "stroke-width": isHl ? "3.5" : "1.5"
     }));
-    g.append(sv("text", { x:String(n.x), y:String(n.y-5), "text-anchor":"middle", "font-size":"17", "font-weight":"700", fill:"var(--ink)" }, btext.short));
-    g.append(sv("text", { x:String(n.x), y:String(n.y+17), "text-anchor":"middle", "font-size":"16", fill:"var(--ink-2)" }, n.role + " · " + binfo.points + " pts/s"));
+    var ic = icon(NODE_ICON[id], 22);
+    ic.setAttribute("x", String(n.x-76));
+    ic.setAttribute("y", String(n.y-11));
+    ic.style.color = color;
+    g.append(ic);
+    g.append(sv("text", { x:String(n.x-48), y:String(n.y-1), "text-anchor":"start", "font-size":"16", "font-weight":"700", fill:"var(--ink)" }, btext.map));
+    g.append(sv("text", { x:String(n.x-48), y:String(n.y+15), "text-anchor":"start", "font-size":"15", "font-weight":"600", fill:"var(--ink-2)" }, n.role));
     if (isHl){
-      g.append(sv("circle", { cx:String(n.x+72), cy:String(n.y-37), r:"13", fill:color, stroke:"var(--bg)", "stroke-width":"2.5" }));
-      g.append(sv("text", { x:String(n.x+72), y:String(n.y-32), "text-anchor":"middle", "font-size":"16", "font-weight":"700", fill:"#fff" }, String(hlMap[id])));
+      g.append(sv("circle", { cx:String(n.x+72), cy:String(n.y-30), r:"12", fill:color, stroke:"var(--bg)", "stroke-width":"2.5" }));
+      g.append(sv("text", { x:String(n.x+72), y:String(n.y-25.5), "text-anchor":"middle", "font-size":"15", "font-weight":"700", fill:"#fff" }, String(hlMap[id])));
     }
     svg.append(g);
   });
   return svg;
 }
 
+function renderMapKey(L){
+  var key = el("div", { class:"map-key" });
+  var iconRow = el("div", { class:"key-row" });
+  [
+    { icon:"castle", label:L.buildings.castle.name, color:"var(--wolves)" },
+    { icon:"workshop", label:L.buildings.workshopW.name, color:"var(--wolves)" },
+    { icon:"tent", label:L.buildings.tentTopA.name, color:"var(--bears)" },
+    { icon:"observatory", label:L.buildings.observatory.name, color:"var(--wolves)" },
+    { icon:"relics", label:L.buildings.relics.name, color:"var(--bears)" },
+    { icon:"altar", label:L.buildings.altar.name, color:"var(--bears)" },
+    { icon:"portal", label:L.buildings.portal.name, color:"var(--wolves)" },
+    { icon:"leaf", label:L.labels.keyHerb, color:"var(--gather)" }
+  ].forEach(function(item){
+    var chip = el("span", { class:"key-item", style:"--c:" + item.color });
+    var ic = icon(item.icon, 15);
+    ic.style.color = item.color;
+    chip.append(ic);
+    chip.append(el("span", { class:"key-label", text:item.label }));
+    iconRow.append(chip);
+  });
+  key.append(iconRow);
+  var colorRow = el("div", { class:"key-row" });
+  [["key-wolves", "var(--wolves)", L.labels.keyWolves], ["key-bears", "var(--bears)", L.labels.keyBears]].forEach(function(tmp){
+    var chip = el("span", { class:"key-item " + tmp[0] });
+    chip.append(el("span", { class:"key-dot", style:"background:" + tmp[1] }));
+    chip.append(el("span", { class:"key-label", text:tmp[2] }));
+    colorRow.append(chip);
+  });
+  key.append(colorRow);
+  return key;
+}
+
 /* ---------------- concepts ---------------- */
 
 function renderConcepts(lang, roleCode){
   var L = I18N[lang];
+  var C = L.concepts;
   var root = document.getElementById("concepts");
   root.textContent = "";
   root.append(el("div", { class:"concepts-head" }, [el("h2", { text:L.conceptsTitle })]));
   var team = roleCode ? TEAM_OF[roleCode] : null;
   var type = roleCode ? TYPE_OF[roleCode] : null;
-  var grid = el("div", { class:"concept-grid" });
-  L.concepts.forEach(function(c){
-    var active = (c.key === team) || (c.key === "anchors" && type === "anchor") || (c.key === "reaction" && type === "reaction");
-    var baseColor = c.key === "wolves" ? "var(--wolves)" : c.key === "bears" ? "var(--bears)" : "var(--ink-2)";
+  function makeCard(key, c, wide){
+    var active = (key === team) || (key === "anchors" && type === "anchor") || (key === "reaction" && type === "reaction");
+    var baseColor = key === "wolves" ? "var(--wolves)" : key === "bears" ? "var(--bears)" : "var(--ink-2)";
     var color = active ? ("var(--" + team + ")") : baseColor;
     var tint = active ? ("var(--" + team + "-tint)") : "var(--surface)";
     var card = el("div", { class:"concept" + (active ? " active" : ""), style:"--c:" + color + ";--tint:" + tint });
     var icWrap = el("div", { class:"concept-ic" });
-    icWrap.append(icon(c.icon, 24));
+    icWrap.append(icon(c.icon, wide ? 28 : 24));
     card.append(icWrap);
-    card.append(el("div", { class:"concept-name", text:c.title }));
-    card.append(el("div", { class:"concept-text", text:c.text }));
+    var body = el("div", { class:"concept-body" });
+    body.append(el("div", { class:"concept-name", text:c.title }));
+    body.append(el("div", { class:"concept-text", text:c.text }));
     if (c.chips && c.chips.length){
       var chips = el("div", { class:"concept-chips" });
       c.chips.forEach(function(t){ chips.append(el("span", { class:"mini-chip", text:t })); });
-      card.append(chips);
+      body.append(chips);
     }
-    grid.append(card);
+    card.append(body);
+    return card;
+  }
+  var row1 = el("div", { class:"concept-row1" });
+  ["pairs","anchors","reaction"].forEach(function(k){ row1.append(makeCard(k, C[k], false)); });
+  var branch = el("div", { class:"pair-branch" });
+  branch.append(el("span", { class:"branch-stem" }));
+  branch.append(el("span", { class:"branch-bar" }));
+  branch.append(el("span", { class:"branch-drop drop-left" }));
+  branch.append(el("span", { class:"branch-drop drop-right" }));
+  branch.append(el("span", { class:"branch-mobile-arrow", text:"↓" }));
+  branch.append(el("p", { class:"pair-note", text:C.connector }));
+  var row2 = el("div", { class:"concept-row2" });
+  row2.append(makeCard("wolves", C.wolves, true));
+  row2.append(makeCard("bears", C.bears, true));
+  var pr = el("div", { class:"principles-row" });
+  pr.append(el("span", { class:"principles-label", text:L.principlesTitle }));
+  var pIcons = ["link","bolt","target"];
+  L.principles.forEach(function(txt, i){
+    var chip = el("span", { class:"principle-chip" });
+    chip.append(icon(pIcons[i] || "anchor", 15));
+    chip.append(document.createTextNode(txt));
+    pr.append(chip);
   });
-  root.append(grid);
+  root.append(row1);
+  root.append(branch);
+  root.append(row2);
+  root.append(pr);
 }
 
 /* ---------------- role sheet ---------------- */
@@ -912,7 +1022,7 @@ function renderReactionCalls(roleCode, L){
   return wrap;
 }
 
-function renderRole(roleCode, lang, onPick){
+function renderRole(roleCode, lang){
   var L = I18N[lang];
   var root = document.getElementById("role-sheet");
   root.textContent = "";
@@ -924,29 +1034,6 @@ function renderRole(roleCode, lang, onPick){
     wel.append(el("div", { class:"eyebrow", text:w.eyebrow }));
     wel.append(el("h1", { text:w.title }));
     wel.append(el("p", { class:"sub", text:w.body }));
-    var grid = el("div", { class:"pick-grid" });
-    ROLE_ORDER.forEach(function(r){
-      var R = L.roles[r];
-      var team = TEAM_OF[r];
-      var type = TYPE_OF[r];
-      var color = "var(--" + team + ")";
-      var btn = el("button", { type:"button", class:"pick-card", style:"--c:" + color + ";--tint:var(--" + team + "-tint)" });
-      var top = el("span", { class:"pick-top" });
-      top.append(el("span", { class:"pick-code", text:r }));
-      var tm = el("span", { class:"pick-team" });
-      tm.append(icon(team === "wolves" ? "wolf" : "bear", 16));
-      tm.append(document.createTextNode(L.teamNames[team]));
-      top.append(tm);
-      var tp = el("span", { class:"pick-team", style:"color:var(--ink-2)" });
-      tp.append(icon(type === "anchor" ? "anchor" : "bolt", 14));
-      tp.append(document.createTextNode(L.typeNames[type]));
-      top.append(tp);
-      btn.append(top);
-      btn.append(el("span", { class:"pick-title", text:R.title }));
-      btn.addEventListener("click", function(){ if (onPick) onPick(r); });
-      grid.append(btn);
-    });
-    wel.append(grid);
     wrap.append(wel);
     root.append(wrap);
     return;
@@ -988,7 +1075,7 @@ function renderRole(roleCode, lang, onPick){
     if (o.n) bh.append(el("span", { class:"bld-num", text:String(o.n) }));
     bh.append(el("h4", { text:info ? btext.name : o.title }));
     card.append(bh);
-    var meta = info ? (info.points + " pts/s* · " + L.labels.opens + " " + info.opens) : o.meta;
+    var meta = info ? (L.labels.opens + " " + info.opens) : o.meta;
     if (meta) card.append(el("p", { class:"bmeta", text:meta }));
     var buff = info ? btext.buff : o.buff;
     if (buff) card.append(el("p", { class:"bbuff", text:buff }));
@@ -1023,20 +1110,10 @@ function renderRole(roleCode, lang, onPick){
   var mw = el("div", { class:"mapwrap" });
   mw.append(renderMap(roleCode, "role", L));
   mBlock.append(mw);
+  mBlock.append(renderMapKey(L));
   if (R.mapNote) mBlock.append(el("p", { class:"mapnote", text:R.mapNote }));
   mBlock.append(el("p", { class:"mapcaption", text:L.labels.mapNote + " " + L.labels.mapSource }));
   wrap.append(mBlock);
-
-  // standing chips
-  var st = el("div", { class:"standing", style:"--c:" + color });
-  var sIcons = ["link", "bolt", "anchor"];
-  L.labels.standing.forEach(function(txt, i){
-    var chip = el("span", { class:"s-chip" });
-    chip.append(icon(sIcons[i] || "anchor", 15));
-    chip.append(document.createTextNode(txt));
-    st.append(chip);
-  });
-  wrap.append(st);
 
   root.append(wrap);
 }
@@ -1114,7 +1191,7 @@ function renderOverview(lang){
   var bBody = [];
   bBody.push(el("p", { text:B.lead }));
   var bl = el("div", { class:"barlegend" });
-  [["wolves", B.legend.wolves], ["bears", B.legend.bears], ["castle", B.legend.castle]].forEach(function(p){
+  [["wolves", B.legend.wolves], ["bears", B.legend.bears]].forEach(function(p){
     var sp = el("span", { class:"lg" });
     sp.append(el("span", { class:"sw", style:"background:var(--" + p[0] + ")" }));
     sp.append(document.createTextNode(p[1]));
@@ -1149,6 +1226,7 @@ function renderOverview(lang){
   var mw = el("div", { class:"mapwrap" });
   mw.append(renderMap(null, "overview", L));
   aBody.push(mw);
+  aBody.push(renderMapKey(L));
   aBody.push(el("p", { class:"mapcaption", text:A.mapCaption }));
 
   aBody.push(el("h4", { text:A.rosterTitle }));
@@ -1214,6 +1292,7 @@ function renderOverview(lang){
   });
   rBody.push(cd);
   rBody.push(el("p", { class:"small muted", text:R.barNote }));
+  rBody.push(el("p", { class:"card", text:R.baseNote }));
   rBody.push(ulFrom(R.items));
   root.append(detailsBlock("relocation", R.title, false, rBody));
 
@@ -1231,7 +1310,7 @@ function renderOverview(lang){
   var pp = el("div", { class:"priopills" });
   H.priority.forEach(function(txt, i){
     if (i) pp.append(el("span", { class:"arrow", text:"→" }));
-    var cls = "chip" + (i === 0 ? " w" : i === 3 ? " c" : "");
+    var cls = "chip" + (i <= 3 ? " w" : i <= 5 ? " b" : "");
     pp.append(el("span", { class:cls, text:txt }));
   });
   hBody.push(pp);
@@ -1351,19 +1430,13 @@ function init(){
     } catch(e){}
   }
 
-  function pickRole(code){
-    state.role = code;
-    storageSet("es-role", state.role);
-    render();
-  }
-
   function render(){
     applyStaticLabels(state.lang);
     populateRoles(state.lang);
     langSel.value = state.lang;
     roleSel.value = state.role;
     renderConcepts(state.lang, state.role);
-    renderRole(state.role, state.lang, pickRole);
+    renderRole(state.role, state.lang);
     renderOverview(state.lang);
     syncURL();
   }
