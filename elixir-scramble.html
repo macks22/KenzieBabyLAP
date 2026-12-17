@@ -81,34 +81,34 @@ h1{font-family:var(--font-head); font-size:34px; line-height:1.12; letter-spacin
 .small{font-size:16px;}
 /* concepts */
 #concepts{margin-top:6px;}
-.concepts-head{margin-bottom:10px;}
+.concepts-head{margin-bottom:8px;}
 .concepts-head h2{font-family:var(--font-head); font-size:36px; line-height:1.12; letter-spacing:-.01em; margin:0;}
-.concept-row1{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
-.concept-row2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
-.concept{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:12px; display:flex; flex-direction:column; gap:8px; color:var(--c); border-top:3px solid transparent;}
+.concept-row1{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; align-items:start;}
+.concept-row2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; align-items:start;}
+.concept{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:10px 12px; display:flex; flex-direction:row; align-items:flex-start; gap:10px; color:var(--c); border-top:3px solid transparent;}
 .concept.active{border-color:var(--c); border-top-color:var(--c); background:var(--tint);}
-.concept-ic{width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:var(--bg); color:var(--c); border:1px solid var(--line);}
+.concept-ic{width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:var(--bg); color:var(--c); border:1px solid var(--line); flex:none;}
 .concept-body{min-width:0;}
-.concept-name{font-family:var(--font-head); font-weight:700; font-size:18px; color:var(--ink); line-height:1.2; margin-bottom:2px;}
-.concept-text{font-size:16px; color:var(--ink-2); line-height:1.35;}
-.concept-chips{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px;}
-.concept-row2 .concept{flex-direction:row; align-items:flex-start; gap:12px; padding:14px 16px;}
-.concept-row2 .concept-ic{width:48px; height:48px;}
-.concept-row2 .concept-name{font-size:21px;}
-.concept-row2 .concept-text{font-size:17px;}
-.mini-chip{font-size:13px; font-weight:600; color:var(--ink-2); border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:1px 7px; white-space:nowrap;}
-.pair-branch{position:relative; height:72px; margin:0;}
-.branch-stem{position:absolute; left:calc((100% - 20px) / 6); top:0; height:8px; width:2px; transform:translateX(-50%); background:var(--ink-3);}
-.branch-bar{position:absolute; left:calc((100% - 20px) / 6); right:calc(25% - 2.5px); top:8px; height:2px; background:var(--ink-3);}
-.branch-drop{position:absolute; top:8px; width:2px; height:56px; background:var(--ink-3);}
+.concept-name{font-family:var(--font-head); font-weight:700; font-size:17px; color:var(--ink); line-height:1.2; margin-bottom:1px;}
+.concept-text{font-size:15px; color:var(--ink-2); line-height:1.3;}
+.concept-chips{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;}
+.concept-row2 .concept{padding:11px 14px; gap:11px;}
+.concept-row2 .concept-ic{width:42px; height:42px;}
+.concept-row2 .concept-name{font-size:19px;}
+.concept-row2 .concept-text{font-size:16px;}
+.mini-chip{font-size:12px; font-weight:600; color:var(--ink-2); border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:1px 6px; white-space:nowrap;}
+.pair-branch{position:relative; height:58px; margin:0;}
+.branch-stem{position:absolute; left:calc((100% - 20px) / 6); top:0; height:6px; width:2px; transform:translateX(-50%); background:var(--ink-3);}
+.branch-bar{position:absolute; left:calc((100% - 20px) / 6); right:calc(25% - 2.5px); top:6px; height:2px; background:var(--ink-3);}
+.branch-drop{position:absolute; top:6px; width:2px; height:44px; background:var(--ink-3);}
 .branch-drop.drop-left{left:calc(25% - 2.5px); transform:translateX(-50%);}
 .branch-drop.drop-right{right:calc(25% - 2.5px); transform:translateX(50%);}
 .branch-drop::after{content:""; position:absolute; left:50%; bottom:-2px; transform:translateX(-50%); border-left:6px solid transparent; border-right:6px solid transparent; border-top:8px solid var(--ink-3);}
 .branch-mobile-arrow{display:none;}
-.pair-note{position:absolute; left:calc(25% + 16px); right:calc(25% + 16px); top:16px; margin:0; text-align:center; font-size:17px; line-height:1.35; color:var(--ink-2);}
-.principles-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px;}
+.pair-note{position:absolute; left:calc(25% + 16px); right:calc(25% + 16px); top:10px; margin:0; text-align:center; font-size:16px; line-height:1.3; color:var(--ink-2);}
+.principles-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px;}
 .principles-label{font-family:var(--font-head); font-weight:700; font-size:16px; color:var(--ink-2); margin-right:4px;}
-.principle-chip{display:inline-flex; align-items:center; gap:6px; font-size:16px; font-weight:600; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:5px 12px; color:var(--ink);}
+.principle-chip{display:inline-flex; align-items:center; gap:5px; font-size:15px; font-weight:600; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:4px 10px; color:var(--ink);}
 .principle-chip .ic{width:15px; height:15px; color:var(--ink-2);}
 .welcome h1{font-size:36px;}
 /* role sheet */
@@ -123,32 +123,33 @@ h1{font-family:var(--font-head); font-size:34px; line-height:1.12; letter-spacin
 .role-type .ic{width:15px; height:15px;}
 .role-head h2{font-family:var(--font-head); font-size:28px; margin:10px 0 2px; line-height:1.15;}
 .role-head p{margin:0; color:var(--ink-2); font-size:19px;}
-.role-block{margin-top:20px;}
+.role-block{margin-top:16px;}
+.role-summary{font-size:19px; line-height:1.4; margin:0 0 10px; color:var(--ink);}
 .role-block > h3{font-family:var(--font-head); font-size:21px; margin:0 0 8px;}
 .bld-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px;}
-.bld-card{border:1px solid var(--line); border-radius:var(--radius); padding:13px 16px; background:var(--surface); border-top:4px solid var(--c);}
+.bld-card{border:1px solid var(--line); border-radius:var(--radius); padding:11px 14px; background:var(--surface); border-top:4px solid var(--c);}
 .bld-card .bhead{display:flex; align-items:center; gap:8px; margin-bottom:4px;}
 .bld-num{width:26px; height:26px; border-radius:50%; background:var(--c); color:#fff; font-family:var(--font-head); font-weight:700; font-size:16px; display:inline-flex; align-items:center; justify-content:center; flex:none;}
 .bld-card h4{font-family:var(--font-head); font-size:19px; margin:0; line-height:1.25;}
 .bld-card .bmeta{font-size:16px; color:var(--ink-2); margin:0 0 4px;}
 .bld-card .bbuff{font-size:16px; font-weight:600; margin:0 0 4px;}
-.bld-card .bnote{font-size:18px; margin:0;}
+.bld-card .bnote{font-size:17px; margin:0;}
 .phases{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
-.phase{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:12px 14px; display:flex; flex-direction:column; gap:6px;}
+.phase{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:10px 12px; display:flex; flex-direction:column; gap:5px;}
 .ptime{font-family:var(--font-head); font-weight:700; font-size:17px; color:var(--c); font-variant-numeric:tabular-nums; padding-bottom:6px; border-bottom:1px solid var(--line);}
 .phase ul{margin:0; padding-left:18px;}
-.phase li{margin:0 0 4px; font-size:18px;}
+.phase li{margin:0 0 3px; font-size:17px;}
 .phase li:last-child{margin-bottom:0;}
 /* response */
-.resp-card{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:12px 14px; display:grid; gap:8px;}
+.resp-card{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:10px 12px; display:grid; gap:6px;}
 .resp-row{display:grid; grid-template-columns:124px minmax(0,1fr); gap:10px; align-items:baseline; font-size:18px;}
 .resp-when{font-family:var(--font-head); font-weight:600; font-size:16px; color:var(--ink-2); font-variant-numeric:tabular-nums;}
 .rc{font-family:var(--font-head); font-weight:700;}
-.calls{display:grid; gap:8px;}
+.calls{display:grid; gap:6px;}
 .calls-row{display:grid; grid-template-columns:186px minmax(0,1fr); gap:10px; align-items:baseline; font-size:18px;}
 .calls-label{font-family:var(--font-head); font-weight:600; font-size:16px; color:var(--ink-2);}
 .calls-chips{display:flex; flex-wrap:wrap; gap:6px;}
-.call-chip{font-size:16px; border:1px solid var(--line); border-radius:999px; padding:2px 10px; background:var(--surface);}
+.call-chip{font-size:15px; border:1px solid var(--line); border-radius:999px; padding:2px 9px; background:var(--surface);}
 .call-chip.primary{border-color:var(--c); color:var(--ink); font-weight:600;}
 /* table */
 .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius);}
@@ -160,12 +161,12 @@ table.matrix td.obj{font-weight:500;}
 table.matrix .subline{display:block; font-size:15px; color:var(--ink-2);}
 table.matrix .dash{color:var(--ink-3);}
 /* map */
-.mapwrap{overflow-x:auto; max-width:660px; margin-left:auto; margin-right:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:8px 10px;}
+.mapwrap{overflow-x:auto; max-width:660px; margin-left:auto; margin-right:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:6px 8px;}
 .mapwrap svg{display:block; width:100%; max-width:640px; height:auto; min-width:520px; margin:0 auto;}
 .map-key{max-width:660px; margin:8px auto 0; display:grid; gap:6px;}
 .key-row{display:flex; flex-wrap:wrap; gap:5px 8px; align-items:center;}
 .key-item{display:inline-flex; align-items:center; gap:5px; font-size:15px; color:var(--ink-2); border:1px solid var(--line); border-radius:999px; padding:2px 9px; background:var(--surface);}
-.key-item .ic{width:15px; height:15px;}
+.key-item .ic{width:17px; height:17px;}
 .key-item .key-dot{width:10px; height:10px; border-radius:50%; flex:none;}
 .key-item.key-wolves{color:var(--wolves);}
 .key-item.key-bears{color:var(--bears);}
@@ -435,8 +436,8 @@ var I18N = {
       pairs:{ icon:"pair", title:"Pairs", text:"Every role is a pair of 2 players. Stay together.", chips:[] },
       anchors:{ icon:"anchor", title:"Anchors (A)", text:"Hold one building. Stay close to it. Link it for help.", chips:["WA1–WA4","BA1–BA2"] },
       reaction:{ icon:"bolt", title:"Reaction (R)", text:"Move to linked fights. Stay after.", chips:["WR1–WR2","BR1–BR2"] },
-      wolves:{ icon:"wolf", title:"Wolves", text:"Strong fighters. Take the key objectives and the Castle.", chips:["WA1–WA4 anchors","WR1–WR2 reaction"] },
-      bears:{ icon:"bear", title:"Bears", text:"Hold the Healing Tents and buffs. Gather herbs.", chips:["BA1–BA2 anchors","BR1–BR2 reaction"] },
+      wolves:{ icon:"wolf", title:"Wolves", text:"Strong fighters. Take the key objectives.", chips:["WA1–WA4 anchors","WR1–WR2 reaction"] },
+      bears:{ icon:"bear", title:"Bears", text:"Hold tents and buffs. Gather herbs.", chips:["BA1–BA2 anchors","BR1–BR2 reaction"] },
       connector:"Every pair takes an objective. Objectives are split into two teams: Wolves and Bears."
     },
     welcome:{
@@ -504,13 +505,13 @@ var I18N = {
       },
       WR1:{
         title:"Reaction → Castle",
-        summary:"Answer calls at the Observatory and West Workshop. Then attack the Castle at 10:00.",
+        summary:"Wait at spawn for a call at the Observatory or West Workshop. Then attack the Castle at 10:00.",
         objectives:[
-          { n:1, kind:"wolves", title:"Observatory + West Workshop", meta:"Opening response · 00:00–10:00", note:"Go to the linked building. Stay for the fight." },
+          { n:1, kind:"wolves", title:"Observatory + West Workshop", meta:"Opening response · 00:00–10:00", note:"Wait at spawn. Move when linked. Stay for the fight." },
           { b:"castle", n:2, note:"Move there at 10:00. Link if you need WR2." }
         ],
         phases:[
-          ["Go to the linked building. Fight together.","Stay after the fight until the next call.","No relocations from 09:00. Save your cooldown."],
+          ["At 00:00, stay in the safe zone spawn. Wait for the first link.","When the Observatory or West Workshop is linked, relocate straight to it and fight together.","Stay after the fight until the next call. No relocations from 09:00."],
           ["Move to the Castle at 10:00 and attack.","Link the Castle if you need WR2."],
           ["Hold the Castle if we take it.","If the Castle is not taken by 13:00, stop attacking and join WR2. Out of troops? Gather."]
         ],
@@ -518,13 +519,13 @@ var I18N = {
       },
       WR2:{
         title:"Roaming reaction",
-        summary:"Answer calls at the Portal and East Workshop. From 10:00, answer every call.",
+        summary:"Wait at spawn for a call at the Portal or East Workshop. From 10:00, answer every call.",
         objectives:[
-          { n:1, kind:"wolves", title:"Migration Portal + East Workshop", meta:"Opening response · 00:00–10:00", note:"Go to the linked building. Stay for the fight." },
+          { n:1, kind:"wolves", title:"Migration Portal + East Workshop", meta:"Opening response · 00:00–10:00", note:"Wait at spawn. Move when linked. Stay for the fight." },
           { n:2, kind:"wolves", title:"Every anchor building", meta:"10:00 onward", note:"Answer any link. Help at the Castle only when WR1 links it." }
         ],
         phases:[
-          ["Go to the linked building. Fight together.","Stay after the fight. Never patrol or chase."],
+          ["At 00:00, stay in the safe zone spawn. Wait for the first link.","When the Portal or East Workshop is linked, relocate straight to it and fight together.","Stay after the fight. Never patrol or chase."],
           ["Answer links from all anchors and both tent pairs.","Call order: Portal, Workshops, Observatory, Castle, Relics, Altar, Tents."],
           ["Keep answering calls.","If WR1 leaves the Castle after 13:00, roam as two pairs. Gather between calls."]
         ],
@@ -558,13 +559,13 @@ var I18N = {
       },
       BR1:{
         title:"Reaction → War Relics",
-        summary:"Answer calls at the Top Healing Tents. Then take War Relics at 10:00.",
+        summary:"Wait at spawn for a call at the Top Healing Tents. Then take War Relics at 10:00.",
         objectives:[
-          { n:1, kind:"bears", title:"Top Healing Tents", meta:"Opening response · 00:00–10:00", note:"Go to the linked tent. Stay for the fight." },
+          { n:1, kind:"bears", title:"Top Healing Tents", meta:"Opening response · 00:00–10:00", note:"Wait at spawn. Move when linked. Stay for the fight." },
           { b:"relics", n:2, note:"Take and hold from 10:00. Help BA1 only if Relics is safe." }
         ],
         phases:[
-          ["Go to the linked top tent. Fight together.","Stay after the fight."],
+          ["At 00:00, stay in the safe zone spawn. Wait for the first link.","When a Top Healing Tent is linked, relocate straight to it and fight together.","Stay after the fight until the next call."],
           ["Take War Relics at 10:00 and hold it.","Help BA1 only if War Relics is safe."],
           ["Hold War Relics while safe. Gather from the camp near it."]
         ],
@@ -572,13 +573,13 @@ var I18N = {
       },
       BR2:{
         title:"Reaction → Cursed Altar",
-        summary:"Answer calls at the Bottom Healing Tents. Then take the Cursed Altar at 10:00.",
+        summary:"Wait at spawn for a call at the Bottom Healing Tents. Then take the Cursed Altar at 10:00.",
         objectives:[
-          { n:1, kind:"bears", title:"Bottom Healing Tents", meta:"Opening response · 00:00–10:00", note:"Go to the linked tent. Stay for the fight." },
+          { n:1, kind:"bears", title:"Bottom Healing Tents", meta:"Opening response · 00:00–10:00", note:"Wait at spawn. Move when linked. Stay for the fight." },
           { b:"altar", n:2, note:"Take and hold from 10:00. Help BA2 only if Altar is safe." }
         ],
         phases:[
-          ["Go to the linked bottom tent. Fight together.","Stay after the fight."],
+          ["At 00:00, stay in the safe zone spawn. Wait for the first link.","When a Bottom Healing Tent is linked, relocate straight to it and fight together.","Stay after the fight until the next call."],
           ["Take the Cursed Altar at 10:00 and hold it.","Help BA2 only if Altar is safe."],
           ["Hold the Altar while safe. Gather from the camp near it."]
         ],
@@ -633,7 +634,7 @@ var I18N = {
           "When you relocate, troops that are marching are called back.",
           "If your base is burned to zero, you go back to the safe zone. Wait for the cooldown, or march from the safe zone at nearby buildings.",
           "Anchors: relocate to your building, then stay close to it.",
-          "Reaction: relocate straight to the linked fight. Stay there after. Never patrol or chase.",
+          "Reaction: wait at the safe zone spawn at 00:00. When a building is linked, relocate straight there. Stay after. Never patrol or chase.",
           "Save cooldowns for big fights and the 10:00 Castle. WR1 and WR2 avoid relocations from 09:00."
         ]
       },
@@ -815,9 +816,9 @@ function renderMap(roleCode, mode, L){
   [{ x:470, y:155 }, { x:285, y:478 }].forEach(function(c){
     var g = sv("g", {});
     g.append(sv("rect", { x:String(c.x-43), y:String(c.y-13), width:"86", height:"26", rx:"13", fill:"var(--gather-tint)", stroke:"var(--gather)", "stroke-width":"1.5" }));
-    var ic = icon("leaf", 14);
+    var ic = icon("leaf", 18);
     ic.setAttribute("x", String(c.x-33));
-    ic.setAttribute("y", String(c.y-7));
+    ic.setAttribute("y", String(c.y-9));
     ic.style.color = "var(--gather)";
     g.append(ic);
     g.append(sv("text", { x:String(c.x-14), y:String(c.y+5), "text-anchor":"start", "font-size":"15", "font-weight":"600", fill:"var(--ink)" }, "13:00"));
@@ -840,9 +841,9 @@ function renderMap(roleCode, mode, L){
       x:String(n.x-84), y:String(n.y-27), width:"168", height:"54", rx:"10",
       fill: isHl ? tint : "var(--surface)", stroke: color, "stroke-width": isHl ? "3.5" : "1.5"
     }));
-    var ic = icon(NODE_ICON[id], 22);
-    ic.setAttribute("x", String(n.x-76));
-    ic.setAttribute("y", String(n.y-11));
+    var ic = icon(NODE_ICON[id], 30);
+    ic.setAttribute("x", String(n.x-78));
+    ic.setAttribute("y", String(n.y-15));
     ic.style.color = color;
     g.append(ic);
     g.append(sv("text", { x:String(n.x-48), y:String(n.y-1), "text-anchor":"start", "font-size":"16", "font-weight":"700", fill:"var(--ink)" }, btext.map));
@@ -870,7 +871,7 @@ function renderMapKey(L){
     { icon:"leaf", label:L.labels.keyHerb, color:"var(--gather)" }
   ].forEach(function(item){
     var chip = el("span", { class:"key-item", style:"--c:" + item.color });
-    var ic = icon(item.icon, 15);
+    var ic = icon(item.icon, 17);
     ic.style.color = item.color;
     chip.append(ic);
     chip.append(el("span", { class:"key-label", text:item.label }));
@@ -1044,26 +1045,10 @@ function renderRole(roleCode, lang){
   var type = TYPE_OF[roleCode];
   var color = "var(--" + team + ")";
 
-  var head = el("div", { class:"role-head", style:"--c:" + color });
-  var top = el("div", { class:"role-top" });
-  var animal = el("span", { class:"role-animal" });
-  animal.append(icon(team === "wolves" ? "wolf" : "bear", 26));
-  top.append(animal);
-  top.append(el("span", { class:"role-code", text:roleCode }));
-  var tchip = el("span", { class:"role-type" });
-  tchip.append(icon(type === "anchor" ? "anchor" : "bolt", 15));
-  tchip.append(document.createTextNode(L.typeNames[type]));
-  top.append(tchip);
-  top.append(el("span", { class:"role-type", text:L.teamNames[team] }));
-  top.append(el("span", { class:"role-type", text:L.labels.twoPlayers }));
-  head.append(top);
-  head.append(el("h2", { text:R.title }));
-  head.append(el("p", { text:R.summary }));
-  wrap.append(head);
-
   // objectives
-  var bBlock = el("div", { class:"role-block" });
+  var bBlock = el("div", { class:"role-block", style:"--c:" + color });
   bBlock.append(el("h3", { text:L.labels.yourObjectives }));
+  bBlock.append(el("p", { class:"role-summary", text:R.summary }));
   var bGrid = el("div", { class:"bld-grid" });
   R.objectives.forEach(function(o){
     var info = o.b ? BUILDINGS[o.b] : null;
