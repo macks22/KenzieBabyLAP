@@ -535,7 +535,7 @@ var I18N = {
    "reaction": {
     "icon": "bolt",
     "title": "Reaction (R)",
-    "text": "A pair that moves to linked fights. Stay after.",
+    "text": "A pair that watches its assigned buildings. Relocate on a link or proactively when needed. Stay after.",
     "chips": []
    },
    "wolves": {
@@ -738,14 +738,14 @@ var I18N = {
    },
    "WR1": {
     "title": "Reaction → Castle",
-    "summary": "Wait at spawn for a call at the Observatory or West Workshop. Then attack the Castle at 10:00.",
+    "summary": "Watch the Observatory and West Workshop. Relocate when they are linked or need help. Then attack the Castle at 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
       "title": "Observatory + West Workshop",
       "meta": "Opening response · 00:00–10:00",
-      "note": "Wait at spawn. Move when linked. Stay for the fight."
+      "note": "Watch the buildings. Move on a link or when needed. Stay for the fight."
      },
      {
       "b": "castle",
@@ -755,8 +755,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "At 00:00, stay in the safe zone spawn. Wait for the first link.",
-      "When the Observatory or West Workshop is linked, relocate straight to it and fight together.",
+      "At 00:00, stay in the safe zone spawn and watch the Observatory and West Workshop.",
+      "Relocate straight to a building when it is linked or when you see it needs help. Fight together.",
       "Stay after the fight until the next call. No relocations from 09:00."
      ],
      [
@@ -772,14 +772,14 @@ var I18N = {
    },
    "WR2": {
     "title": "Roaming reaction",
-    "summary": "Wait at spawn for a call at the Portal or East Workshop. From 10:00, answer every call.",
+    "summary": "Watch the Portal and East Workshop. Relocate when they are linked or need help. From 10:00, answer every call.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
       "title": "Migration Portal + East Workshop",
       "meta": "Opening response · 00:00–10:00",
-      "note": "Wait at spawn. Move when linked. Stay for the fight."
+      "note": "Watch the buildings. Move on a link or when needed. Stay for the fight."
      },
      {
       "n": 2,
@@ -791,16 +791,17 @@ var I18N = {
     ],
     "phases": [
      [
-      "At 00:00, stay in the safe zone spawn. Wait for the first link.",
-      "When the Portal or East Workshop is linked, relocate straight to it and fight together.",
+      "At 00:00, stay in the safe zone spawn and watch the Portal and East Workshop.",
+      "Relocate straight to a building when it is linked or when you see it needs help. Fight together.",
       "Stay after the fight. Never patrol or chase."
      ],
      [
       "Answer links from all anchors and both tent pairs.",
+      "Watch those buildings and move proactively if one needs help.",
       "Call order: Portal, Workshops, Observatory, Castle, Relics, Altar, Tents."
      ],
      [
-      "Keep answering calls.",
+      "Keep watching and answering calls.",
       "If WR1 leaves the Castle after 13:00, roam as two pairs. Gather between calls."
      ]
     ],
@@ -866,14 +867,14 @@ var I18N = {
    },
    "BR1": {
     "title": "Reaction → War Relics",
-    "summary": "Wait at spawn for a call at the Top Healing Tents. Then take War Relics at 10:00.",
+    "summary": "Watch the Top Healing Tents. Relocate when they are linked or need help. Then take War Relics at 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "bears",
       "title": "Top Healing Tents",
       "meta": "Opening response · 00:00–10:00",
-      "note": "Wait at spawn. Move when linked. Stay for the fight."
+      "note": "Watch the buildings. Move on a link or when needed. Stay for the fight."
      },
      {
       "b": "relics",
@@ -883,8 +884,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "At 00:00, stay in the safe zone spawn. Wait for the first link.",
-      "When a Top Healing Tent is linked, relocate straight to it and fight together.",
+      "At 00:00, stay in the safe zone spawn and watch the Top Healing Tents.",
+      "Relocate straight to a tent when it is linked or when you see it needs help. Fight together.",
       "Stay after the fight until the next call."
      ],
      [
@@ -899,14 +900,14 @@ var I18N = {
    },
    "BR2": {
     "title": "Reaction → Cursed Altar",
-    "summary": "Wait at spawn for a call at the Bottom Healing Tents. Then take the Cursed Altar at 10:00.",
+    "summary": "Watch the Bottom Healing Tents. Relocate when they are linked or need help. Then take the Cursed Altar at 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "bears",
       "title": "Bottom Healing Tents",
       "meta": "Opening response · 00:00–10:00",
-      "note": "Wait at spawn. Move when linked. Stay for the fight."
+      "note": "Watch the buildings. Move on a link or when needed. Stay for the fight."
      },
      {
       "b": "altar",
@@ -916,8 +917,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "At 00:00, stay in the safe zone spawn. Wait for the first link.",
-      "When a Bottom Healing Tent is linked, relocate straight to it and fight together.",
+      "At 00:00, stay in the safe zone spawn and watch the Bottom Healing Tents.",
+      "Relocate straight to a tent when it is linked or when you see it needs help. Fight together.",
       "Stay after the fight until the next call."
      ],
      [
@@ -1027,7 +1028,7 @@ var I18N = {
      "When you relocate, troops that are marching are called back.",
      "If your base is burned to zero, you go back to the safe zone. Wait for the cooldown, or march from the safe zone at nearby buildings.",
      "Anchors: relocate to your building, then stay close to it.",
-     "Reaction: wait at the safe zone spawn at 00:00. When a building is linked, relocate straight there. Stay after. Never patrol or chase.",
+     "Reaction: wait at the safe zone spawn at 00:00 and watch your assigned buildings. Relocate when a building is linked, or proactively when it needs help. Stay after. Never patrol or chase.",
      "Save cooldowns for big fights and the 10:00 Castle. WR1 and WR2 avoid relocations from 09:00."
     ]
    },
@@ -1051,14 +1052,15 @@ var I18N = {
     ],
     "rules": [
      "If the primary is busy or on cooldown, the backup goes.",
-     "If both are down, anchors hold, or give up the building."
+     "If both are down, anchors hold, or give up the building.",
+     "Reaction pairs also watch their assigned buildings and relocate proactively when needed."
     ]
    },
    "castle": {
     "title": "Castle plan",
     "items": [
      "WR1 moves to the Castle at 10:00 and attacks. No call needed.",
-     "WR2 joins only when WR1 links the Castle.",
+     "WR2 joins when WR1 links the Castle or when the Castle clearly needs help.",
      "Anchors never leave their building for the Castle.",
      "If the Castle is not taken by 13:00, stop attacking. WR1 joins WR2 as a roamer.",
      "Out of troops? Switch to gather."
@@ -1301,7 +1303,7 @@ var I18N = {
    "reaction": {
     "icon": "bolt",
     "title": "Реакция (R)",
-    "text": "Пара, которая идёт на бой по ссылке. Оставайтесь после боя.",
+    "text": "Пара, которая следит за своими зданиями. Переселяется по ссылке или сама, когда нужна помощь. Остаётся после боя.",
     "chips": []
    },
    "wolves": {
@@ -1504,14 +1506,14 @@ var I18N = {
    },
    "WR1": {
     "title": "Реакция → Эликсирный замок",
-    "summary": "Ждите на спавне вызов в Обсерваторию или Западную мастерскую. Затем атакуйте Замок в 10:00.",
+    "summary": "Следите за Обсерваторией и Западной мастерской. Переселяйтесь, когда появится ссылка или нужна помощь. Затем атакуйте Замок в 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
       "title": "Обсерватория + Западная мастерская",
       "meta": "Ответ на вызов · 00:00–10:00",
-      "note": "Ждите на спавне. Идите по ссылке. Оставайтесь на бой."
+      "note": "Следите за зданиями. Идите по ссылке или когда нужна помощь. Оставайтесь на бой."
      },
      {
       "b": "castle",
@@ -1521,8 +1523,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "В 00:00 оставайтесь на спавне в безопасной зоне. Ждите первую ссылку.",
-      "Когда появится ссылка на Обсерваторию или Западную мастерскую, сразу переселитесь туда и сражайтесь вместе.",
+      "В 00:00 оставайтесь на спавне в безопасной зоне и следите за Обсерваторией и Западной мастерской.",
+      "Переселяйтесь прямо к зданию по ссылке или когда увидите, что нужна помощь. Сражайтесь вместе.",
       "Оставайтесь после боя до следующего вызова. С 09:00 не переселяйтесь."
      ],
      [
@@ -1538,14 +1540,14 @@ var I18N = {
    },
    "WR2": {
     "title": "Мобильная реакция",
-    "summary": "Ждите на спавне вызов в Портал или Восточную мастерскую. С 10:00 отвечайте на все вызовы.",
+    "summary": "Следите за Порталом и Восточной мастерской. Переселяйтесь, когда появится ссылка или нужна помощь. С 10:00 отвечайте на все вызовы.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
       "title": "Портал миграции + Восточная мастерская",
       "meta": "Ответ на вызов · 00:00–10:00",
-      "note": "Ждите на спавне. Идите по ссылке. Оставайтесь на бой."
+      "note": "Следите за зданиями. Идите по ссылке или когда нужна помощь. Оставайтесь на бой."
      },
      {
       "n": 2,
@@ -1557,16 +1559,17 @@ var I18N = {
     ],
     "phases": [
      [
-      "В 00:00 оставайтесь на спавне в безопасной зоне. Ждите первую ссылку.",
-      "Когда появится ссылка на Портал или Восточную мастерскую, сразу переселитесь туда и сражайтесь вместе.",
+      "В 00:00 оставайтесь на спавне в безопасной зоне и следите за Порталом и Восточной мастерской.",
+      "Переселяйтесь прямо к зданию по ссылке или когда увидите, что нужна помощь. Сражайтесь вместе.",
       "Оставайтесь после боя. Не патрулируйте и не гоняйтесь за врагом."
      ],
      [
       "Отвечайте на ссылки от всех якорей и обеих пар палаток.",
+      "Следите за этими зданиями и переходите сами, если нужна помощь.",
       "Порядок вызовов: Портал, мастерские, Обсерватория, Замок, реликвии, алтарь, палатки."
      ],
      [
-      "Продолжайте отвечать на вызовы.",
+      "Продолжайте следить за зданиями и отвечать на вызовы.",
       "Если WR1 уйдёт из Замка после 13:00, двигайтесь по карте двумя парами. Собирайте между вызовами."
      ]
     ],
@@ -1632,14 +1635,14 @@ var I18N = {
    },
    "BR1": {
     "title": "Реакция → Военные реликвии",
-    "summary": "Ждите на спавне вызов к Верхним лечебным палаткам. Затем возьмите Военные реликвии в 10:00.",
+    "summary": "Следите за Верхними лечебными палатками. Переселяйтесь, когда появится ссылка или нужна помощь. Затем возьмите Военные реликвии в 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "bears",
       "title": "Верхние лечебные палатки",
       "meta": "Ответ на вызов · 00:00–10:00",
-      "note": "Ждите на спавне. Идите по ссылке. Оставайтесь на бой."
+      "note": "Следите за зданиями. Идите по ссылке или когда нужна помощь. Оставайтесь на бой."
      },
      {
       "b": "relics",
@@ -1649,8 +1652,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "В 00:00 оставайтесь на спавне в безопасной зоне. Ждите первую ссылку.",
-      "Когда появится ссылка на Верхнюю лечебную палатку, сразу переселитесь туда и сражайтесь вместе.",
+      "В 00:00 оставайтесь на спавне в безопасной зоне и следите за Верхними лечебными палатками.",
+      "Переселяйтесь прямо к палатке по ссылке или когда увидите, что нужна помощь. Сражайтесь вместе.",
       "Оставайтесь после боя до следующего вызова."
      ],
      [
@@ -1665,14 +1668,14 @@ var I18N = {
    },
    "BR2": {
     "title": "Реакция → Проклятый алтарь",
-    "summary": "Ждите на спавне вызов к Нижним лечебным палаткам. Затем возьмите Проклятый алтарь в 10:00.",
+    "summary": "Следите за Нижними лечебными палатками. Переселяйтесь, когда появится ссылка или нужна помощь. Затем возьмите Проклятый алтарь в 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "bears",
       "title": "Нижние лечебные палатки",
       "meta": "Ответ на вызов · 00:00–10:00",
-      "note": "Ждите на спавне. Идите по ссылке. Оставайтесь на бой."
+      "note": "Следите за зданиями. Идите по ссылке или когда нужна помощь. Оставайтесь на бой."
      },
      {
       "b": "altar",
@@ -1682,8 +1685,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "В 00:00 оставайтесь на спавне в безопасной зоне. Ждите первую ссылку.",
-      "Когда появится ссылка на Нижнюю лечебную палатку, сразу переселитесь туда и сражайтесь вместе.",
+      "В 00:00 оставайтесь на спавне в безопасной зоне и следите за Нижними лечебными палатками.",
+      "Переселяйтесь прямо к палатке по ссылке или когда увидите, что нужна помощь. Сражайтесь вместе.",
       "Оставайтесь после боя до следующего вызова."
      ],
      [
@@ -1793,7 +1796,7 @@ var I18N = {
      "При переселении все марширующие войска возвращаются.",
      "Если вашу базу сожгли дотла, вы возвращаетесь в безопасную зону. Ждите перезарядку или отправляйте марши из безопасной зоны к ближайшим зданиям.",
      "Якоря: переселитесь к своему зданию и будьте рядом с ним.",
-     "Реакция: в 00:00 ждите на спавне в безопасной зоне. Когда появится ссылка на здание, сразу переселитесь туда. Оставайтесь после боя. Не патрулируйте и не гоняйтесь за врагом.",
+     "Реакция: в 00:00 ждите на спавне в безопасной зоне и следите за своими зданиями. Переселяйтесь по ссылке или сами, когда нужна помощь. Оставайтесь после боя. Не патрулируйте и не гоняйтесь за врагом.",
      "Берегите перезарядку для больших боёв и Замка в 10:00. WR1 и WR2 не переселяются с 09:00."
     ]
    },
@@ -1817,14 +1820,15 @@ var I18N = {
     ],
     "rules": [
      "Если основной занят или на перезарядке, идёт запасной.",
-     "Если оба недоступны, якоря держатся сами или отдают здание."
+     "Если оба недоступны, якоря держатся сами или отдают здание.",
+     "Реактивные пары также следят за своими зданиями и переселяются сами, когда нужна помощь."
     ]
    },
    "castle": {
     "title": "План по Замку",
     "items": [
      "WR1 идёт к Замку в 10:00 и атакует. Вызов не нужен.",
-     "WR2 идёт только по ссылке WR1 на Замок.",
+     "WR2 идёт по ссылке WR1 на Замок или когда Замку явно нужна помощь.",
      "Якоря никогда не бросают своё здание ради Замка.",
      "Если Замок не взят к 13:00, прекратите атаку. WR1 присоединяется к WR2 как свободная реакция.",
      "Кончились войска? Переходите на сбор."
@@ -2067,7 +2071,7 @@ var I18N = {
    "reaction": {
     "icon": "bolt",
     "title": "Reaktion (R)",
-    "text": "Ein Paar, das zu verlinkten Kämpfen zieht. Bleibt danach dort.",
+    "text": "Ein Paar, das seine Gebäude beobachtet. Zieht bei einem Link um oder selbstständig, wenn Hilfe nötig ist. Bleibt danach.",
     "chips": []
    },
    "wolves": {
@@ -2270,14 +2274,14 @@ var I18N = {
    },
    "WR1": {
     "title": "Reaktion → Elixirburg",
-    "summary": "Warte am Spawn auf einen Ruf zum Observatorium oder zur Westwerkstatt. Greif dann um 10:00 die Burg an.",
+    "summary": "Behaltet Observatorium und Westwerkstatt im Blick. Zieht um, wenn sie verlinkt werden oder Hilfe brauchen. Greift dann um 10:00 die Burg an.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
       "title": "Observatorium + Westwerkstatt",
       "meta": "Erstreaktion · 00:00–10:00",
-      "note": "Am Spawn warten. Bei Link losgehen. Für den Kampf bleiben."
+      "note": "Behaltet die Gebäude im Blick. Zieht bei einem Link oder bei Bedarf um. Bleibt für den Kampf."
      },
      {
       "b": "castle",
@@ -2287,8 +2291,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "Bleib um 00:00 am Spawn in der sicheren Zone. Warte auf den ersten Link.",
-      "Wenn Observatorium oder Westwerkstatt verlinkt sind, siedle direkt dorthin um und kämpft zusammen.",
+      "Bleib um 00:00 am Spawn in der sicheren Zone und behalte Observatorium und Westwerkstatt im Blick.",
+      "Zieh direkt zu einem Gebäude um, wenn es verlinkt wird oder du siehst, dass es Hilfe braucht. Kämpft zusammen.",
       "Nach dem Kampf bis zum nächsten Ruf bleiben. Ab 09:00 nicht mehr umsiedeln."
      ],
      [
@@ -2304,14 +2308,14 @@ var I18N = {
    },
    "WR2": {
     "title": "Mobile Reaktion",
-    "summary": "Warte am Spawn auf einen Ruf zum Portal oder zur Ostwerkstatt. Ab 10:00 beantwortest du jeden Ruf.",
+    "summary": "Behaltet Portal und Ostwerkstatt im Blick. Zieht um, wenn sie verlinkt werden oder Hilfe brauchen. Ab 10:00 beantwortet WR2 jeden Ruf.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
       "title": "Migrationsportal + Ostwerkstatt",
       "meta": "Erstreaktion · 00:00–10:00",
-      "note": "Am Spawn warten. Bei Link losgehen. Für den Kampf bleiben."
+      "note": "Behaltet die Gebäude im Blick. Zieht bei einem Link oder bei Bedarf um. Bleibt für den Kampf."
      },
      {
       "n": 2,
@@ -2323,16 +2327,17 @@ var I18N = {
     ],
     "phases": [
      [
-      "Bleib um 00:00 am Spawn in der sicheren Zone. Warte auf den ersten Link.",
-      "Wenn Portal oder Ostwerkstatt verlinkt sind, siedle direkt dorthin um und kämpft zusammen.",
+      "Bleib um 00:00 am Spawn in der sicheren Zone und behalte Portal und Ostwerkstatt im Blick.",
+      "Zieh direkt zu einem Gebäude um, wenn es verlinkt wird oder du siehst, dass es Hilfe braucht. Kämpft zusammen.",
       "Nach dem Kampf bleiben. Nicht patrouillieren oder jagen."
      ],
      [
       "Beantworte Links von allen Ankern und beiden Zeltpaaren.",
+      "Behalte diese Gebäude im Blick und zieh selbstständig um, wenn eines Hilfe braucht.",
       "Reihenfolge: Portal, Werkstätten, Observatorium, Burg, Relikte, Altar, Zelte."
      ],
      [
-      "Weiter Rufe beantworten.",
+      "Behalte die Gebäude im Blick und beantworte weiter Rufe.",
       "Wenn WR1 nach 13:00 die Burg verlässt, zieht ihr als zwei Paare umher. Zwischen Rufen sammeln."
      ]
     ],
@@ -2398,14 +2403,14 @@ var I18N = {
    },
    "BR1": {
     "title": "Reaktion → Kriegsrelikte",
-    "summary": "Warte am Spawn auf einen Ruf zu den Oberen Heilzelten. Nimm dann um 10:00 die Kriegsrelikte.",
+    "summary": "Behaltet die Oberen Heilzelte im Blick. Zieht um, wenn sie verlinkt werden oder Hilfe brauchen. Nehmt dann um 10:00 die Kriegsrelikte.",
     "objectives": [
      {
       "n": 1,
       "kind": "bears",
       "title": "Obere Heilzelte",
       "meta": "Erstreaktion · 00:00–10:00",
-      "note": "Am Spawn warten. Bei Link losgehen. Für den Kampf bleiben."
+      "note": "Behaltet die Gebäude im Blick. Zieht bei einem Link oder bei Bedarf um. Bleibt für den Kampf."
      },
      {
       "b": "relics",
@@ -2415,8 +2420,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "Bleib um 00:00 am Spawn in der sicheren Zone. Warte auf den ersten Link.",
-      "Wenn ein Oberes Heilzelt verlinkt wird, siedle direkt dorthin um und kämpft zusammen.",
+      "Bleib um 00:00 am Spawn in der sicheren Zone und behalte die Oberen Heilzelte im Blick.",
+      "Zieh direkt zu einem Zelt um, wenn es verlinkt wird oder du siehst, dass es Hilfe braucht. Kämpft zusammen.",
       "Nach dem Kampf bis zum nächsten Ruf bleiben."
      ],
      [
@@ -2431,14 +2436,14 @@ var I18N = {
    },
    "BR2": {
     "title": "Reaktion → Fluchaltar",
-    "summary": "Warte am Spawn auf einen Ruf zu den Unteren Heilzelten. Nimm dann um 10:00 den Fluchaltar.",
+    "summary": "Behaltet die Unteren Heilzelte im Blick. Zieht um, wenn sie verlinkt werden oder Hilfe brauchen. Nehmt dann um 10:00 den Fluchaltar.",
     "objectives": [
      {
       "n": 1,
       "kind": "bears",
       "title": "Untere Heilzelte",
       "meta": "Erstreaktion · 00:00–10:00",
-      "note": "Am Spawn warten. Bei Link losgehen. Für den Kampf bleiben."
+      "note": "Behaltet die Gebäude im Blick. Zieht bei einem Link oder bei Bedarf um. Bleibt für den Kampf."
      },
      {
       "b": "altar",
@@ -2448,8 +2453,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "Bleib um 00:00 am Spawn in der sicheren Zone. Warte auf den ersten Link.",
-      "Wenn ein Unteres Heilzelt verlinkt wird, siedle direkt dorthin um und kämpft zusammen.",
+      "Bleib um 00:00 am Spawn in der sicheren Zone und behalte die Unteren Heilzelte im Blick.",
+      "Zieh direkt zu einem Zelt um, wenn es verlinkt wird oder du siehst, dass es Hilfe braucht. Kämpft zusammen.",
       "Nach dem Kampf bis zum nächsten Ruf bleiben."
      ],
      [
@@ -2559,7 +2564,7 @@ var I18N = {
      "Bei einer Umsiedlung werden marschierende Truppen zurückgerufen.",
      "Wenn deine Basis auf null gebrannt wird, gehst du zurück in die sichere Zone. Warte auf die Abklingzeit oder marschiere von der sicheren Zone zu nahen Gebäuden.",
      "Anker: Siedle zu deinem Gebäude um und bleib dort in der Nähe.",
-     "Reaktion: Warte um 00:00 am Spawn in der sicheren Zone. Wenn ein Gebäude verlinkt wird, siedle direkt dorthin um. Bleib danach dort. Nicht patrouillieren oder jagen.",
+     "Reaktion: Warte um 00:00 am Spawn in der sicheren Zone und behalte deine Gebäude im Blick. Siedle um, wenn ein Gebäude verlinkt wird oder selbstständig, wenn es Hilfe braucht. Bleib danach dort. Nicht patrouillieren oder jagen.",
      "Spare Abklingzeiten für große Kämpfe und die Burg um 10:00. WR1 und WR2 siedeln ab 09:00 nicht mehr um."
     ]
    },
@@ -2583,14 +2588,15 @@ var I18N = {
     ],
     "rules": [
      "Wenn das Hauptpaar beschäftigt oder auf Abklingzeit ist, geht das Ersatzpaar.",
-     "Sind beide nicht da, halten Anker selbst oder geben das Gebäude auf."
+     "Sind beide nicht da, halten Anker selbst oder geben das Gebäude auf.",
+     "Reaktionspaare behalten ihre Gebäude auch selbst im Blick und siedeln selbstständig um, wenn Hilfe nötig ist."
     ]
    },
    "castle": {
     "title": "Burg-Plan",
     "items": [
      "WR1 zieht um 10:00 zur Burg und greift an. Kein Ruf nötig.",
-     "WR2 kommt nur dazu, wenn WR1 die Burg verlinkt.",
+     "WR2 kommt dazu, wenn WR1 die Burg verlinkt oder wenn die Burg klar Hilfe braucht.",
      "Anker verlassen ihr Gebäude nie für die Burg.",
      "Wenn die Burg bis 13:00 nicht genommen ist, Angriff stoppen. WR1 zieht dann mit WR2 umher.",
      "Truppen leer? Auf Sammeln umstellen."
@@ -2833,7 +2839,7 @@ var I18N = {
    "reaction": {
     "icon": "bolt",
     "title": "الاستجابة (R)",
-    "text": "ثنائي ينتقل إلى المعارك المطلوبة عبر الرابط. ابقَ بعدها.",
+    "text": "ثنائي يراقب مبانيه المخصصة. ينتقل عند الرابط أو تلقائيًا عند الحاجة. يبقى بعد القتال.",
     "chips": []
    },
    "wolves": {
@@ -3036,14 +3042,14 @@ var I18N = {
    },
    "WR1": {
     "title": "الاستجابة إلى القلعة",
-    "summary": "انتظر في نقطة الظهور نداءً إلى المرصد أو الورشة الغربية. ثم اهجم على القلعة عند 10:00.",
+    "summary": "راقب المرصد والورشة الغربية. انتقل عندما يُرسل رابطهما أو عند الحاجة للمساعدة. ثم اهجم على القلعة عند 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
       "title": "المرصد + الورشة الغربية",
       "meta": "استجابة البداية · ⁦00:00–10:00⁩",
-      "note": "انتظر في نقطة الظهور. تحرّك عند الرابط. ابقَ للقتال."
+      "note": "راقب المباني. تحرّك عند الرابط أو عند الحاجة. ابقَ للقتال."
      },
      {
       "b": "castle",
@@ -3053,8 +3059,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة. انتظر أول رابط.",
-      "عندما يظهر رابط المرصد أو الورشة الغربية، انتقل مباشرة إليها وقاتلوا معًا.",
+      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة وراقب المرصد والورشة الغربية.",
+      "انتقل مباشرة إلى المبنى عند وصول رابطه أو عندما ترى أنه يحتاج مساعدة. قاتلوا معًا.",
       "ابقَ بعد القتال حتى النداء التالي. لا انتقالات من 09:00."
      ],
      [
@@ -3070,14 +3076,14 @@ var I18N = {
    },
    "WR2": {
     "title": "استجابة متجولة",
-    "summary": "انتظر في نقطة الظهور نداءً إلى البوابة أو الورشة الشرقية. من 10:00 استجب لكل النداءات.",
+    "summary": "راقب البوابة والورشة الشرقية. انتقل عندما يُرسل رابطهما أو عند الحاجة للمساعدة. من 10:00 استجب لكل النداءات.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
       "title": "بوابة الترحيل + الورشة الشرقية",
       "meta": "استجابة البداية · ⁦00:00–10:00⁩",
-      "note": "انتظر في نقطة الظهور. تحرّك عند الرابط. ابقَ للقتال."
+      "note": "راقب المباني. تحرّك عند الرابط أو عند الحاجة. ابقَ للقتال."
      },
      {
       "n": 2,
@@ -3089,16 +3095,17 @@ var I18N = {
     ],
     "phases": [
      [
-      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة. انتظر أول رابط.",
-      "عندما يظهر رابط البوابة أو الورشة الشرقية، انتقل مباشرة إليها وقاتلوا معًا.",
+      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة وراقب البوابة والورشة الشرقية.",
+      "انتقل مباشرة إلى المبنى عند وصول رابطه أو عندما ترى أنه يحتاج مساعدة. قاتلوا معًا.",
       "ابقَ بعد القتال. لا تتجول ولا تطارد."
      ],
      [
       "استجب لروابط جميع المراسي وزوجي الخيام.",
+      "راقب هذه المباني وتحرّك تلقائيًا إذا احتاج أحدها إلى مساعدة.",
       "ترتيب النداءات: البوابة، الورش، المرصد، القلعة، الآثار، المذبح، الخيام."
      ],
      [
-      "واصل الاستجابة للنداءات.",
+      "واصل مراقبة المباني والاستجابة للنداءات.",
       "إذا ترك WR1 القلعة بعد 13:00، تجوّلا كثنائيين. اجمعوا بين النداءات."
      ]
     ],
@@ -3164,14 +3171,14 @@ var I18N = {
    },
    "BR1": {
     "title": "الاستجابة إلى آثار الحرب",
-    "summary": "انتظر في نقطة الظهور نداءً إلى خيام العلاج العلوية. ثم احتل آثار الحرب عند 10:00.",
+    "summary": "راقب خيام العلاج العلوية. انتقل عندما يُرسل رابطها أو عند الحاجة للمساعدة. ثم احتل آثار الحرب عند 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "bears",
       "title": "خيام العلاج العلوية",
       "meta": "استجابة البداية · ⁦00:00–10:00⁩",
-      "note": "انتظر في نقطة الظهور. تحرّك عند الرابط. ابقَ للقتال."
+      "note": "راقب المباني. تحرّك عند الرابط أو عند الحاجة. ابقَ للقتال."
      },
      {
       "b": "relics",
@@ -3181,8 +3188,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة. انتظر أول رابط.",
-      "عندما يظهر رابط خيمة علاج علوية، انتقل مباشرة إليها وقاتلوا معًا.",
+      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة وراقب خيام العلاج العلوية.",
+      "انتقل مباشرة إلى الخيمة عند وصول رابطها أو عندما ترى أنها تحتاج مساعدة. قاتلوا معًا.",
       "ابقَ بعد القتال حتى النداء التالي."
      ],
      [
@@ -3197,14 +3204,14 @@ var I18N = {
    },
    "BR2": {
     "title": "الاستجابة إلى المذبح الملعون",
-    "summary": "انتظر في نقطة الظهور نداءً إلى خيام العلاج السفلية. ثم احتل المذبح الملعون عند 10:00.",
+    "summary": "راقب خيام العلاج السفلية. انتقل عندما يُرسل رابطها أو عند الحاجة للمساعدة. ثم احتل المذبح الملعون عند 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "bears",
       "title": "خيام العلاج السفلية",
       "meta": "استجابة البداية · ⁦00:00–10:00⁩",
-      "note": "انتظر في نقطة الظهور. تحرّك عند الرابط. ابقَ للقتال."
+      "note": "راقب المباني. تحرّك عند الرابط أو عند الحاجة. ابقَ للقتال."
      },
      {
       "b": "altar",
@@ -3214,8 +3221,8 @@ var I18N = {
     ],
     "phases": [
      [
-      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة. انتظر أول رابط.",
-      "عندما يظهر رابط خيمة علاج سفلية، انتقل مباشرة إليها وقاتلوا معًا.",
+      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة وراقب خيام العلاج السفلية.",
+      "انتقل مباشرة إلى الخيمة عند وصول رابطها أو عندما ترى أنها تحتاج مساعدة. قاتلوا معًا.",
       "ابقَ بعد القتال حتى النداء التالي."
      ],
      [
@@ -3325,7 +3332,7 @@ var I18N = {
      "عند الانتقال، تُستدعى القوات التي كانت تزحف.",
      "إذا أُحرقت قاعدتك بالكامل، تعود إلى المنطقة الآمنة. انتظر التبريد أو أرسل زحفًا من المنطقة الآمنة إلى المباني القريبة.",
      "المراسي: انتقل إلى مبناك وابقَ قريبًا منه.",
-     "الاستجابة: عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة. عندما يظهر رابط مبنى، انتقل إليه مباشرة. ابقَ بعده. لا تتجول ولا تطارد.",
+     "الاستجابة: عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة وراقب مبناك المخصصة. انتقل عند وصول رابط المبنى أو تلقائيًا عندما يحتاج إلى مساعدة. ابقَ بعده. لا تتجول ولا تطارد.",
      "احتفظ بالتبريد للمعارك الكبيرة والقلعة في 10:00. يتجنب WR1 وWR2 الانتقال من 09:00."
     ]
    },
@@ -3349,14 +3356,15 @@ var I18N = {
     ],
     "rules": [
      "إذا كان الأساسي مشغولًا أو في وقت تبريد، يذهب الاحتياطي.",
-     "إذا غاب الاثنان، يثبت المراسي أو يتخلون عن المبنى."
+     "إذا غاب الاثنان، يثبت المراسي أو يتخلون عن المبنى.",
+     "يراقب ثنائي الاستجابة أيضًا مبانيه المخصصة وينتقل تلقائيًا عند الحاجة إلى مساعدة."
     ]
    },
    "castle": {
     "title": "خطة القلعة",
     "items": [
      "ينتقل WR1 إلى القلعة عند 10:00 ويهجم. لا حاجة لنداء.",
-     "لا ينضم WR2 إلا عندما يرسل WR1 رابط القلعة.",
+     "ينضم WR2 عندما يرسل WR1 رابط القلعة أو عندما تحتاج القلعة إلى مساعدة واضحة.",
      "لا يترك المراسي مبانيهم من أجل القلعة أبدًا.",
      "إذا لم تُحتَل القلعة بحلول 13:00، أوقف الهجوم. ينضم WR1 إلى WR2 كاستجابة متجولة.",
      "نفدت القوات؟ انتقل إلى الجمع."
