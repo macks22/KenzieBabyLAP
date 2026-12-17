@@ -151,6 +151,11 @@ h1{font-family:var(--font-head); font-size:34px; line-height:1.12; letter-spacin
 .calls-chips{display:flex; flex-wrap:wrap; gap:6px;}
 .call-chip{font-size:15px; border:1px solid var(--line); border-radius:999px; padding:2px 9px; background:var(--surface);}
 .call-chip.primary{border-color:var(--c); color:var(--ink); font-weight:600;}
+.att-note{font-size:16px; color:var(--ink-2); margin:0 0 8px;}
+.att-rows{display:grid; gap:6px;}
+.att-row{display:grid; grid-template-columns:190px minmax(0,1fr); gap:10px; align-items:baseline; font-size:17px; border:1px solid var(--line); border-radius:8px; padding:8px 12px; background:var(--surface);}
+.att-range{font-family:var(--font-head); font-weight:700; font-size:15px; color:var(--ink-2);}
+.att-action{min-width:0;}
 /* table */
 .tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius);}
 table.matrix{border-collapse:collapse; width:100%; min-width:560px; font-size:17px;}
@@ -271,6 +276,7 @@ details.ov > summary:hover{background:var(--bg);}
   .tl-step{padding:0 0 14px 40px; text-align:left;}
   .tl-dot{left:2px; top:2px; transform:none;}
   .resp-row{grid-template-columns:1fr; gap:2px;}
+  .att-row{grid-template-columns:1fr; gap:2px;}
   .calls-row{grid-template-columns:1fr; gap:3px;}
   .bar-row{grid-template-columns:minmax(0,1fr) 70px 40px; gap:8px;}
   .bar-name{font-size:16px;}
@@ -293,7 +299,7 @@ details.ov > summary:hover{background:var(--bg);}
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">RIOT · Elixir Scramble<small>Role guide — Last Asylum: Plague</small></div>
+    <div class="brand">RIOT · Elixir Scramble<small data-i18n="brandSub">Role guide — Last Asylum: Plague</small></div>
     <div class="controls">
       <div class="field">
         <label for="lang-select" data-i18n="langLabel">Language</label>
@@ -400,297 +406,2306 @@ var CHART_ROWS = [
   { b:"portal", count:"" }
 ];
 
+var LOW_ATTENDANCE = {
+  WA1:[{ range:"all", action:"stay" }],
+  WA2:[{ range:"p10", action:"stay" }, { range:"d9", action:"switch", to:"WR2" }],
+  WA3:[{ range:"p8", action:"stay" }, { range:"r6_7", action:"spawn", west:"stay", east:"switch", to:"WR2" }, { range:"d5", action:"switch", to:"WR2" }],
+  WA4:[{ range:"p8", action:"stay" }, { range:"r6_7", action:"spawn", east:"stay", west:"switch", to:"WR2" }, { range:"d5", action:"switch", to:"WR2" }],
+  WR1:[{ range:"p12", action:"stay" }, { range:"d11", action:"switch", to:"WR2", note:"noCastle" }],
+  WR2:[{ range:"all", action:"stay" }],
+  BR1:[{ range:"p16", action:"stay" }, { range:"d15", action:"switch", to:"WR2", note:"roamOrGather" }],
+  BR2:[{ range:"p16", action:"stay" }, { range:"d15", action:"switch", to:"WR2", note:"roamOrGather" }],
+  BA1:[{ range:"n20", action:"stay" }, { range:"r18_19", action:"spawn", west:"switch", east:"stay", to:"BA2" }, { range:"r16_17", action:"switch", to:"BR1" }, { range:"d15", action:"switch", to:"WR2", note:"roamOrGather" }],
+  BA2:[{ range:"n20", action:"stay" }, { range:"r18_19", action:"spawn", east:"switch", west:"stay", to:"BA1" }, { range:"r16_17", action:"switch", to:"BR2" }, { range:"d15", action:"switch", to:"WR2", note:"roamOrGather" }]
+};
+
 var I18N = {
-  en: {
-    langLabel:"Language",
-    roleLabel:"Role",
-    langName:"English",
-    chooseRole:"Choose your role…",
-    teamNames:{ wolves:"Wolves", bears:"Bears" },
-    typeNames:{ anchor:"Anchor", reaction:"Reaction" },
-    conceptsTitle:"How RIOT plays",
-    principlesTitle:"Key principles",
-    principles:["Link a building for help","Relocate to fight, not to patrol","Fight for points, not kills"],
-    labels:{
-      wolves:"Wolves", bears:"Bears",
-      twoPlayers:"2 players",
-      yourObjectives:"Your objectives",
-      yourBattle:"Your battle",
-      ifYouLink:"If you link for help",
-      yourCalls:"When you respond",
-      yourMap:"Your map",
-      opens:"opens",
-      phaseTimes:["00:00–10:00","10:00–13:00","13:00–30:00"],
-      whenOpening:"00:00–10:00", whenMid:"10:00 onward",
-      primary:"primary", backup:"backup",
-      jobPrimary:"Primary", jobBackup:"Backup",
-      mapNote:"Numbers: 1 = opening objective · 2 = from 10:00. Other buildings are dimmed. Herb camps appear at 13:00.",
-      mapSource:"Map redrawn from the Last Asylum wiki Elixir Race map.",
-      keyHerb:"Herb camp",
-      keyWolves:"Wolves objective",
-      keyBears:"Bears objective",
-      dash:"—",
-      modesTitle:"When troops run low"
+ "en": {
+  "langLabel": "Language",
+  "roleLabel": "Role",
+  "langName": "English",
+  "brandSub": "Role guide — Last Asylum: Plague",
+  "chooseRole": "Choose your role…",
+  "teamNames": {
+   "wolves": "Wolves",
+   "bears": "Bears"
+  },
+  "typeNames": {
+   "anchor": "Anchor",
+   "reaction": "Reaction"
+  },
+  "conceptsTitle": "How RIOT plays",
+  "principlesTitle": "Key principles",
+  "principles": [
+   "Link a building for help",
+   "Relocate to fight, not to patrol",
+   "Fight for points, not kills"
+  ],
+  "labels": {
+   "wolves": "Wolves",
+   "bears": "Bears",
+   "twoPlayers": "2 players",
+   "yourObjectives": "Your objectives",
+   "yourBattle": "Your battle",
+   "ifYouLink": "If you link for help",
+   "yourCalls": "When you respond",
+   "yourMap": "Your map",
+   "opens": "opens",
+   "phaseTimes": [
+    "00:00–10:00",
+    "10:00–13:00",
+    "13:00–30:00"
+   ],
+   "whenOpening": "00:00–10:00",
+   "whenMid": "10:00 onward",
+   "primary": "primary",
+   "backup": "backup",
+   "jobPrimary": "Primary",
+   "jobBackup": "Backup",
+   "mapNote": "Numbers: 1 = opening objective · 2 = from 10:00. Other buildings are dimmed. Herb camps appear at 13:00.",
+   "mapSource": "Map redrawn from the Last Asylum wiki Elixir Race map.",
+   "keyHerb": "Herb camp",
+   "keyWolves": "Wolves objective",
+   "keyBears": "Bears objective",
+   "spawnWest": "West",
+   "spawnEast": "East",
+   "dash": "—",
+   "modesTitle": "When troops run low",
+   "ptsPerSec": "pts/s",
+   "pointsPerSecond": "points per second",
+   "response": {
+    "portal": "Migration Portal",
+    "observatory": "Observatory",
+    "workshopW": "West Alchemy Workshop",
+    "workshopE": "East Alchemy Workshop",
+    "tentsTop": "Top Healing Tents",
+    "tentsBot": "Bottom Healing Tents",
+    "castle": "Elixir Castle",
+    "relics": "War Relics",
+    "altar": "Cursed Altar"
+   }
+  },
+  "attendance": {
+   "title": "If fewer players show",
+   "note": "Based on total players on the field. If your partner is missing, hold alone and link early.",
+   "ranges": {
+    "all": "Any number of players",
+    "n20": "20 players",
+    "r18_19": "18–19 players",
+    "r16_17": "16–17 players",
+    "p16": "16 or more players",
+    "p12": "12 or more players",
+    "p10": "10 or more players",
+    "p8": "8 or more players",
+    "r6_7": "6–7 players",
+    "d15": "15 or fewer players",
+    "d11": "11 or fewer players",
+    "d9": "9 or fewer players",
+    "d5": "5 or fewer players"
+   },
+   "stay": "Stay {role}.",
+   "switch": "Switch to {to}.",
+   "spawnWest": "If we spawn West: {action}",
+   "spawnEast": "If we spawn East: {action}",
+   "notes": {
+    "noCastle": "No Castle attack.",
+    "roamOrGather": "Roam or gather."
+   }
+  },
+  "concepts": {
+   "pairs": {
+    "icon": "pair",
+    "title": "Pairs",
+    "text": "Every role is 2 players. Stay together. Each pair is an Anchor or a Reaction pair.",
+    "chips": []
+   },
+   "anchors": {
+    "icon": "anchor",
+    "title": "Anchors (A)",
+    "text": "A pair that holds one building. Stay close to it. Link it for help.",
+    "chips": []
+   },
+   "reaction": {
+    "icon": "bolt",
+    "title": "Reaction (R)",
+    "text": "A pair that moves to linked fights. Stay after.",
+    "chips": []
+   },
+   "wolves": {
+    "icon": "wolf",
+    "title": "Wolves",
+    "text": "Strong fighters. Take the key objectives.",
+    "chips": [
+     "WA1–WA4 anchors",
+     "WR1–WR2 reaction"
+    ]
+   },
+   "bears": {
+    "icon": "bear",
+    "title": "Bears",
+    "text": "Hold tents and buffs. Gather herbs.",
+    "chips": [
+     "BA1–BA2 anchors",
+     "BR1–BR2 reaction"
+    ]
+   },
+   "connector": "Every pair takes an objective. Objectives are split into two teams: Wolves and Bears."
+  },
+  "welcome": {
+   "eyebrow": "Elixir Scramble · RIOT",
+   "title": "Know your job before the gate opens.",
+   "body": "Pick your role in the menu above to see your objectives, your plan, and your map."
+  },
+  "buildings": {
+   "castle": {
+    "name": "Elixir Castle",
+    "short": "Elixir Castle",
+    "map": "Castle",
+    "buff": "Highest direct scoring"
+   },
+   "workshopW": {
+    "name": "West Alchemy Workshop",
+    "short": "West Workshop",
+    "map": "West Workshop",
+    "buff": "High continuous scoring"
+   },
+   "workshopE": {
+    "name": "East Alchemy Workshop",
+    "short": "East Workshop",
+    "map": "East Workshop",
+    "buff": "High continuous scoring"
+   },
+   "tentTopA": {
+    "name": "Healing Tent",
+    "short": "Top Healing Tent",
+    "map": "Top Tent",
+    "buff": "Heals wounded troops"
+   },
+   "tentTopB": {
+    "name": "Healing Tent",
+    "short": "Top Healing Tent",
+    "map": "Top Tent",
+    "buff": "Heals wounded troops"
+   },
+   "tentBotA": {
+    "name": "Healing Tent",
+    "short": "Bottom Healing Tent",
+    "map": "Bottom Tent",
+    "buff": "Heals wounded troops"
+   },
+   "tentBotB": {
+    "name": "Healing Tent",
+    "short": "Bottom Healing Tent",
+    "map": "Bottom Tent",
+    "buff": "Heals wounded troops"
+   },
+   "observatory": {
+    "name": "Observatory",
+    "short": "Observatory",
+    "map": "Observatory",
+    "buff": "+10% allied scoring"
+   },
+   "relics": {
+    "name": "War Relics",
+    "short": "War Relics",
+    "map": "War Relics",
+    "buff": "+15% allied hero atk, def, hp"
+   },
+   "altar": {
+    "name": "Cursed Altar",
+    "short": "Cursed Altar",
+    "map": "Cursed Altar",
+    "buff": "−15% enemy hero atk, def, hp"
+   },
+   "portal": {
+    "name": "Migration Portal",
+    "short": "Migration Portal",
+    "map": "Portal",
+    "buff": "−50% relocation cooldown"
+   }
+  },
+  "roles": {
+   "WA1": {
+    "title": "Migration Portal",
+    "summary": "Hold the Portal. It halves relocation cooldowns.",
+    "objectives": [
+     {
+      "b": "portal",
+      "n": 1,
+      "note": "Hold from 00:00. Stay near the Portal."
+     }
+    ],
+    "phases": [
+     [
+      "Capture the Portal at 00:00 and hold it.",
+      "Relocate to the Portal, then stay near it."
+     ],
+     [
+      "Keep holding.",
+      "Do not leave for fights or gathering."
+     ],
+     [
+      "Hold while safe.",
+      "Gather with spare squads. Pick up Medkits."
+     ]
+    ],
+    "mapNote": "1 = your objective."
+   },
+   "WA2": {
+    "title": "Observatory",
+    "summary": "Hold the Observatory for the +10% scoring bonus.",
+    "objectives": [
+     {
+      "b": "observatory",
+      "n": 1,
+      "note": "Hold from 00:00. Stay near the Observatory."
+     }
+    ],
+    "phases": [
+     [
+      "Capture the Observatory at 00:00 and hold it.",
+      "Relocate to the Observatory, then stay near it."
+     ],
+     [
+      "Keep holding.",
+      "Do not leave for fights or gathering."
+     ],
+     [
+      "Hold while safe.",
+      "Gather with spare squads. Pick up Medkits."
+     ]
+    ],
+    "mapNote": "1 = your objective."
+   },
+   "WA3": {
+    "title": "West Alchemy Workshop",
+    "summary": "Hold the West Workshop. It scores 30 points each second.",
+    "objectives": [
+     {
+      "b": "workshopW",
+      "n": 1,
+      "note": "Hold from 00:00. Stay near the Workshop."
+     }
+    ],
+    "phases": [
+     [
+      "Capture the West Workshop at 00:00 and hold it.",
+      "Relocate to the Workshop, then stay near it."
+     ],
+     [
+      "Keep holding.",
+      "Do not leave for fights or gathering."
+     ],
+     [
+      "Hold while safe.",
+      "Gather with spare squads. Pick up Medkits."
+     ]
+    ],
+    "mapNote": "1 = your objective."
+   },
+   "WA4": {
+    "title": "East Alchemy Workshop",
+    "summary": "Hold the East Workshop. It scores 30 points each second.",
+    "objectives": [
+     {
+      "b": "workshopE",
+      "n": 1,
+      "note": "Hold from 00:00. Stay near the Workshop."
+     }
+    ],
+    "phases": [
+     [
+      "Capture the East Workshop at 00:00 and hold it.",
+      "Relocate to the Workshop, then stay near it."
+     ],
+     [
+      "Keep holding.",
+      "Do not leave for fights or gathering."
+     ],
+     [
+      "Hold while safe.",
+      "Gather with spare squads. Pick up Medkits."
+     ]
+    ],
+    "mapNote": "1 = your objective."
+   },
+   "WR1": {
+    "title": "Reaction → Castle",
+    "summary": "Wait at spawn for a call at the Observatory or West Workshop. Then attack the Castle at 10:00.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "wolves",
+      "title": "Observatory + West Workshop",
+      "meta": "Opening response · 00:00–10:00",
+      "note": "Wait at spawn. Move when linked. Stay for the fight."
+     },
+     {
+      "b": "castle",
+      "n": 2,
+      "note": "Move there at 10:00. Link if you need WR2."
+     }
+    ],
+    "phases": [
+     [
+      "At 00:00, stay in the safe zone spawn. Wait for the first link.",
+      "When the Observatory or West Workshop is linked, relocate straight to it and fight together.",
+      "Stay after the fight until the next call. No relocations from 09:00."
+     ],
+     [
+      "Move to the Castle at 10:00 and attack.",
+      "Link the Castle if you need WR2."
+     ],
+     [
+      "Hold the Castle if we take it.",
+      "If the Castle is not taken by 13:00, stop attacking and join WR2. Out of troops? Gather."
+     ]
+    ],
+    "mapNote": "1 = opening calls. 2 = Castle at 10:00."
+   },
+   "WR2": {
+    "title": "Roaming reaction",
+    "summary": "Wait at spawn for a call at the Portal or East Workshop. From 10:00, answer every call.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "wolves",
+      "title": "Migration Portal + East Workshop",
+      "meta": "Opening response · 00:00–10:00",
+      "note": "Wait at spawn. Move when linked. Stay for the fight."
+     },
+     {
+      "n": 2,
+      "kind": "wolves",
+      "title": "Every anchor building",
+      "meta": "10:00 onward",
+      "note": "Answer any link. Help at the Castle only when WR1 links it."
+     }
+    ],
+    "phases": [
+     [
+      "At 00:00, stay in the safe zone spawn. Wait for the first link.",
+      "When the Portal or East Workshop is linked, relocate straight to it and fight together.",
+      "Stay after the fight. Never patrol or chase."
+     ],
+     [
+      "Answer links from all anchors and both tent pairs.",
+      "Call order: Portal, Workshops, Observatory, Castle, Relics, Altar, Tents."
+     ],
+     [
+      "Keep answering calls.",
+      "If WR1 leaves the Castle after 13:00, roam as two pairs. Gather between calls."
+     ]
+    ],
+    "mapNote": "1 = opening calls. 2 = Castle backup. From 10:00 answer every link and both tent pairs."
+   },
+   "BA1": {
+    "title": "Top Healing Tents",
+    "summary": "Hold the two Top Healing Tents. One player on each tent.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Top Healing Tents ×2",
+      "meta": "Opens 00:00",
+      "buff": "Heals wounded troops",
+      "note": "One player on each tent. Support your partner."
+     }
+    ],
+    "phases": [
+     [
+      "One player takes each tent and holds it.",
+      "Support your partner if they link their tent."
+     ],
+     [
+      "Keep holding both tents."
+     ],
+     [
+      "Hold while safe. Gather from the camp near War Relics."
+     ]
+    ],
+    "mapNote": "1 = your objectives: the two Top Healing Tents."
+   },
+   "BA2": {
+    "title": "Bottom Healing Tents",
+    "summary": "Hold the two Bottom Healing Tents. One player on each tent.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Bottom Healing Tents ×2",
+      "meta": "Opens 00:00",
+      "buff": "Heals wounded troops",
+      "note": "One player on each tent. Support your partner."
+     }
+    ],
+    "phases": [
+     [
+      "One player takes each tent and holds it.",
+      "Support your partner if they link their tent."
+     ],
+     [
+      "Keep holding both tents."
+     ],
+     [
+      "Hold while safe. Gather from the camp near Cursed Altar."
+     ]
+    ],
+    "mapNote": "1 = your objectives: the two Bottom Healing Tents."
+   },
+   "BR1": {
+    "title": "Reaction → War Relics",
+    "summary": "Wait at spawn for a call at the Top Healing Tents. Then take War Relics at 10:00.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Top Healing Tents",
+      "meta": "Opening response · 00:00–10:00",
+      "note": "Wait at spawn. Move when linked. Stay for the fight."
+     },
+     {
+      "b": "relics",
+      "n": 2,
+      "note": "Take and hold from 10:00. Help BA1 only if Relics is safe."
+     }
+    ],
+    "phases": [
+     [
+      "At 00:00, stay in the safe zone spawn. Wait for the first link.",
+      "When a Top Healing Tent is linked, relocate straight to it and fight together.",
+      "Stay after the fight until the next call."
+     ],
+     [
+      "Take War Relics at 10:00 and hold it.",
+      "Help BA1 only if War Relics is safe."
+     ],
+     [
+      "Hold War Relics while safe. Gather from the camp near it."
+     ]
+    ],
+    "mapNote": "1 = opening calls. 2 = War Relics at 10:00."
+   },
+   "BR2": {
+    "title": "Reaction → Cursed Altar",
+    "summary": "Wait at spawn for a call at the Bottom Healing Tents. Then take the Cursed Altar at 10:00.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Bottom Healing Tents",
+      "meta": "Opening response · 00:00–10:00",
+      "note": "Wait at spawn. Move when linked. Stay for the fight."
+     },
+     {
+      "b": "altar",
+      "n": 2,
+      "note": "Take and hold from 10:00. Help BA2 only if Altar is safe."
+     }
+    ],
+    "phases": [
+     [
+      "At 00:00, stay in the safe zone spawn. Wait for the first link.",
+      "When a Bottom Healing Tent is linked, relocate straight to it and fight together.",
+      "Stay after the fight until the next call."
+     ],
+     [
+      "Take the Cursed Altar at 10:00 and hold it.",
+      "Help BA2 only if Altar is safe."
+     ],
+     [
+      "Hold the Altar while safe. Gather from the camp near it."
+     ]
+    ],
+    "mapNote": "1 = opening calls. 2 = Cursed Altar at 10:00."
+   }
+  },
+  "overview": {
+   "heading": "Strategy overview",
+   "intro": "Shared rules and the full team plan.",
+   "glance": {
+    "title": "Battle at a glance",
+    "lead": "30 minutes of battle. 5 minutes to prepare. 20 players start, plus up to 10 subs. Subs only join if one of the main 20 cannot play. Most points wins.",
+    "timeline": [
+     {
+      "time": "−5:00",
+      "title": "Prepare",
+      "text": "Check roles. Get ready to move.",
+      "color": "var(--ink-3)"
+     },
+     {
+      "time": "00:00",
+      "title": "Open",
+      "text": "2 Workshops, 4 Tents, Observatory, Portal.",
+      "color": "var(--wolves)"
+     },
+     {
+      "time": "10:00",
+      "title": "Center opens",
+      "text": "Castle, War Relics, Cursed Altar.",
+      "color": "var(--ink-2)"
+     },
+     {
+      "time": "13:00",
+      "title": "Camps open",
+      "text": "2 herb camps. Gather for points.",
+      "color": "var(--gather)"
+     },
+     {
+      "time": "30:00",
+      "title": "End",
+      "text": "Highest score wins.",
+      "color": "var(--ink-2)"
+     }
+    ],
+    "scoringTitle": "How we score",
+    "scoring": [
+     {
+      "name": "Capture",
+      "text": "Take a building for points."
+     },
+     {
+      "name": "Hold",
+      "text": "Earn points every second."
+     },
+     {
+      "name": "Medkits",
+      "text": "Pick up Breach Points when a building breaks."
+     },
+     {
+      "name": "Herbs",
+      "text": "Gather Camp Points from 13:00."
+     }
+    ],
+    "principle": "Every player knows what to do, even with no chat."
+   },
+   "buildings": {
+    "title": "Buildings & buffs",
+    "lead": "Points earned each second while we hold a building.",
+    "legend": {
+     "wolves": "Wolves target",
+     "bears": "Bears target"
     },
-    concepts:{
-      pairs:{ icon:"pair", title:"Pairs", text:"Every role is 2 players. Stay together. Each pair is an Anchor or a Reaction pair.", chips:[] },
-      anchors:{ icon:"anchor", title:"Anchors (A)", text:"A pair that holds one building. Stay close to it. Link it for help.", chips:[] },
-      reaction:{ icon:"bolt", title:"Reaction (R)", text:"A pair that moves to linked fights. Stay after.", chips:[] },
-      wolves:{ icon:"wolf", title:"Wolves", text:"Strong fighters. Take the key objectives.", chips:["WA1–WA4 anchors","WR1–WR2 reaction"] },
-      bears:{ icon:"bear", title:"Bears", text:"Hold tents and buffs. Gather herbs.", chips:["BA1–BA2 anchors","BR1–BR2 reaction"] },
-      connector:"Every pair takes an objective. Objectives are split into two teams: Wolves and Bears."
+    "combined": "All 4 Tents: 72 pts/s. Both Workshops: 60 pts/s.",
+    "note": "* Rates are reported by community guides. Confirm them in game. Buffs are confirmed."
+   },
+   "assignments": {
+    "title": "Roles, map & response",
+    "lead": "Wolves take critical points. Bears hold the rest, take buffs, and gather.",
+    "mapCaption": "All roles on the map. West and East mark the two spawn points. Herb camps appear at 13:00.",
+    "rosterTitle": "Roles",
+    "responseTitle": "Response matrix",
+    "responseHead": [
+     "Objective",
+     "Anchor",
+     "00:00–10:00",
+     "10:00 onward"
+    ],
+    "responseHint": "Each cell shows: primary responder · backup."
+   },
+   "relocation": {
+    "title": "Relocations & cooldowns",
+    "lead": "Relocation is free but has a cooldown. It is about 2 minutes. Hold the Portal to cut it to 1 minute.",
+    "barLabels": {
+     "none": "No Portal",
+     "portal": "Portal held"
     },
-    welcome:{
-      eyebrow:"Elixir Scramble · RIOT",
-      title:"Know your job before the gate opens.",
-      body:"Pick your role in the menu above to see your objectives, your plan, and your map."
-    },
-    buildings:{
-      castle:{ name:"Elixir Castle", short:"Elixir Castle", map:"Castle", buff:"Highest direct scoring" },
-      workshopW:{ name:"West Alchemy Workshop", short:"West Workshop", map:"West Workshop", buff:"High continuous scoring" },
-      workshopE:{ name:"East Alchemy Workshop", short:"East Workshop", map:"East Workshop", buff:"High continuous scoring" },
-      tentTopA:{ name:"Healing Tent", short:"Top Healing Tent", map:"Top Tent", buff:"Heals wounded troops" },
-      tentTopB:{ name:"Healing Tent", short:"Top Healing Tent", map:"Top Tent", buff:"Heals wounded troops" },
-      tentBotA:{ name:"Healing Tent", short:"Bottom Healing Tent", map:"Bottom Tent", buff:"Heals wounded troops" },
-      tentBotB:{ name:"Healing Tent", short:"Bottom Healing Tent", map:"Bottom Tent", buff:"Heals wounded troops" },
-      observatory:{ name:"Observatory", short:"Observatory", map:"Observatory", buff:"+10% allied scoring" },
-      relics:{ name:"War Relics", short:"War Relics", map:"War Relics", buff:"+15% allied hero atk, def, hp" },
-      altar:{ name:"Cursed Altar", short:"Cursed Altar", map:"Cursed Altar", buff:"−15% enemy hero atk, def, hp" },
-      portal:{ name:"Migration Portal", short:"Migration Portal", map:"Portal", buff:"−50% relocation cooldown" }
-    },
-    roles:{
-      WA1:{
-        title:"Migration Portal",
-        summary:"Hold the Portal. It halves relocation cooldowns.",
-        objectives:[{ b:"portal", n:1, note:"Hold from 00:00. Stay near the Portal." }],
-        phases:[
-          ["Capture the Portal at 00:00 and hold it.","Relocate to the Portal, then stay near it."],
-          ["Keep holding.","Do not leave for fights or gathering."],
-          ["Hold while safe.","Gather with spare squads. Pick up Medkits."]
-        ],
-        mapNote:"1 = your objective."
-      },
-      WA2:{
-        title:"Observatory",
-        summary:"Hold the Observatory for the +10% scoring bonus.",
-        objectives:[{ b:"observatory", n:1, note:"Hold from 00:00. Stay near the Observatory." }],
-        phases:[
-          ["Capture the Observatory at 00:00 and hold it.","Relocate to the Observatory, then stay near it."],
-          ["Keep holding.","Do not leave for fights or gathering."],
-          ["Hold while safe.","Gather with spare squads. Pick up Medkits."]
-        ],
-        mapNote:"1 = your objective."
-      },
-      WA3:{
-        title:"West Alchemy Workshop",
-        summary:"Hold the West Workshop. It scores 30 points each second.",
-        objectives:[{ b:"workshopW", n:1, note:"Hold from 00:00. Stay near the Workshop." }],
-        phases:[
-          ["Capture the West Workshop at 00:00 and hold it.","Relocate to the Workshop, then stay near it."],
-          ["Keep holding.","Do not leave for fights or gathering."],
-          ["Hold while safe.","Gather with spare squads. Pick up Medkits."]
-        ],
-        mapNote:"1 = your objective."
-      },
-      WA4:{
-        title:"East Alchemy Workshop",
-        summary:"Hold the East Workshop. It scores 30 points each second.",
-        objectives:[{ b:"workshopE", n:1, note:"Hold from 00:00. Stay near the Workshop." }],
-        phases:[
-          ["Capture the East Workshop at 00:00 and hold it.","Relocate to the Workshop, then stay near it."],
-          ["Keep holding.","Do not leave for fights or gathering."],
-          ["Hold while safe.","Gather with spare squads. Pick up Medkits."]
-        ],
-        mapNote:"1 = your objective."
-      },
-      WR1:{
-        title:"Reaction → Castle",
-        summary:"Wait at spawn for a call at the Observatory or West Workshop. Then attack the Castle at 10:00.",
-        objectives:[
-          { n:1, kind:"wolves", title:"Observatory + West Workshop", meta:"Opening response · 00:00–10:00", note:"Wait at spawn. Move when linked. Stay for the fight." },
-          { b:"castle", n:2, note:"Move there at 10:00. Link if you need WR2." }
-        ],
-        phases:[
-          ["At 00:00, stay in the safe zone spawn. Wait for the first link.","When the Observatory or West Workshop is linked, relocate straight to it and fight together.","Stay after the fight until the next call. No relocations from 09:00."],
-          ["Move to the Castle at 10:00 and attack.","Link the Castle if you need WR2."],
-          ["Hold the Castle if we take it.","If the Castle is not taken by 13:00, stop attacking and join WR2. Out of troops? Gather."]
-        ],
-        mapNote:"1 = opening calls. 2 = Castle at 10:00."
-      },
-      WR2:{
-        title:"Roaming reaction",
-        summary:"Wait at spawn for a call at the Portal or East Workshop. From 10:00, answer every call.",
-        objectives:[
-          { n:1, kind:"wolves", title:"Migration Portal + East Workshop", meta:"Opening response · 00:00–10:00", note:"Wait at spawn. Move when linked. Stay for the fight." },
-          { n:2, kind:"wolves", title:"Every anchor building", meta:"10:00 onward", note:"Answer any link. Help at the Castle only when WR1 links it." }
-        ],
-        phases:[
-          ["At 00:00, stay in the safe zone spawn. Wait for the first link.","When the Portal or East Workshop is linked, relocate straight to it and fight together.","Stay after the fight. Never patrol or chase."],
-          ["Answer links from all anchors and both tent pairs.","Call order: Portal, Workshops, Observatory, Castle, Relics, Altar, Tents."],
-          ["Keep answering calls.","If WR1 leaves the Castle after 13:00, roam as two pairs. Gather between calls."]
-        ],
-        mapNote:"1 = opening calls. 2 = Castle backup. From 10:00 answer every link and both tent pairs."
-      },
-      BA1:{
-        title:"Top Healing Tents",
-        summary:"Hold the two Top Healing Tents. One player on each tent.",
-        objectives:[
-          { n:1, kind:"bears", title:"Top Healing Tents ×2", meta:"Opens 00:00", buff:"Heals wounded troops", note:"One player on each tent. Support your partner." }
-        ],
-        phases:[
-          ["One player takes each tent and holds it.","Support your partner if they link their tent."],
-          ["Keep holding both tents."],
-          ["Hold while safe. Gather from the camp near War Relics."]
-        ],
-        mapNote:"1 = your objectives: the two Top Healing Tents."
-      },
-      BA2:{
-        title:"Bottom Healing Tents",
-        summary:"Hold the two Bottom Healing Tents. One player on each tent.",
-        objectives:[
-          { n:1, kind:"bears", title:"Bottom Healing Tents ×2", meta:"Opens 00:00", buff:"Heals wounded troops", note:"One player on each tent. Support your partner." }
-        ],
-        phases:[
-          ["One player takes each tent and holds it.","Support your partner if they link their tent."],
-          ["Keep holding both tents."],
-          ["Hold while safe. Gather from the camp near Cursed Altar."]
-        ],
-        mapNote:"1 = your objectives: the two Bottom Healing Tents."
-      },
-      BR1:{
-        title:"Reaction → War Relics",
-        summary:"Wait at spawn for a call at the Top Healing Tents. Then take War Relics at 10:00.",
-        objectives:[
-          { n:1, kind:"bears", title:"Top Healing Tents", meta:"Opening response · 00:00–10:00", note:"Wait at spawn. Move when linked. Stay for the fight." },
-          { b:"relics", n:2, note:"Take and hold from 10:00. Help BA1 only if Relics is safe." }
-        ],
-        phases:[
-          ["At 00:00, stay in the safe zone spawn. Wait for the first link.","When a Top Healing Tent is linked, relocate straight to it and fight together.","Stay after the fight until the next call."],
-          ["Take War Relics at 10:00 and hold it.","Help BA1 only if War Relics is safe."],
-          ["Hold War Relics while safe. Gather from the camp near it."]
-        ],
-        mapNote:"1 = opening calls. 2 = War Relics at 10:00."
-      },
-      BR2:{
-        title:"Reaction → Cursed Altar",
-        summary:"Wait at spawn for a call at the Bottom Healing Tents. Then take the Cursed Altar at 10:00.",
-        objectives:[
-          { n:1, kind:"bears", title:"Bottom Healing Tents", meta:"Opening response · 00:00–10:00", note:"Wait at spawn. Move when linked. Stay for the fight." },
-          { b:"altar", n:2, note:"Take and hold from 10:00. Help BA2 only if Altar is safe." }
-        ],
-        phases:[
-          ["At 00:00, stay in the safe zone spawn. Wait for the first link.","When a Bottom Healing Tent is linked, relocate straight to it and fight together.","Stay after the fight until the next call."],
-          ["Take the Cursed Altar at 10:00 and hold it.","Help BA2 only if Altar is safe."],
-          ["Hold the Altar while safe. Gather from the camp near it."]
-        ],
-        mapNote:"1 = opening calls. 2 = Cursed Altar at 10:00."
-      }
-    },
-    overview:{
-      heading:"Strategy overview",
-      intro:"Shared rules and the full team plan.",
-      glance:{
-        title:"Battle at a glance",
-        lead:"30 minutes of battle. 5 minutes to prepare. 20 players start, plus up to 10 subs. Subs only join if one of the main 20 cannot play. Most points wins.",
-        timeline:[
-          { time:"−5:00", title:"Prepare", text:"Check roles. Get ready to move.", color:"var(--ink-3)" },
-          { time:"00:00", title:"Open", text:"2 Workshops, 4 Tents, Observatory, Portal.", color:"var(--wolves)" },
-          { time:"10:00", title:"Center opens", text:"Castle, War Relics, Cursed Altar.", color:"var(--ink-2)" },
-          { time:"13:00", title:"Camps open", text:"2 herb camps. Gather for points.", color:"var(--gather)" },
-          { time:"30:00", title:"End", text:"Highest score wins.", color:"var(--ink-2)" }
-        ],
-        scoringTitle:"How we score",
-        scoring:[
-          { name:"Capture", text:"Take a building for points." },
-          { name:"Hold", text:"Earn points every second." },
-          { name:"Medkits", text:"Pick up Breach Points when a building breaks." },
-          { name:"Herbs", text:"Gather Camp Points from 13:00." }
-        ],
-        principle:"Every player knows what to do, even with no chat."
-      },
-      buildings:{
-        title:"Buildings & buffs",
-        lead:"Points earned each second while we hold a building.",
-        legend:{ wolves:"Wolves target", bears:"Bears target" },
-        combined:"All 4 Tents: 72 pts/s. Both Workshops: 60 pts/s.",
-        note:"* Rates are reported by community guides. Confirm them in game. Buffs are confirmed."
-      },
-      assignments:{
-        title:"Roles, map & response",
-        lead:"Wolves take critical points. Bears hold the rest, take buffs, and gather.",
-        mapCaption:"All roles on the map. West and East mark the two spawn points. Herb camps appear at 13:00.",
-        rosterTitle:"Roles",
-        responseTitle:"Response matrix",
-        responseHead:["Objective","Anchor","00:00–10:00","10:00 onward"],
-        responseHint:"Each cell shows: primary responder · backup."
-      },
-      relocation:{
-        title:"Relocations & cooldowns",
-        lead:"Relocation is free but has a cooldown. It is about 2 minutes. Hold the Portal to cut it to 1 minute.",
-        barLabels:{ none:"No Portal", portal:"Portal held" },
-        barNote:"Reported cooldown times.",
-        baseNote:"Your base means your position on the field. You move it when you relocate. The safe zone is only the spawn point you return to if your base is burned to zero.",
-        items:[
-          "When you relocate, troops that are marching are called back.",
-          "If your base is burned to zero, you go back to the safe zone. Wait for the cooldown, or march from the safe zone at nearby buildings.",
-          "Anchors: relocate to your building, then stay close to it.",
-          "Reaction: wait at the safe zone spawn at 00:00. When a building is linked, relocate straight there. Stay after. Never patrol or chase.",
-          "Save cooldowns for big fights and the 10:00 Castle. WR1 and WR2 avoid relocations from 09:00."
-        ]
-      },
-      help:{
-        title:"Help signal & priorities",
-        lead:"One signal in chat: link the building.",
-        flow:["Link the building","Assigned responder moves","Need more? Link again"],
-        priorityTitle:"Call order when one pair cannot take every call",
-        priority:["Migration Portal","Workshops","Observatory","Castle","Relics / Altar","Healing Tents","Unclaimed buildings"],
-        rules:["If the primary is busy or on cooldown, the backup goes.","If both are down, anchors hold, or give up the building."]
-      },
-      castle:{
-        title:"Castle plan",
-        items:[
-          "WR1 moves to the Castle at 10:00 and attacks. No call needed.",
-          "WR2 joins only when WR1 links the Castle.",
-          "Anchors never leave their building for the Castle.",
-          "If the Castle is not taken by 13:00, stop attacking. WR1 joins WR2 as a roamer.",
-          "Out of troops? Switch to gather."
-        ]
-      },
-      attendance:{
-        title:"Short-handed, depleted & gathering",
-        lead:"Fewer players or fewer troops? Drop low-value jobs first. Keep every player busy.",
-        partnerTitle:"One partner missing",
-        partner:["Hold your main building alone. Skip extra duties. Link early.","A tent pair with one player holds only the tent closer to our spawn.","An extra player joins the closest active pair."],
-        roleTitle:"Role missing: drop in this order",
-        order:["Drop Healing Tents first. Start with the tent pair farther from our spawn.","War Relics and Cursed Altar anchors.","Castle attack. Drop WR1.","Keep at least one reaction pair, the Portal, both Workshops, and the Observatory."],
-        countsTitle:"By players",
-        counts:[
-          { label:"20", text:"All 10 roles." },
-          { label:"12", text:"Wolves core: WA1–WA4, WR1, WR2." },
-          { label:"Below 12", text:"Drop WR1 (no Castle), then Observatory. Keep Portal, Workshops, one reaction pair." }
-        ],
-        modes:[
-          { cls:"ready", name:"Combat ready", text:"Normal duties. Resume when troops recover." },
-          { cls:"depleted", name:"Combat depleted", text:"Avoid big fights. Take open buildings. Gather. Pick up Medkits." },
-          { cls:"exhausted", name:"Combat exhausted", text:"Gather from the nearest camp." }
-        ],
-        gatheringTitle:"Gathering",
-        gathering:["Bears gather from the 2 camps from 13:00 when their buildings are safe.","Wolves gather with spare squads only.","Camps sit near War Relics and Cursed Altar.","Pick up Medkits when it does not pull you off your job."]
-      },
-      sources:{
-        title:"Sources & footnote",
-        footnote:"* Scoring rates, cooldown time, and building links in chat are reported by community guides. Confirm them in game. Building buffs are confirmed.",
-        sourceItems:[
-          { text:"Battlefield layout redrawn from the Last Asylum wiki Elixir Race map", href:"https://wiki-last-asylum.com/en/wiki/elixir-race" },
-          { text:"Last Asylum wiki — Elixir Scramble FAQ", href:"https://lastasylum.gg/en/guides/faq/elixir-scramble" },
-          { text:"Last Asylum Wiki — Elixir Scramble guide", href:"https://last-asylum-wiki.com/events/elixir-scramble/" },
-          { text:"Madmoo — Elixir Scramble reference", href:"https://madmoo.gg/plague/reference/events/elixir-scramble" },
-          { text:"A Jack of — Elixir Scramble guide", href:"https://lastasylumplague.ajackof.com/events/elixir-scramble-guide/" }
-        ],
-        credit:"Built for RIOT from the alliance strategy working session."
-      }
-    }
+    "barNote": "Reported cooldown times.",
+    "baseNote": "Your base means your position on the field. You move it when you relocate. The safe zone is only the spawn point you return to if your base is burned to zero.",
+    "items": [
+     "When you relocate, troops that are marching are called back.",
+     "If your base is burned to zero, you go back to the safe zone. Wait for the cooldown, or march from the safe zone at nearby buildings.",
+     "Anchors: relocate to your building, then stay close to it.",
+     "Reaction: wait at the safe zone spawn at 00:00. When a building is linked, relocate straight there. Stay after. Never patrol or chase.",
+     "Save cooldowns for big fights and the 10:00 Castle. WR1 and WR2 avoid relocations from 09:00."
+    ]
+   },
+   "help": {
+    "title": "Help signal & priorities",
+    "lead": "One signal in chat: link the building.",
+    "flow": [
+     "Link the building",
+     "Assigned responder moves",
+     "Need more? Link again"
+    ],
+    "priorityTitle": "Call order when one pair cannot take every call",
+    "priority": [
+     "Migration Portal",
+     "Workshops",
+     "Observatory",
+     "Castle",
+     "Relics / Altar",
+     "Healing Tents",
+     "Unclaimed buildings"
+    ],
+    "rules": [
+     "If the primary is busy or on cooldown, the backup goes.",
+     "If both are down, anchors hold, or give up the building."
+    ]
+   },
+   "castle": {
+    "title": "Castle plan",
+    "items": [
+     "WR1 moves to the Castle at 10:00 and attacks. No call needed.",
+     "WR2 joins only when WR1 links the Castle.",
+     "Anchors never leave their building for the Castle.",
+     "If the Castle is not taken by 13:00, stop attacking. WR1 joins WR2 as a roamer.",
+     "Out of troops? Switch to gather."
+    ]
+   },
+   "attendance": {
+    "title": "Short-handed, depleted & gathering",
+    "lead": "Fewer players or fewer troops? Drop low-value jobs first. Keep every player busy.",
+    "partnerTitle": "One partner missing",
+    "partner": [
+     "Hold your main building alone. Skip extra duties. Link early.",
+     "A tent pair with one player holds only the tent closer to our spawn.",
+     "An extra player joins the closest active pair."
+    ],
+    "roleTitle": "Low attendance: who switches",
+    "order": [
+     "18–19 players: drop the far tent pair. BA1 if we spawn West; BA2 if we spawn East.",
+     "16–17 players: drop both tent pairs. BA1 switches to BR1; BA2 switches to BR2.",
+     "15 or fewer players: drop BR1 and BR2. Bears switch to WR2 or gather.",
+     "11 or fewer players: drop WR1. WR1 switches to WR2; no Castle attack.",
+     "9 or fewer players: drop WA2. WA2 switches to WR2 or gathers.",
+     "7 or fewer players: keep only the Workshop closer to our spawn. The other Workshop switches to WR2.",
+     "5 or fewer players: keep WA1 (Portal) and WR2 only. Everyone else gathers."
+    ],
+    "countsTitle": "Active roles by players",
+    "counts": [
+     {
+      "label": "20",
+      "text": "All 10 roles."
+     },
+     {
+      "label": "18–19",
+      "text": "All roles except the far tent pair."
+     },
+     {
+      "label": "16–17",
+      "text": "WA1–WA4, WR1, WR2, BR1, BR2."
+     },
+     {
+      "label": "12–15",
+      "text": "WA1–WA4, WR1, WR2."
+     },
+     {
+      "label": "10–11",
+      "text": "WA1–WA4, WR2."
+     },
+     {
+      "label": "8–9",
+      "text": "WA1, WA3, WA4, WR2."
+     },
+     {
+      "label": "6–7",
+      "text": "WA1, WR2, closest Workshop."
+     },
+     {
+      "label": "5 or fewer",
+      "text": "WA1 (Portal), WR2."
+     }
+    ],
+    "modes": [
+     {
+      "cls": "ready",
+      "name": "Combat ready",
+      "text": "Normal duties. Resume when troops recover."
+     },
+     {
+      "cls": "depleted",
+      "name": "Combat depleted",
+      "text": "Avoid big fights. Take open buildings. Gather. Pick up Medkits."
+     },
+     {
+      "cls": "exhausted",
+      "name": "Combat exhausted",
+      "text": "Gather from the nearest camp."
+     }
+    ],
+    "gatheringTitle": "Gathering",
+    "gathering": [
+     "Bears gather from the 2 camps from 13:00 when their buildings are safe.",
+     "Wolves gather with spare squads only.",
+     "Camps sit near War Relics and Cursed Altar.",
+     "Pick up Medkits when it does not pull you off your job."
+    ]
+   },
+   "sources": {
+    "title": "Sources & footnote",
+    "footnote": "* Scoring rates, cooldown time, and building links in chat are reported by community guides. Confirm them in game. Building buffs are confirmed.",
+    "sourceItems": [
+     {
+      "text": "Battlefield layout redrawn from the Last Asylum wiki Elixir Race map",
+      "href": "https://wiki-last-asylum.com/en/wiki/elixir-race"
+     },
+     {
+      "text": "Last Asylum wiki — Elixir Scramble FAQ",
+      "href": "https://lastasylum.gg/en/guides/faq/elixir-scramble"
+     },
+     {
+      "text": "Last Asylum Wiki — Elixir Scramble guide",
+      "href": "https://last-asylum-wiki.com/events/elixir-scramble/"
+     },
+     {
+      "text": "Madmoo — Elixir Scramble reference",
+      "href": "https://madmoo.gg/plague/reference/events/elixir-scramble"
+     },
+     {
+      "text": "A Jack of — Elixir Scramble guide",
+      "href": "https://lastasylumplague.ajackof.com/events/elixir-scramble-guide/"
+     }
+    ],
+    "credit": "Built for RIOT from the alliance strategy working session."
+   }
+  },
+  "response": {
+   "labels": {
+    "portal": "Migration Portal",
+    "observatory": "Observatory",
+    "workshopW": "West Alchemy Workshop",
+    "workshopE": "East Alchemy Workshop",
+    "tentsTop": "Top Healing Tents",
+    "tentsBot": "Bottom Healing Tents",
+    "castle": "Elixir Castle",
+    "relics": "War Relics",
+    "altar": "Cursed Altar"
+   },
+   "notes": {
+    "if available": "if available",
+    "if War Relics is safe": "if War Relics is safe",
+    "if Cursed Altar is safe": "if Cursed Altar is safe",
+    "attack": "attack",
+    "hold": "hold",
+    "on link": "on link"
+   }
   }
+ },
+ "ru": {
+  "langLabel": "Язык",
+  "roleLabel": "Роль",
+  "langName": "Русский",
+  "brandSub": "Гид по ролям — Last Asylum: Plague",
+  "chooseRole": "Выберите роль…",
+  "teamNames": {
+   "wolves": "Волки",
+   "bears": "Медведи"
+  },
+  "typeNames": {
+   "anchor": "Якорь",
+   "reaction": "Реакция"
+  },
+  "conceptsTitle": "Как играет RIOT",
+  "principlesTitle": "Главные правила",
+  "principles": [
+   "Ссылка на здание = нужна помощь",
+   "Переселяйтесь в бой, а не в патруль",
+   "Играем на очки, а не на убийства"
+  ],
+  "labels": {
+   "wolves": "Волки",
+   "bears": "Медведи",
+   "twoPlayers": "2 игрока",
+   "yourObjectives": "Ваши задачи",
+   "yourBattle": "Ваш план боя",
+   "ifYouLink": "Если вы просите помощь",
+   "yourCalls": "На какие вызовы вы реагируете",
+   "yourMap": "Ваша карта",
+   "opens": "открывается",
+   "phaseTimes": [
+    "00:00–10:00",
+    "10:00–13:00",
+    "13:00–30:00"
+   ],
+   "whenOpening": "00:00–10:00",
+   "whenMid": "с 10:00",
+   "primary": "основной",
+   "backup": "запасной",
+   "jobPrimary": "Основной",
+   "jobBackup": "Запасной",
+   "mapNote": "Цифры: 1 = задача на старте · 2 = задача с 10:00. Остальные здания приглушены. Травяные лагеря появляются в 13:00.",
+   "mapSource": "Карта перерисована по карте Elixir Race из Last Asylum Wiki.",
+   "keyHerb": "Травяной лагерь",
+   "keyWolves": "Цель Волков",
+   "keyBears": "Цель Медведей",
+   "spawnWest": "Запад",
+   "spawnEast": "Восток",
+   "dash": "—",
+   "modesTitle": "Когда заканчиваются войска",
+   "ptsPerSec": "очков/с",
+   "pointsPerSecond": "очков в секунду",
+   "response": {
+    "portal": "Портал миграции",
+    "observatory": "Обсерватория",
+    "workshopW": "Западная алхимическая мастерская",
+    "workshopE": "Восточная алхимическая мастерская",
+    "tentsTop": "Верхние лечебные палатки",
+    "tentsBot": "Нижние лечебные палатки",
+    "castle": "Эликсирный замок",
+    "relics": "Военные реликвии",
+    "altar": "Проклятый алтарь"
+   }
+  },
+  "attendance": {
+   "title": "Если пришло меньше игроков",
+   "note": "Правила для общего числа игроков на поле. Если партнёр не пришёл, держитесь один и раньше зовите помощь.",
+   "ranges": {
+    "all": "Любое число игроков",
+    "n20": "20 игроков",
+    "r18_19": "18–19 игроков",
+    "r16_17": "16–17 игроков",
+    "p16": "16 и больше игроков",
+    "p12": "12 и больше игроков",
+    "p10": "10 и больше игроков",
+    "p8": "8 и больше игроков",
+    "r6_7": "6–7 игроков",
+    "d15": "15 и меньше игроков",
+    "d11": "11 и меньше игроков",
+    "d9": "9 и меньше игроков",
+    "d5": "5 и меньше игроков"
+   },
+   "stay": "Оставайтесь: {role}.",
+   "switch": "Переходите: {to}.",
+   "spawnWest": "При спавне на Западе {action}",
+   "spawnEast": "При спавне на Востоке {action}",
+   "notes": {
+    "noCastle": "Замок не атакуем.",
+    "roamOrGather": "Свободная реакция или сбор."
+   }
+  },
+  "concepts": {
+   "pairs": {
+    "icon": "pair",
+    "title": "Пары",
+    "text": "Каждая роль — это 2 игрока. Держитесь вместе. Каждая пара — это якорь или реакция.",
+    "chips": []
+   },
+   "anchors": {
+    "icon": "anchor",
+    "title": "Якоря (A)",
+    "text": "Пара, которая держит одно здание. Будьте рядом с ним. Отправьте ссылку на него, если нужна помощь.",
+    "chips": []
+   },
+   "reaction": {
+    "icon": "bolt",
+    "title": "Реакция (R)",
+    "text": "Пара, которая идёт на бой по ссылке. Оставайтесь после боя.",
+    "chips": []
+   },
+   "wolves": {
+    "icon": "wolf",
+    "title": "Волки",
+    "text": "Сильные бойцы. Берут ключевые цели.",
+    "chips": [
+     "WA1–WA4 якоря",
+     "WR1–WR2 реакция"
+    ]
+   },
+   "bears": {
+    "icon": "bear",
+    "title": "Медведи",
+    "text": "Держат палатки и бонусы. Собирают травы.",
+    "chips": [
+     "BA1–BA2 якоря",
+     "BR1–BR2 реакция"
+    ]
+   },
+   "connector": "У каждой пары есть задача. Задачи делятся между двумя командами: Волками и Медведями."
+  },
+  "welcome": {
+   "eyebrow": "Elixir Scramble · RIOT",
+   "title": "Знайте свою задачу до открытия ворот.",
+   "body": "Выберите свою роль в меню выше, чтобы увидеть задачи, план боя и карту."
+  },
+  "buildings": {
+   "castle": {
+    "name": "Эликсирный замок",
+    "short": "Эликсирный замок",
+    "map": "Замок",
+    "buff": "Больше всего очков в секунду"
+   },
+   "workshopW": {
+    "name": "Западная алхимическая мастерская",
+    "short": "Западная мастерская",
+    "map": "Зап. мастерская",
+    "buff": "Высокий постоянный доход очков"
+   },
+   "workshopE": {
+    "name": "Восточная алхимическая мастерская",
+    "short": "Восточная мастерская",
+    "map": "Вост. мастерская",
+    "buff": "Высокий постоянный доход очков"
+   },
+   "tentTopA": {
+    "name": "Лечебная палатка",
+    "short": "Верхняя лечебная палатка",
+    "map": "Верхняя палатка",
+    "buff": "Лечит раненых солдат"
+   },
+   "tentTopB": {
+    "name": "Лечебная палатка",
+    "short": "Верхняя лечебная палатка",
+    "map": "Верхняя палатка",
+    "buff": "Лечит раненых солдат"
+   },
+   "tentBotA": {
+    "name": "Лечебная палатка",
+    "short": "Нижняя лечебная палатка",
+    "map": "Нижняя палатка",
+    "buff": "Лечит раненых солдат"
+   },
+   "tentBotB": {
+    "name": "Лечебная палатка",
+    "short": "Нижняя лечебная палатка",
+    "map": "Нижняя палатка",
+    "buff": "Лечит раненых солдат"
+   },
+   "observatory": {
+    "name": "Обсерватория",
+    "short": "Обсерватория",
+    "map": "Обсерватория",
+    "buff": "+10% к очкам союза"
+   },
+   "relics": {
+    "name": "Военные реликвии",
+    "short": "Военные реликвии",
+    "map": "Реликвии",
+    "buff": "+15% к атаке, защите и здоровью героев союза"
+   },
+   "altar": {
+    "name": "Проклятый алтарь",
+    "short": "Проклятый алтарь",
+    "map": "Алтарь",
+    "buff": "−15% к атаке, защите и здоровью героев врага"
+   },
+   "portal": {
+    "name": "Портал миграции",
+    "short": "Портал миграции",
+    "map": "Портал",
+    "buff": "−50% к перезарядке переселения"
+   }
+  },
+  "roles": {
+   "WA1": {
+    "title": "Портал миграции",
+    "summary": "Держите Портал. Он вдвое сокращает перезарядку переселения.",
+    "objectives": [
+     {
+      "b": "portal",
+      "n": 1,
+      "note": "Держите с 00:00. Не отходите от Портала."
+     }
+    ],
+    "phases": [
+     [
+      "Захватите Портал в 00:00 и удерживайте его.",
+      "Переселитесь к Порталу и оставайтесь рядом с ним."
+     ],
+     [
+      "Продолжайте удерживать.",
+      "Не уходите на бои и сбор."
+     ],
+     [
+      "Держите, пока безопасно.",
+      "Собирайте травы свободными отрядами. Подбирайте аптечки."
+     ]
+    ],
+    "mapNote": "1 = ваша задача."
+   },
+   "WA2": {
+    "title": "Обсерватория",
+    "summary": "Держите Обсерваторию ради бонуса +10% к очкам.",
+    "objectives": [
+     {
+      "b": "observatory",
+      "n": 1,
+      "note": "Держите с 00:00. Не отходите от Обсерватории."
+     }
+    ],
+    "phases": [
+     [
+      "Захватите Обсерваторию в 00:00 и удерживайте её.",
+      "Переселитесь к Обсерватории и оставайтесь рядом с ней."
+     ],
+     [
+      "Продолжайте удерживать.",
+      "Не уходите на бои и сбор."
+     ],
+     [
+      "Держите, пока безопасно.",
+      "Собирайте травы свободными отрядами. Подбирайте аптечки."
+     ]
+    ],
+    "mapNote": "1 = ваша задача."
+   },
+   "WA3": {
+    "title": "Западная алхимическая мастерская",
+    "summary": "Держите Западную мастерскую. Она приносит 30 очков в секунду.",
+    "objectives": [
+     {
+      "b": "workshopW",
+      "n": 1,
+      "note": "Держите с 00:00. Не отходите от мастерской."
+     }
+    ],
+    "phases": [
+     [
+      "Захватите Западную мастерскую в 00:00 и удерживайте её.",
+      "Переселитесь к мастерской и оставайтесь рядом с ней."
+     ],
+     [
+      "Продолжайте удерживать.",
+      "Не уходите на бои и сбор."
+     ],
+     [
+      "Держите, пока безопасно.",
+      "Собирайте травы свободными отрядами. Подбирайте аптечки."
+     ]
+    ],
+    "mapNote": "1 = ваша задача."
+   },
+   "WA4": {
+    "title": "Восточная алхимическая мастерская",
+    "summary": "Держите Восточную мастерскую. Она приносит 30 очков в секунду.",
+    "objectives": [
+     {
+      "b": "workshopE",
+      "n": 1,
+      "note": "Держите с 00:00. Не отходите от мастерской."
+     }
+    ],
+    "phases": [
+     [
+      "Захватите Восточную мастерскую в 00:00 и удерживайте её.",
+      "Переселитесь к мастерской и оставайтесь рядом с ней."
+     ],
+     [
+      "Продолжайте удерживать.",
+      "Не уходите на бои и сбор."
+     ],
+     [
+      "Держите, пока безопасно.",
+      "Собирайте травы свободными отрядами. Подбирайте аптечки."
+     ]
+    ],
+    "mapNote": "1 = ваша задача."
+   },
+   "WR1": {
+    "title": "Реакция → Эликсирный замок",
+    "summary": "Ждите на спавне вызов в Обсерваторию или Западную мастерскую. Затем атакуйте Замок в 10:00.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "wolves",
+      "title": "Обсерватория + Западная мастерская",
+      "meta": "Ответ на вызов · 00:00–10:00",
+      "note": "Ждите на спавне. Идите по ссылке. Оставайтесь на бой."
+     },
+     {
+      "b": "castle",
+      "n": 2,
+      "note": "Идите туда в 10:00. Отправьте ссылку, если нужен WR2."
+     }
+    ],
+    "phases": [
+     [
+      "В 00:00 оставайтесь на спавне в безопасной зоне. Ждите первую ссылку.",
+      "Когда появится ссылка на Обсерваторию или Западную мастерскую, сразу переселитесь туда и сражайтесь вместе.",
+      "Оставайтесь после боя до следующего вызова. С 09:00 не переселяйтесь."
+     ],
+     [
+      "В 10:00 идите к Замку и атакуйте.",
+      "Отправьте ссылку на Замок, если нужен WR2."
+     ],
+     [
+      "Удерживайте Замок, если захватим.",
+      "Если Замок не взят к 13:00, прекратите атаку и присоединяйтесь к WR2. Кончились войска? Собирайте."
+     ]
+    ],
+    "mapNote": "1 = вызовы на старте. 2 = Замок в 10:00."
+   },
+   "WR2": {
+    "title": "Мобильная реакция",
+    "summary": "Ждите на спавне вызов в Портал или Восточную мастерскую. С 10:00 отвечайте на все вызовы.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "wolves",
+      "title": "Портал миграции + Восточная мастерская",
+      "meta": "Ответ на вызов · 00:00–10:00",
+      "note": "Ждите на спавне. Идите по ссылке. Оставайтесь на бой."
+     },
+     {
+      "n": 2,
+      "kind": "wolves",
+      "title": "Все здания с якорями",
+      "meta": "с 10:00",
+      "note": "Отвечайте на все ссылки. На Замок — только по ссылке WR1."
+     }
+    ],
+    "phases": [
+     [
+      "В 00:00 оставайтесь на спавне в безопасной зоне. Ждите первую ссылку.",
+      "Когда появится ссылка на Портал или Восточную мастерскую, сразу переселитесь туда и сражайтесь вместе.",
+      "Оставайтесь после боя. Не патрулируйте и не гоняйтесь за врагом."
+     ],
+     [
+      "Отвечайте на ссылки от всех якорей и обеих пар палаток.",
+      "Порядок вызовов: Портал, мастерские, Обсерватория, Замок, реликвии, алтарь, палатки."
+     ],
+     [
+      "Продолжайте отвечать на вызовы.",
+      "Если WR1 уйдёт из Замка после 13:00, двигайтесь по карте двумя парами. Собирайте между вызовами."
+     ]
+    ],
+    "mapNote": "1 = вызовы на старте. 2 = запасной для Замка. С 10:00 отвечайте на все ссылки и обе пары палаток."
+   },
+   "BA1": {
+    "title": "Верхние лечебные палатки",
+    "summary": "Держите две Верхние лечебные палатки. По одному игроку на палатку.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Верхние лечебные палатки ×2",
+      "meta": "Открывается в 00:00",
+      "buff": "Лечит раненых солдат",
+      "note": "По одному игроку на палатку. Поддерживайте партнёра."
+     }
+    ],
+    "phases": [
+     [
+      "Один игрок занимает каждую палатку и держит её.",
+      "Поддерживайте партнёра, если он отправит ссылку на свою палатку."
+     ],
+     [
+      "Продолжайте держать обе палатки."
+     ],
+     [
+      "Держите, пока безопасно. Собирайте в лагере возле Военных реликвий."
+     ]
+    ],
+    "mapNote": "1 = ваши задачи: две Верхние лечебные палатки."
+   },
+   "BA2": {
+    "title": "Нижние лечебные палатки",
+    "summary": "Держите две Нижние лечебные палатки. По одному игроку на палатку.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Нижние лечебные палатки ×2",
+      "meta": "Открывается в 00:00",
+      "buff": "Лечит раненых солдат",
+      "note": "По одному игроку на палатку. Поддерживайте партнёра."
+     }
+    ],
+    "phases": [
+     [
+      "Один игрок занимает каждую палатку и держит её.",
+      "Поддерживайте партнёра, если он отправит ссылку на свою палатку."
+     ],
+     [
+      "Продолжайте держать обе палатки."
+     ],
+     [
+      "Держите, пока безопасно. Собирайте в лагере возле Проклятого алтаря."
+     ]
+    ],
+    "mapNote": "1 = ваши задачи: две Нижние лечебные палатки."
+   },
+   "BR1": {
+    "title": "Реакция → Военные реликвии",
+    "summary": "Ждите на спавне вызов к Верхним лечебным палаткам. Затем возьмите Военные реликвии в 10:00.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Верхние лечебные палатки",
+      "meta": "Ответ на вызов · 00:00–10:00",
+      "note": "Ждите на спавне. Идите по ссылке. Оставайтесь на бой."
+     },
+     {
+      "b": "relics",
+      "n": 2,
+      "note": "Возьмите и держите с 10:00. Помогайте BA1, только если реликвии в безопасности."
+     }
+    ],
+    "phases": [
+     [
+      "В 00:00 оставайтесь на спавне в безопасной зоне. Ждите первую ссылку.",
+      "Когда появится ссылка на Верхнюю лечебную палатку, сразу переселитесь туда и сражайтесь вместе.",
+      "Оставайтесь после боя до следующего вызова."
+     ],
+     [
+      "Возьмите Военные реликвии в 10:00 и удерживайте их.",
+      "Помогайте BA1, только если реликвии в безопасности."
+     ],
+     [
+      "Держите реликвии, пока безопасно. Собирайте в лагере рядом."
+     ]
+    ],
+    "mapNote": "1 = вызовы на старте. 2 = Военные реликвии в 10:00."
+   },
+   "BR2": {
+    "title": "Реакция → Проклятый алтарь",
+    "summary": "Ждите на спавне вызов к Нижним лечебным палаткам. Затем возьмите Проклятый алтарь в 10:00.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Нижние лечебные палатки",
+      "meta": "Ответ на вызов · 00:00–10:00",
+      "note": "Ждите на спавне. Идите по ссылке. Оставайтесь на бой."
+     },
+     {
+      "b": "altar",
+      "n": 2,
+      "note": "Возьмите и держите с 10:00. Помогайте BA2, только если алтарь в безопасности."
+     }
+    ],
+    "phases": [
+     [
+      "В 00:00 оставайтесь на спавне в безопасной зоне. Ждите первую ссылку.",
+      "Когда появится ссылка на Нижнюю лечебную палатку, сразу переселитесь туда и сражайтесь вместе.",
+      "Оставайтесь после боя до следующего вызова."
+     ],
+     [
+      "Возьмите Проклятый алтарь в 10:00 и удерживайте его.",
+      "Помогайте BA2, только если алтарь в безопасности."
+     ],
+     [
+      "Держите алтарь, пока безопасно. Собирайте в лагере рядом."
+     ]
+    ],
+    "mapNote": "1 = вызовы на старте. 2 = Проклятый алтарь в 10:00."
+   }
+  },
+  "overview": {
+   "heading": "Обзор стратегии",
+   "intro": "Общие правила и полный план команды.",
+   "glance": {
+    "title": "Бой в двух словах",
+    "lead": "30 минут боя. 5 минут на подготовку. Стартуют 20 игроков и до 10 запасных. Запасные выходят, только если кто-то из основных 20 не может играть. Побеждает команда с большим числом очков.",
+    "timeline": [
+     {
+      "time": "−5:00",
+      "title": "Подготовка",
+      "text": "Проверьте роли. Приготовьтесь к переселению.",
+      "color": "var(--ink-3)"
+     },
+     {
+      "time": "00:00",
+      "title": "Открытие",
+      "text": "2 мастерские, 4 палатки, Обсерватория, Портал.",
+      "color": "var(--wolves)"
+     },
+     {
+      "time": "10:00",
+      "title": "Центр открыт",
+      "text": "Замок, Военные реликвии, Проклятый алтарь.",
+      "color": "var(--ink-2)"
+     },
+     {
+      "time": "13:00",
+      "title": "Открыты лагеря",
+      "text": "2 травяных лагеря. Собирайте травы для очков.",
+      "color": "var(--gather)"
+     },
+     {
+      "time": "30:00",
+      "title": "Конец",
+      "text": "Побеждает команда с большим счётом.",
+      "color": "var(--ink-2)"
+     }
+    ],
+    "scoringTitle": "Как начисляются очки",
+    "scoring": [
+     {
+      "name": "Захват",
+      "text": "Захватите здание, чтобы получить очки."
+     },
+     {
+      "name": "Удержание",
+      "text": "Получайте очки каждую секунду."
+     },
+     {
+      "name": "Аптечки",
+      "text": "Подбирайте очки прорыва, когда здание разрушено."
+     },
+     {
+      "name": "Травы",
+      "text": "Собирайте очки лагерей с 13:00."
+     }
+    ],
+    "principle": "Каждый игрок знает, что делать, даже если в чате тишина."
+   },
+   "buildings": {
+    "title": "Здания и бонусы",
+    "lead": "Очки начисляются каждую секунду, пока мы держим здание.",
+    "legend": {
+     "wolves": "Цель Волков",
+     "bears": "Цель Медведей"
+    },
+    "combined": "Все 4 палатки: 72 очка/с. Обе мастерские: 60 очков/с.",
+    "note": "* Ставки взяты из гайдов сообщества. Проверьте их в игре. Бонусы подтверждены."
+   },
+   "assignments": {
+    "title": "Роли, карта и реакция",
+    "lead": "Волки берут ключевые точки. Медведи держат остальное, забирают бонусы и собирают травы.",
+    "mapCaption": "Все роли на карте. Запад и Восток — две точки спавна. Травяные лагеря появляются в 13:00.",
+    "rosterTitle": "Роли",
+    "responseTitle": "Матрица реакции",
+    "responseHead": [
+     "Цель",
+     "Якорь",
+     "00:00–10:00",
+     "с 10:00"
+    ],
+    "responseHint": "В каждой ячейке: основной · запасной."
+   },
+   "relocation": {
+    "title": "Переселение и перезарядка",
+    "lead": "Переселение бесплатное, но у него есть перезарядка. Она около 2 минут. Держите Портал, чтобы сократить её до 1 минуты.",
+    "barLabels": {
+     "none": "Без Портала",
+     "portal": "Портал наш"
+    },
+    "barNote": "Указано время перезарядки из гайдов.",
+    "baseNote": "База — это ваша позиция на поле. Вы перемещаете её при переселении. Безопасная зона — только точка спавна, куда вы возвращаетесь, если вашу базу сожгли дотла.",
+    "items": [
+     "При переселении все марширующие войска возвращаются.",
+     "Если вашу базу сожгли дотла, вы возвращаетесь в безопасную зону. Ждите перезарядку или отправляйте марши из безопасной зоны к ближайшим зданиям.",
+     "Якоря: переселитесь к своему зданию и будьте рядом с ним.",
+     "Реакция: в 00:00 ждите на спавне в безопасной зоне. Когда появится ссылка на здание, сразу переселитесь туда. Оставайтесь после боя. Не патрулируйте и не гоняйтесь за врагом.",
+     "Берегите перезарядку для больших боёв и Замка в 10:00. WR1 и WR2 не переселяются с 09:00."
+    ]
+   },
+   "help": {
+    "title": "Сигнал помощи и приоритеты",
+    "lead": "Один сигнал в чате: ссылка на здание.",
+    "flow": [
+     "Отправьте ссылку на здание",
+     "Назначенный отряд идёт",
+     "Нужно больше? Отправьте ссылку ещё раз"
+    ],
+    "priorityTitle": "Порядок вызовов, когда одна пара не может успеть везде",
+    "priority": [
+     "Портал миграции",
+     "Мастерские",
+     "Обсерватория",
+     "Замок",
+     "Реликвии / Алтарь",
+     "Лечебные палатки",
+     "Свободные здания"
+    ],
+    "rules": [
+     "Если основной занят или на перезарядке, идёт запасной.",
+     "Если оба недоступны, якоря держатся сами или отдают здание."
+    ]
+   },
+   "castle": {
+    "title": "План по Замку",
+    "items": [
+     "WR1 идёт к Замку в 10:00 и атакует. Вызов не нужен.",
+     "WR2 идёт только по ссылке WR1 на Замок.",
+     "Якоря никогда не бросают своё здание ради Замка.",
+     "Если Замок не взят к 13:00, прекратите атаку. WR1 присоединяется к WR2 как свободная реакция.",
+     "Кончились войска? Переходите на сбор."
+    ]
+   },
+   "attendance": {
+    "title": "Мало людей, мало войск и сбор",
+    "lead": "Мало игроков или мало войск? Сначала отказывайтесь от менее важных задач. Каждый игрок должен быть при деле.",
+    "partnerTitle": "Не пришёл партнёр",
+    "partner": [
+     "Держите основное здание один. Пропустите дополнительные задачи. Раньше зовите помощь.",
+     "Пара на палатках с одним игроком держит только палатку ближе к нашему спавну.",
+     "Лишний игрок присоединяется к ближайшей активной паре."
+    ],
+    "roleTitle": "Мало игроков: кто куда переходит",
+    "order": [
+     "18–19 игроков: откажитесь от дальней пары палаток. BA1, если спавн на Западе; BA2, если спавн на Востоке.",
+     "16–17 игроков: откажитесь от обеих пар палаток. BA1 переходит в BR1; BA2 переходит в BR2.",
+     "15 или меньше игроков: откажитесь от BR1 и BR2. Медведи переходят в WR2 или собирают.",
+     "11 или меньше игроков: откажитесь от WR1. WR1 переходит в WR2; Замок не атакуем.",
+     "9 или меньше игроков: откажитесь от WA2. WA2 переходит в WR2 или собирает.",
+     "7 или меньше игроков: оставьте только мастерскую ближе к нашему спавну. Вторая мастерская переходит в WR2.",
+     "5 или меньше игроков: остаются только WA1 (Портал) и WR2. Остальные собирают."
+    ],
+    "countsTitle": "Активные роли по числу игроков",
+    "counts": [
+     {
+      "label": "20",
+      "text": "Все 10 ролей."
+     },
+     {
+      "label": "18–19",
+      "text": "Все роли, кроме дальней пары палаток."
+     },
+     {
+      "label": "16–17",
+      "text": "WA1–WA4, WR1, WR2, BR1, BR2."
+     },
+     {
+      "label": "12–15",
+      "text": "WA1–WA4, WR1, WR2."
+     },
+     {
+      "label": "10–11",
+      "text": "WA1–WA4, WR2."
+     },
+     {
+      "label": "8–9",
+      "text": "WA1, WA3, WA4, WR2."
+     },
+     {
+      "label": "6–7",
+      "text": "WA1, WR2, ближайшая мастерская."
+     },
+     {
+      "label": "5 или меньше",
+      "text": "WA1 (Портал), WR2."
+     }
+    ],
+    "modes": [
+     {
+      "cls": "ready",
+      "name": "Боеспособны",
+      "text": "Обычные задачи. Возвращайтесь к ним, когда восстановите войска."
+     },
+     {
+      "cls": "depleted",
+      "name": "Войска на исходе",
+      "text": "Избегайте больших боёв. Берите свободные здания. Собирайте. Подбирайте аптечки."
+     },
+     {
+      "cls": "exhausted",
+      "name": "Войск нет",
+      "text": "Собирайте в ближайшем лагере."
+     }
+    ],
+    "gatheringTitle": "Сбор ресурсов",
+    "gathering": [
+     "Медведи собирают в 2 лагерях с 13:00, когда их здания в безопасности.",
+     "Волки собирают только свободными отрядами.",
+     "Лагеря находятся рядом с Военными реликвиями и Проклятым алтарём.",
+     "Подбирайте аптечки, если это не отрывает вас от задачи."
+    ]
+   },
+   "sources": {
+    "title": "Источники и примечание",
+    "footnote": "* Ставки очков, время перезарядки и ссылки на здания в чате взяты из гайдов сообщества. Проверьте их в игре. Бонусы зданий подтверждены.",
+    "sourceItems": [
+     {
+      "text": "Разметка поля перерисована по карте Elixir Race из Last Asylum Wiki",
+      "href": "https://wiki-last-asylum.com/en/wiki/elixir-race"
+     },
+     {
+      "text": "Last Asylum Wiki — Elixir Scramble FAQ",
+      "href": "https://lastasylum.gg/en/guides/faq/elixir-scramble"
+     },
+     {
+      "text": "Last Asylum Wiki — гайд по Elixir Scramble",
+      "href": "https://last-asylum-wiki.com/events/elixir-scramble/"
+     },
+     {
+      "text": "Madmoo — справка по Elixir Scramble",
+      "href": "https://madmoo.gg/plague/reference/events/elixir-scramble"
+     },
+     {
+      "text": "A Jack of — гайд по Elixir Scramble",
+      "href": "https://lastasylumplague.ajackof.com/events/elixir-scramble-guide/"
+     }
+    ],
+    "credit": "Сделано для RIOT по итогам разбора стратегии альянса."
+   }
+  },
+  "response": {
+   "labels": {
+    "portal": "Портал миграции",
+    "observatory": "Обсерватория",
+    "workshopW": "Западная алхимическая мастерская",
+    "workshopE": "Восточная алхимическая мастерская",
+    "tentsTop": "Верхние лечебные палатки",
+    "tentsBot": "Нижние лечебные палатки",
+    "castle": "Эликсирный замок",
+    "relics": "Военные реликвии",
+    "altar": "Проклятый алтарь"
+   },
+   "notes": {
+    "if available": "если свободен",
+    "if War Relics is safe": "если Военные реликвии в безопасности",
+    "if Cursed Altar is safe": "если Проклятый алтарь в безопасности",
+    "attack": "атаковать",
+    "hold": "удерживать",
+    "on link": "по ссылке"
+   }
+  }
+ },
+ "de": {
+  "langLabel": "Sprache",
+  "roleLabel": "Rolle",
+  "langName": "Deutsch",
+  "brandSub": "Rollenguide — Last Asylum: Plague",
+  "chooseRole": "Rolle wählen…",
+  "teamNames": {
+   "wolves": "Wölfe",
+   "bears": "Bären"
+  },
+  "typeNames": {
+   "anchor": "Anker",
+   "reaction": "Reaktion"
+  },
+  "conceptsTitle": "So spielt RIOT",
+  "principlesTitle": "Leitsätze",
+  "principles": [
+   "Gebäudelink für Hilfe",
+   "Umziehen zum Kämpfen, nicht zum Patrouillieren",
+   "Für Punkte kämpfen, nicht für Kills"
+  ],
+  "labels": {
+   "wolves": "Wölfe",
+   "bears": "Bären",
+   "twoPlayers": "2 Spieler",
+   "yourObjectives": "Deine Ziele",
+   "yourBattle": "Dein Einsatzplan",
+   "ifYouLink": "Wenn du Hilfe brauchst",
+   "yourCalls": "Worauf du reagierst",
+   "yourMap": "Deine Karte",
+   "opens": "öffnet",
+   "phaseTimes": [
+    "00:00–10:00",
+    "10:00–13:00",
+    "13:00–30:00"
+   ],
+   "whenOpening": "00:00–10:00",
+   "whenMid": "ab 10:00",
+   "primary": "Haupt",
+   "backup": "Ersatz",
+   "jobPrimary": "Haupt",
+   "jobBackup": "Ersatz",
+   "mapNote": "Zahlen: 1 = Ziel zu Beginn · 2 = Ziel ab 10:00. Andere Gebäude sind abgeblendet. Kräuterlager erscheinen um 13:00.",
+   "mapSource": "Karte nach der Elixir-Race-Karte aus dem Last Asylum Wiki nachgezeichnet.",
+   "keyHerb": "Kräuterlager",
+   "keyWolves": "Ziel der Wölfe",
+   "keyBears": "Ziel der Bären",
+   "spawnWest": "West",
+   "spawnEast": "Ost",
+   "dash": "—",
+   "modesTitle": "Wenn die Truppen knapp werden",
+   "ptsPerSec": "Pkt./s",
+   "pointsPerSecond": "Punkte pro Sekunde",
+   "response": {
+    "portal": "Migrationsportal",
+    "observatory": "Observatorium",
+    "workshopW": "Westliche Alchemiewerkstatt",
+    "workshopE": "Östliche Alchemiewerkstatt",
+    "tentsTop": "Obere Heilzelte",
+    "tentsBot": "Untere Heilzelte",
+    "castle": "Elixirburg",
+    "relics": "Kriegsrelikte",
+    "altar": "Fluchaltar"
+   }
+  },
+  "attendance": {
+   "title": "Wenn weniger Spieler kommen",
+   "note": "Gilt für die Gesamtzahl der Spieler auf dem Feld. Fehlt dein Partner, hältst du allein und rufst früher um Hilfe.",
+   "ranges": {
+    "all": "Beliebige Spielerzahl",
+    "n20": "20 Spieler",
+    "r18_19": "18–19 Spieler",
+    "r16_17": "16–17 Spieler",
+    "p16": "16 oder mehr Spieler",
+    "p12": "12 oder mehr Spieler",
+    "p10": "10 oder mehr Spieler",
+    "p8": "8 oder mehr Spieler",
+    "r6_7": "6–7 Spieler",
+    "d15": "15 oder weniger Spieler",
+    "d11": "11 oder weniger Spieler",
+    "d9": "9 oder weniger Spieler",
+    "d5": "5 oder weniger Spieler"
+   },
+   "stay": "Bleib bei {role}.",
+   "switch": "Wechsle zu {to}.",
+   "spawnWest": "Wenn wir im Westen spawnen: {action}",
+   "spawnEast": "Wenn wir im Osten spawnen: {action}",
+   "notes": {
+    "noCastle": "Kein Angriff auf die Burg.",
+    "roamOrGather": "Frei reagieren oder sammeln."
+   }
+  },
+  "concepts": {
+   "pairs": {
+    "icon": "pair",
+    "title": "Paare",
+    "text": "Jede Rolle besteht aus 2 Spielern. Bleibt zusammen. Jedes Paar ist ein Anker- oder ein Reaktionspaar.",
+    "chips": []
+   },
+   "anchors": {
+    "icon": "anchor",
+    "title": "Anker (A)",
+    "text": "Ein Paar, das ein Gebäude hält. Bleibt in der Nähe. Postet den Gebäudelink bei Hilfe.",
+    "chips": []
+   },
+   "reaction": {
+    "icon": "bolt",
+    "title": "Reaktion (R)",
+    "text": "Ein Paar, das zu verlinkten Kämpfen zieht. Bleibt danach dort.",
+    "chips": []
+   },
+   "wolves": {
+    "icon": "wolf",
+    "title": "Wölfe",
+    "text": "Starke Kämpfer. Nehmen die Schlüsselziele.",
+    "chips": [
+     "WA1–WA4 Anker",
+     "WR1–WR2 Reaktion"
+    ]
+   },
+   "bears": {
+    "icon": "bear",
+    "title": "Bären",
+    "text": "Halten Zelte und Buffs. Sammeln Kräuter.",
+    "chips": [
+     "BA1–BA2 Anker",
+     "BR1–BR2 Reaktion"
+    ]
+   },
+   "connector": "Jedes Paar übernimmt ein Ziel. Die Ziele sind in zwei Teams aufgeteilt: Wölfe und Bären."
+  },
+  "welcome": {
+   "eyebrow": "Elixir Scramble · RIOT",
+   "title": "Kenne deinen Auftrag, bevor das Tor öffnet.",
+   "body": "Wähle oben deine Rolle, um Ziele, Einsatzplan und Karte zu sehen."
+  },
+  "buildings": {
+   "castle": {
+    "name": "Elixirburg",
+    "short": "Elixirburg",
+    "map": "Burg",
+    "buff": "Höchste direkte Punktausbeute"
+   },
+   "workshopW": {
+    "name": "Westliche Alchemiewerkstatt",
+    "short": "Westwerkstatt",
+    "map": "Westwerkstatt",
+    "buff": "Hohe laufende Punkte"
+   },
+   "workshopE": {
+    "name": "Östliche Alchemiewerkstatt",
+    "short": "Ostwerkstatt",
+    "map": "Ostwerkstatt",
+    "buff": "Hohe laufende Punkte"
+   },
+   "tentTopA": {
+    "name": "Heilzelt",
+    "short": "Oberes Heilzelt",
+    "map": "Oberes Zelt",
+    "buff": "Heilt verwundete Truppen"
+   },
+   "tentTopB": {
+    "name": "Heilzelt",
+    "short": "Oberes Heilzelt",
+    "map": "Oberes Zelt",
+    "buff": "Heilt verwundete Truppen"
+   },
+   "tentBotA": {
+    "name": "Heilzelt",
+    "short": "Unteres Heilzelt",
+    "map": "Unteres Zelt",
+    "buff": "Heilt verwundete Truppen"
+   },
+   "tentBotB": {
+    "name": "Heilzelt",
+    "short": "Unteres Heilzelt",
+    "map": "Unteres Zelt",
+    "buff": "Heilt verwundete Truppen"
+   },
+   "observatory": {
+    "name": "Observatorium",
+    "short": "Observatorium",
+    "map": "Observatorium",
+    "buff": "+10% Punkte für die Allianz"
+   },
+   "relics": {
+    "name": "Kriegsrelikte",
+    "short": "Kriegsrelikte",
+    "map": "Kriegsrelikte",
+    "buff": "+15% Angriff, Verteidigung und Leben der Allianz-Helden"
+   },
+   "altar": {
+    "name": "Fluchaltar",
+    "short": "Fluchaltar",
+    "map": "Fluchaltar",
+    "buff": "−15% Angriff, Verteidigung und Leben feindlicher Helden"
+   },
+   "portal": {
+    "name": "Migrationsportal",
+    "short": "Migrationsportal",
+    "map": "Portal",
+    "buff": "−50% Abklingzeit für Umsiedlung"
+   }
+  },
+  "roles": {
+   "WA1": {
+    "title": "Migrationsportal",
+    "summary": "Halte das Portal. Es halbiert die Abklingzeit für Umsiedlungen.",
+    "objectives": [
+     {
+      "b": "portal",
+      "n": 1,
+      "note": "Ab 00:00 halten. Bleib nah am Portal."
+     }
+    ],
+    "phases": [
+     [
+      "Erobere das Portal um 00:00 und halte es.",
+      "Zieh zum Portal und bleib dort in der Nähe."
+     ],
+     [
+      "Weiter halten.",
+      "Verlass das Portal nicht für Kämpfe oder Sammeln."
+     ],
+     [
+      "Halten, solange es sicher ist.",
+      "Mit freien Trupps sammeln. Medkits aufsammeln."
+     ]
+    ],
+    "mapNote": "1 = dein Ziel."
+   },
+   "WA2": {
+    "title": "Observatorium",
+    "summary": "Halte das Observatorium für den +10%-Punktebonus.",
+    "objectives": [
+     {
+      "b": "observatory",
+      "n": 1,
+      "note": "Ab 00:00 halten. Bleib nah am Observatorium."
+     }
+    ],
+    "phases": [
+     [
+      "Erobere das Observatorium um 00:00 und halte es.",
+      "Zieh zum Observatorium und bleib dort in der Nähe."
+     ],
+     [
+      "Weiter halten.",
+      "Verlass es nicht für Kämpfe oder Sammeln."
+     ],
+     [
+      "Halten, solange es sicher ist.",
+      "Mit freien Trupps sammeln. Medkits aufsammeln."
+     ]
+    ],
+    "mapNote": "1 = dein Ziel."
+   },
+   "WA3": {
+    "title": "Westliche Alchemiewerkstatt",
+    "summary": "Halte die Westwerkstatt. Sie bringt 30 Punkte pro Sekunde.",
+    "objectives": [
+     {
+      "b": "workshopW",
+      "n": 1,
+      "note": "Ab 00:00 halten. Bleib nah an der Werkstatt."
+     }
+    ],
+    "phases": [
+     [
+      "Erobere die Westwerkstatt um 00:00 und halte sie.",
+      "Zieh zur Werkstatt und bleib dort in der Nähe."
+     ],
+     [
+      "Weiter halten.",
+      "Verlass sie nicht für Kämpfe oder Sammeln."
+     ],
+     [
+      "Halten, solange es sicher ist.",
+      "Mit freien Trupps sammeln. Medkits aufsammeln."
+     ]
+    ],
+    "mapNote": "1 = dein Ziel."
+   },
+   "WA4": {
+    "title": "Östliche Alchemiewerkstatt",
+    "summary": "Halte die Ostwerkstatt. Sie bringt 30 Punkte pro Sekunde.",
+    "objectives": [
+     {
+      "b": "workshopE",
+      "n": 1,
+      "note": "Ab 00:00 halten. Bleib nah an der Werkstatt."
+     }
+    ],
+    "phases": [
+     [
+      "Erobere die Ostwerkstatt um 00:00 und halte sie.",
+      "Zieh zur Werkstatt und bleib dort in der Nähe."
+     ],
+     [
+      "Weiter halten.",
+      "Verlass sie nicht für Kämpfe oder Sammeln."
+     ],
+     [
+      "Halten, solange es sicher ist.",
+      "Mit freien Trupps sammeln. Medkits aufsammeln."
+     ]
+    ],
+    "mapNote": "1 = dein Ziel."
+   },
+   "WR1": {
+    "title": "Reaktion → Elixirburg",
+    "summary": "Warte am Spawn auf einen Ruf zum Observatorium oder zur Westwerkstatt. Greif dann um 10:00 die Burg an.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "wolves",
+      "title": "Observatorium + Westwerkstatt",
+      "meta": "Erstreaktion · 00:00–10:00",
+      "note": "Am Spawn warten. Bei Link losgehen. Für den Kampf bleiben."
+     },
+     {
+      "b": "castle",
+      "n": 2,
+      "note": "Um 10:00 dorthin ziehen. Link posten, wenn du WR2 brauchst."
+     }
+    ],
+    "phases": [
+     [
+      "Bleib um 00:00 am Spawn in der sicheren Zone. Warte auf den ersten Link.",
+      "Wenn Observatorium oder Westwerkstatt verlinkt sind, siedle direkt dorthin um und kämpft zusammen.",
+      "Nach dem Kampf bis zum nächsten Ruf bleiben. Ab 09:00 nicht mehr umsiedeln."
+     ],
+     [
+      "Zieh um 10:00 zur Burg und greif an.",
+      "Poste den Link zur Burg, wenn du WR2 brauchst."
+     ],
+     [
+      "Halte die Burg, wenn wir sie nehmen.",
+      "Wenn die Burg bis 13:00 nicht genommen ist, hör auf anzugreifen und schließ dich WR2 an. Truppen leer? Sammeln."
+     ]
+    ],
+    "mapNote": "1 = Rufe zu Beginn. 2 = Burg um 10:00."
+   },
+   "WR2": {
+    "title": "Mobile Reaktion",
+    "summary": "Warte am Spawn auf einen Ruf zum Portal oder zur Ostwerkstatt. Ab 10:00 beantwortest du jeden Ruf.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "wolves",
+      "title": "Migrationsportal + Ostwerkstatt",
+      "meta": "Erstreaktion · 00:00–10:00",
+      "note": "Am Spawn warten. Bei Link losgehen. Für den Kampf bleiben."
+     },
+     {
+      "n": 2,
+      "kind": "wolves",
+      "title": "Alle Ankergebäude",
+      "meta": "ab 10:00",
+      "note": "Jeden Link beantworten. Burg nur helfen, wenn WR1 sie verlinkt."
+     }
+    ],
+    "phases": [
+     [
+      "Bleib um 00:00 am Spawn in der sicheren Zone. Warte auf den ersten Link.",
+      "Wenn Portal oder Ostwerkstatt verlinkt sind, siedle direkt dorthin um und kämpft zusammen.",
+      "Nach dem Kampf bleiben. Nicht patrouillieren oder jagen."
+     ],
+     [
+      "Beantworte Links von allen Ankern und beiden Zeltpaaren.",
+      "Reihenfolge: Portal, Werkstätten, Observatorium, Burg, Relikte, Altar, Zelte."
+     ],
+     [
+      "Weiter Rufe beantworten.",
+      "Wenn WR1 nach 13:00 die Burg verlässt, zieht ihr als zwei Paare umher. Zwischen Rufen sammeln."
+     ]
+    ],
+    "mapNote": "1 = Rufe zu Beginn. 2 = Ersatz für die Burg. Ab 10:00 jeden Link und beide Zeltpaare beantworten."
+   },
+   "BA1": {
+    "title": "Obere Heilzelte",
+    "summary": "Halte die zwei Oberen Heilzelte. Ein Spieler pro Zelt.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Obere Heilzelte ×2",
+      "meta": "Öffnet 00:00",
+      "buff": "Heilt verwundete Truppen",
+      "note": "Ein Spieler pro Zelt. Unterstützt euch gegenseitig."
+     }
+    ],
+    "phases": [
+     [
+      "Jeder Spieler nimmt ein Zelt und hält es.",
+      "Unterstütze deinen Partner, wenn er sein Zelt verlinkt."
+     ],
+     [
+      "Beide Zelte weiter halten."
+     ],
+     [
+      "Halten, solange es sicher ist. Sammle im Lager bei den Kriegsrelikten."
+     ]
+    ],
+    "mapNote": "1 = deine Ziele: die zwei Oberen Heilzelte."
+   },
+   "BA2": {
+    "title": "Untere Heilzelte",
+    "summary": "Halte die zwei Unteren Heilzelte. Ein Spieler pro Zelt.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Untere Heilzelte ×2",
+      "meta": "Öffnet 00:00",
+      "buff": "Heilt verwundete Truppen",
+      "note": "Ein Spieler pro Zelt. Unterstützt euch gegenseitig."
+     }
+    ],
+    "phases": [
+     [
+      "Jeder Spieler nimmt ein Zelt und hält es.",
+      "Unterstütze deinen Partner, wenn er sein Zelt verlinkt."
+     ],
+     [
+      "Beide Zelte weiter halten."
+     ],
+     [
+      "Halten, solange es sicher ist. Sammle im Lager beim Fluchaltar."
+     ]
+    ],
+    "mapNote": "1 = deine Ziele: die zwei Unteren Heilzelte."
+   },
+   "BR1": {
+    "title": "Reaktion → Kriegsrelikte",
+    "summary": "Warte am Spawn auf einen Ruf zu den Oberen Heilzelten. Nimm dann um 10:00 die Kriegsrelikte.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Obere Heilzelte",
+      "meta": "Erstreaktion · 00:00–10:00",
+      "note": "Am Spawn warten. Bei Link losgehen. Für den Kampf bleiben."
+     },
+     {
+      "b": "relics",
+      "n": 2,
+      "note": "Ab 10:00 nehmen und halten. BA1 nur helfen, wenn die Relikte sicher sind."
+     }
+    ],
+    "phases": [
+     [
+      "Bleib um 00:00 am Spawn in der sicheren Zone. Warte auf den ersten Link.",
+      "Wenn ein Oberes Heilzelt verlinkt wird, siedle direkt dorthin um und kämpft zusammen.",
+      "Nach dem Kampf bis zum nächsten Ruf bleiben."
+     ],
+     [
+      "Nimm die Kriegsrelikte um 10:00 und halte sie.",
+      "Hilf BA1 nur, wenn die Relikte sicher sind."
+     ],
+     [
+      "Relikte halten, solange es sicher ist. Sammle im Lager daneben."
+     ]
+    ],
+    "mapNote": "1 = Rufe zu Beginn. 2 = Kriegsrelikte um 10:00."
+   },
+   "BR2": {
+    "title": "Reaktion → Fluchaltar",
+    "summary": "Warte am Spawn auf einen Ruf zu den Unteren Heilzelten. Nimm dann um 10:00 den Fluchaltar.",
+    "objectives": [
+     {
+      "n": 1,
+      "kind": "bears",
+      "title": "Untere Heilzelte",
+      "meta": "Erstreaktion · 00:00–10:00",
+      "note": "Am Spawn warten. Bei Link losgehen. Für den Kampf bleiben."
+     },
+     {
+      "b": "altar",
+      "n": 2,
+      "note": "Ab 10:00 nehmen und halten. BA2 nur helfen, wenn der Altar sicher ist."
+     }
+    ],
+    "phases": [
+     [
+      "Bleib um 00:00 am Spawn in der sicheren Zone. Warte auf den ersten Link.",
+      "Wenn ein Unteres Heilzelt verlinkt wird, siedle direkt dorthin um und kämpft zusammen.",
+      "Nach dem Kampf bis zum nächsten Ruf bleiben."
+     ],
+     [
+      "Nimm den Fluchaltar um 10:00 und halte ihn.",
+      "Hilf BA2 nur, wenn der Altar sicher ist."
+     ],
+     [
+      "Altar halten, solange es sicher ist. Sammle im Lager daneben."
+     ]
+    ],
+    "mapNote": "1 = Rufe zu Beginn. 2 = Fluchaltar um 10:00."
+   }
+  },
+  "overview": {
+   "heading": "Strategieübersicht",
+   "intro": "Gemeinsame Regeln und der komplette Teamplan.",
+   "glance": {
+    "title": "Der Kampf auf einen Blick",
+    "lead": "30 Minuten Kampf. 5 Minuten Vorbereitung. 20 Spieler starten, dazu bis zu 10 Ersatzspieler. Ersatzspieler kommen nur zum Einsatz, wenn einer der 20 Hauptspieler nicht kann. Meiste Punkte gewinnt.",
+    "timeline": [
+     {
+      "time": "−5:00",
+      "title": "Vorbereiten",
+      "text": "Rollen prüfen. Bereit zum Umziehen machen.",
+      "color": "var(--ink-3)"
+     },
+     {
+      "time": "00:00",
+      "title": "Öffnung",
+      "text": "2 Werkstätten, 4 Zelte, Observatorium, Portal.",
+      "color": "var(--wolves)"
+     },
+     {
+      "time": "10:00",
+      "title": "Mitte öffnet",
+      "text": "Burg, Kriegsrelikte, Fluchaltar.",
+      "color": "var(--ink-2)"
+     },
+     {
+      "time": "13:00",
+      "title": "Lager öffnen",
+      "text": "2 Kräuterlager. Für Punkte sammeln.",
+      "color": "var(--gather)"
+     },
+     {
+      "time": "30:00",
+      "title": "Ende",
+      "text": "Höchster Punktestand gewinnt.",
+      "color": "var(--ink-2)"
+     }
+    ],
+    "scoringTitle": "So gibt es Punkte",
+    "scoring": [
+     {
+      "name": "Erobern",
+      "text": "Nimm ein Gebäude für Punkte."
+     },
+     {
+      "name": "Halten",
+      "text": "Jede Sekunde Punkte sammeln."
+     },
+     {
+      "name": "Medkits",
+      "text": "Sammle Durchbruchpunkte, wenn ein Gebäude zerstört wird."
+     },
+     {
+      "name": "Kräuter",
+      "text": "Ab 13:00 Lagerpunkte sammeln."
+     }
+    ],
+    "principle": "Jeder Spieler weiß, was zu tun ist, auch ohne Chat."
+   },
+   "buildings": {
+    "title": "Gebäude & Buffs",
+    "lead": "Punkte pro Sekunde, solange wir ein Gebäude halten.",
+    "legend": {
+     "wolves": "Ziel der Wölfe",
+     "bears": "Ziel der Bären"
+    },
+    "combined": "Alle 4 Zelte: 72 Pkt./s. Beide Werkstätten: 60 Pkt./s.",
+    "note": "* Werte stammen aus Community-Guides. Im Spiel prüfen. Buffs sind bestätigt."
+   },
+   "assignments": {
+    "title": "Rollen, Karte & Reaktion",
+    "lead": "Wölfe nehmen die wichtigen Punkte. Bären halten den Rest, nehmen Buffs und sammeln.",
+    "mapCaption": "Alle Rollen auf der Karte. West und Ost markieren die beiden Spawnpunkte. Kräuterlager erscheinen um 13:00.",
+    "rosterTitle": "Rollen",
+    "responseTitle": "Reaktionsmatrix",
+    "responseHead": [
+     "Ziel",
+     "Anker",
+     "00:00–10:00",
+     "ab 10:00"
+    ],
+    "responseHint": "Jede Zelle zeigt: Haupt · Ersatz."
+   },
+   "relocation": {
+    "title": "Umsiedlung & Abklingzeit",
+    "lead": "Umsiedlung ist kostenlos, hat aber eine Abklingzeit. Sie beträgt etwa 2 Minuten. Mit dem Portal halbiert sie sich auf 1 Minute.",
+    "barLabels": {
+     "none": "Ohne Portal",
+     "portal": "Portal gehalten"
+    },
+    "barNote": "Gemeldete Abklingzeiten.",
+    "baseNote": "Deine Basis ist deine Position auf dem Feld. Du verschiebst sie bei der Umsiedlung. Die sichere Zone ist nur der Spawnpunkt, zu dem du zurückkehrst, wenn deine Basis auf null gebrannt wurde.",
+    "items": [
+     "Bei einer Umsiedlung werden marschierende Truppen zurückgerufen.",
+     "Wenn deine Basis auf null gebrannt wird, gehst du zurück in die sichere Zone. Warte auf die Abklingzeit oder marschiere von der sicheren Zone zu nahen Gebäuden.",
+     "Anker: Siedle zu deinem Gebäude um und bleib dort in der Nähe.",
+     "Reaktion: Warte um 00:00 am Spawn in der sicheren Zone. Wenn ein Gebäude verlinkt wird, siedle direkt dorthin um. Bleib danach dort. Nicht patrouillieren oder jagen.",
+     "Spare Abklingzeiten für große Kämpfe und die Burg um 10:00. WR1 und WR2 siedeln ab 09:00 nicht mehr um."
+    ]
+   },
+   "help": {
+    "title": "Hilfesignal & Prioritäten",
+    "lead": "Ein Signal im Chat: das Gebäude verlinken.",
+    "flow": [
+     "Gebäude verlinken",
+     "Zugeordnetes Paar zieht hin",
+     "Mehr nötig? Nochmal verlinken"
+    ],
+    "priorityTitle": "Rufreihenfolge, wenn ein Paar nicht alles schafft",
+    "priority": [
+     "Migrationsportal",
+     "Werkstätten",
+     "Observatorium",
+     "Burg",
+     "Relikte / Altar",
+     "Heilzelte",
+     "Freie Gebäude"
+    ],
+    "rules": [
+     "Wenn das Hauptpaar beschäftigt oder auf Abklingzeit ist, geht das Ersatzpaar.",
+     "Sind beide nicht da, halten Anker selbst oder geben das Gebäude auf."
+    ]
+   },
+   "castle": {
+    "title": "Burg-Plan",
+    "items": [
+     "WR1 zieht um 10:00 zur Burg und greift an. Kein Ruf nötig.",
+     "WR2 kommt nur dazu, wenn WR1 die Burg verlinkt.",
+     "Anker verlassen ihr Gebäude nie für die Burg.",
+     "Wenn die Burg bis 13:00 nicht genommen ist, Angriff stoppen. WR1 zieht dann mit WR2 umher.",
+     "Truppen leer? Auf Sammeln umstellen."
+    ]
+   },
+   "attendance": {
+    "title": "Weniger Leute, wenig Truppen & Sammeln",
+    "lead": "Weniger Spieler oder weniger Truppen? Erst unwichtige Aufgaben streichen. Jeder Spieler bleibt beschäftigt.",
+    "partnerTitle": "Ein Partner fehlt",
+    "partner": [
+     "Halte dein Hauptgebäude allein. Lass Zusatzaufgaben weg. Ruf früher um Hilfe.",
+     "Ein Zeltpaar mit einem Spieler hält nur das Zelt näher an unserem Spawn.",
+     "Ein überzähliger Spieler schließt sich dem nächsten aktiven Paar an."
+    ],
+    "roleTitle": "Wenig Spieler: wer wechselt wohin",
+    "order": [
+     "18–19 Spieler: das weiter entfernte Zeltpaar streichen. BA1 bei Spawn West, BA2 bei Spawn Ost.",
+     "16–17 Spieler: beide Zeltpaare streichen. BA1 wechselt zu BR1; BA2 wechselt zu BR2.",
+     "15 oder weniger Spieler: BR1 und BR2 streichen. Bären wechseln zu WR2 oder sammeln.",
+     "11 oder weniger Spieler: WR1 streichen. WR1 wechselt zu WR2; kein Angriff auf die Burg.",
+     "9 oder weniger Spieler: WA2 streichen. WA2 wechselt zu WR2 oder sammelt.",
+     "7 oder weniger Spieler: nur die Werkstatt näher an unserem Spawn behalten. Die andere Werkstatt wechselt zu WR2.",
+     "5 oder weniger Spieler: nur WA1 (Portal) und WR2 behalten. Alle anderen sammeln."
+    ],
+    "countsTitle": "Aktive Rollen nach Spielerzahl",
+    "counts": [
+     {
+      "label": "20",
+      "text": "Alle 10 Rollen."
+     },
+     {
+      "label": "18–19",
+      "text": "Alle Rollen außer dem entfernten Zeltpaar."
+     },
+     {
+      "label": "16–17",
+      "text": "WA1–WA4, WR1, WR2, BR1, BR2."
+     },
+     {
+      "label": "12–15",
+      "text": "WA1–WA4, WR1, WR2."
+     },
+     {
+      "label": "10–11",
+      "text": "WA1–WA4, WR2."
+     },
+     {
+      "label": "8–9",
+      "text": "WA1, WA3, WA4, WR2."
+     },
+     {
+      "label": "6–7",
+      "text": "WA1, WR2, nächste Werkstatt."
+     },
+     {
+      "label": "5 oder weniger",
+      "text": "WA1 (Portal), WR2."
+     }
+    ],
+    "modes": [
+     {
+      "cls": "ready",
+      "name": "Kampfbereit",
+      "text": "Normale Aufgaben. Weitermachen, wenn sich die Truppen erholt haben."
+     },
+     {
+      "cls": "depleted",
+      "name": "Truppen geschwächt",
+      "text": "Große Kämpfe meiden. Freie Gebäude nehmen. Sammeln. Medkits aufsammeln."
+     },
+     {
+      "cls": "exhausted",
+      "name": "Truppen erschöpft",
+      "text": "Im nächsten Lager sammeln."
+     }
+    ],
+    "gatheringTitle": "Sammeln",
+    "gathering": [
+     "Bären sammeln ab 13:00 in den 2 Lagern, wenn ihre Gebäude sicher sind.",
+     "Wölfe sammeln nur mit freien Trupps.",
+     "Die Lager liegen bei den Kriegsrelikten und dem Fluchaltar.",
+     "Medkits aufsammeln, wenn es dich nicht von deiner Aufgabe abzieht."
+    ]
+   },
+   "sources": {
+    "title": "Quellen & Hinweis",
+    "footnote": "* Punktwerte, Abklingzeit und Gebäudelinks im Chat stammen aus Community-Guides. Im Spiel prüfen. Gebäude-Buffs sind bestätigt.",
+    "sourceItems": [
+     {
+      "text": "Schlachtfeld nach der Elixir-Race-Karte aus dem Last Asylum Wiki nachgezeichnet",
+      "href": "https://wiki-last-asylum.com/en/wiki/elixir-race"
+     },
+     {
+      "text": "Last Asylum Wiki — Elixir-Scramble-FAQ",
+      "href": "https://lastasylum.gg/en/guides/faq/elixir-scramble"
+     },
+     {
+      "text": "Last Asylum Wiki — Elixir-Scramble-Guide",
+      "href": "https://last-asylum-wiki.com/events/elixir-scramble/"
+     },
+     {
+      "text": "Madmoo — Elixir-Scramble-Referenz",
+      "href": "https://madmoo.gg/plague/reference/events/elixir-scramble"
+     },
+     {
+      "text": "A Jack of — Elixir-Scramble-Guide",
+      "href": "https://lastasylumplague.ajackof.com/events/elixir-scramble-guide/"
+     }
+    ],
+    "credit": "Erstellt für RIOT aus der Strategiebesprechung der Allianz."
+   }
+  },
+  "response": {
+   "labels": {
+    "portal": "Migrationsportal",
+    "observatory": "Observatorium",
+    "workshopW": "Westliche Alchemiewerkstatt",
+    "workshopE": "Östliche Alchemiewerkstatt",
+    "tentsTop": "Obere Heilzelte",
+    "tentsBot": "Untere Heilzelte",
+    "castle": "Elixirburg",
+    "relics": "Kriegsrelikte",
+    "altar": "Fluchaltar"
+   },
+   "notes": {
+    "if available": "wenn verfügbar",
+    "if War Relics is safe": "wenn die Kriegsrelikte sicher sind",
+    "if Cursed Altar is safe": "wenn der Fluchaltar sicher ist",
+    "attack": "angreifen",
+    "hold": "halten",
+    "on link": "bei Link"
+   }
+  }
+ }
 };
 
 /* ---------------- helpers ---------------- */
@@ -704,6 +2719,13 @@ function splitCode(s){
   var i = s.indexOf(" ");
   if (i === -1) return { code:s, note:"" };
   return { code:s.slice(0, i), note:s.slice(i + 1) };
+}
+function respLabel(row, L){
+  return (L.response && L.response.labels && L.response.labels[row.key]) || row.label;
+}
+function respNote(note, L){
+  if (!note) return "";
+  return (L.response && L.response.notes && L.response.notes[note]) || note;
 }
 
 /* ---------------- DOM ---------------- */
@@ -816,8 +2838,8 @@ function renderMap(roleCode, mode, L){
     g.append(sv("text", { x:String(tx), y:"272", "text-anchor":"middle", "font-size":"15", "font-weight":"600", fill:"var(--ink-2)", transform:"rotate(" + rot + " " + tx + " 272)" }, label));
     svg.append(g);
   }
-  spawn("West", true);
-  spawn("East", false);
+  spawn(L.labels.spawnWest, true);
+  spawn(L.labels.spawnEast, false);
   [{ x:470, y:155 }, { x:285, y:478 }].forEach(function(c){
     var g = sv("g", {});
     g.append(sv("circle", { cx:String(c.x), cy:String(c.y), r:"18", fill:"var(--gather-tint)", stroke:"var(--gather)", "stroke-width":"1.5", "stroke-dasharray":"4 3" }));
@@ -850,7 +2872,8 @@ function renderMap(roleCode, mode, L){
     ic.setAttribute("y", String(n.y-15));
     ic.style.color = color;
     g.append(ic);
-    g.append(sv("text", { x:String(n.x-46), y:String(n.y-1), "text-anchor":"start", "font-size":"16", "font-weight":"700", fill:"var(--ink)" }, btext.map));
+    var nameFs = btext.map.length > 14 ? "15" : "16";
+    g.append(sv("text", { x:String(n.x-46), y:String(n.y-1), "text-anchor":"start", "font-size":nameFs, "font-weight":"700", fill:"var(--ink)" }, btext.map));
     g.append(sv("text", { x:String(n.x-46), y:String(n.y+15), "text-anchor":"start", "font-size":"15", "font-weight":"600", fill:"var(--ink-2)" }, n.role));
     if (isHl){
       g.append(sv("circle", { cx:String(n.x+76), cy:String(n.y-30), r:"12", fill:color, stroke:"var(--bg)", "stroke-width":"2.5" }));
@@ -942,14 +2965,14 @@ function renderRespValue(primary, backup, L){
   if (primary){
     var p = splitCode(primary);
     wrap.append(el("b", { class:"rc", text:p.code }));
-    if (p.note) wrap.append(document.createTextNode(" " + p.note));
+    if (p.note) wrap.append(document.createTextNode(" " + respNote(p.note, L)));
     wrap.append(document.createTextNode(" " + L.labels.primary));
   }
   if (backup){
     var b = splitCode(backup);
     wrap.append(document.createTextNode(" · " + L.labels.backup + " "));
     wrap.append(el("b", { class:"rc", text:b.code }));
-    if (b.note) wrap.append(document.createTextNode(" " + b.note));
+    if (b.note) wrap.append(document.createTextNode(" " + respNote(b.note, L)));
   }
   return wrap;
 }
@@ -986,12 +3009,12 @@ function renderReactionCalls(roleCode, L){
       if (startsRole(val.primary, roleCode)){
         var p = splitCode(val.primary);
         var g = groups.filter(function(x){ return x.when === when && x.job === "primary"; })[0];
-        g.items.push(row.label + (p.note ? " · " + p.note : ""));
+        g.items.push(respLabel(row, L) + (p.note ? " · " + respNote(p.note, L) : ""));
       }
       if (startsRole(val.backup, roleCode)){
         var b = splitCode(val.backup);
         var g2 = groups.filter(function(x){ return x.when === when && x.job === "backup"; })[0];
-        g2.items.push(row.label + (b.note ? " · " + b.note : ""));
+        g2.items.push(respLabel(row, L) + (b.note ? " · " + respNote(b.note, L) : ""));
       }
     });
   });
@@ -1010,6 +3033,43 @@ function renderReactionCalls(roleCode, L){
   });
   wrap.append(calls);
   return wrap;
+}
+
+function fmt(template, vars){
+  return String(template).replace(/\{(\w+)\}/g, function(_, k){ return vars[k] != null ? vars[k] : ""; });
+}
+function roleLabel(code, L){
+  return code + " (" + L.roles[code].title + ")";
+}
+function renderLowAttendance(roleCode, L){
+  var rules = LOW_ATTENDANCE[roleCode];
+  if (!rules || !L.attendance) return null;
+  var A = L.attendance;
+  var block = el("div", { class:"role-block" });
+  block.append(el("h3", { text:A.title }));
+  block.append(el("p", { class:"att-note", text:A.note }));
+  var rows = el("div", { class:"att-rows" });
+  rules.forEach(function(rule){
+    var row = el("div", { class:"att-row" });
+    row.append(el("span", { class:"att-range", text:A.ranges[rule.range] }));
+    var text;
+    if (rule.action === "stay"){
+      text = fmt(A.stay, { role: roleLabel(roleCode, L) });
+    } else if (rule.action === "switch"){
+      text = fmt(A.switch, { to: roleLabel(rule.to, L) });
+      if (rule.note && A.notes[rule.note]) text += " " + A.notes[rule.note];
+    } else if (rule.action === "spawn"){
+      var west = rule.west === "stay" ? fmt(A.stay, { role: roleLabel(roleCode, L) }) : fmt(A.switch, { to: roleLabel(rule.to, L) });
+      var east = rule.east === "stay" ? fmt(A.stay, { role: roleLabel(roleCode, L) }) : fmt(A.switch, { to: roleLabel(rule.to, L) });
+      west = west.charAt(0).toLowerCase() + west.slice(1);
+      east = east.charAt(0).toLowerCase() + east.slice(1);
+      text = fmt(A.spawnWest, { action: west }) + " " + fmt(A.spawnEast, { action: east });
+    }
+    row.append(el("span", { class:"att-action", text:text }));
+    rows.append(row);
+  });
+  block.append(rows);
+  return block;
 }
 
 function renderRole(roleCode, lang){
@@ -1078,6 +3138,10 @@ function renderRole(roleCode, lang){
   var respBlock = type === "anchor" ? renderAnchorHelp(roleCode, L) : renderReactionCalls(roleCode, L);
   if (respBlock) wrap.append(respBlock);
 
+  // low attendance
+  var attBlock = renderLowAttendance(roleCode, L);
+  if (attBlock) wrap.append(attBlock);
+
   // map
   var mBlock = el("div", { class:"role-block" });
   mBlock.append(el("h3", { text:L.labels.yourMap }));
@@ -1115,13 +3179,13 @@ function responseCell(val, L){
   var b = splitCode(val.backup);
   var line1 = el("span");
   line1.append(el("b", { class:"rc", text:p.code }));
-  if (p.note) line1.append(document.createTextNode(" " + p.note));
+  if (p.note) line1.append(document.createTextNode(" " + respNote(p.note, L)));
   td.append(line1);
   if (val.backup){
     var line2 = el("span", { class:"subline" });
     line2.append(document.createTextNode(L.labels.backup + " "));
     line2.append(el("b", { class:"rc", text:b.code }));
-    if (b.note) line2.append(document.createTextNode(" " + b.note));
+    if (b.note) line2.append(document.createTextNode(" " + respNote(b.note, L)));
     td.append(line2);
   }
   return td;
@@ -1177,7 +3241,7 @@ function renderOverview(lang){
     var info = BUILDINGS[row.b];
     var btext = L.buildings[row.b];
     var kind = info.kind;
-    var item = el("div", { class:"bar-row", role:"listitem", title:btext.name + " — " + info.points + " points per second" });
+    var item = el("div", { class:"bar-row", role:"listitem", title:btext.name + " — " + info.points + " " + L.labels.pointsPerSecond });
     var infoBox = el("div", { class:"bar-info" });
     infoBox.append(el("div", { class:"bar-name", text:btext.name + row.count }));
     infoBox.append(el("div", { class:"bar-sub", text:info.opens + " · " + btext.buff }));
@@ -1238,7 +3302,7 @@ function renderOverview(lang){
   var tb = el("tbody");
   RESPONSE.forEach(function(row){
     var tr = el("tr");
-    tr.append(el("td", { class:"obj", text:row.label }));
+    tr.append(el("td", { class:"obj", text:respLabel(row, L) }));
     tr.append(el("td", { text:row.anchor }));
     tr.append(responseCell(row.opening, L));
     tr.append(responseCell(row.mid, L));
@@ -1387,8 +3451,8 @@ function init(){
     var L = I18N[lang];
     document.querySelectorAll("[data-i18n]").forEach(function(node){
       var key = node.getAttribute("data-i18n");
-      if (key === "langLabel") node.textContent = L.langLabel;
-      if (key === "roleLabel") node.textContent = L.roleLabel;
+      if (L[key] != null) node.textContent = L[key];
+      else if (L.labels && L.labels[key] != null) node.textContent = L.labels[key];
     });
     document.documentElement.lang = lang;
   }
@@ -1432,7 +3496,7 @@ function init(){
 if (typeof document !== "undefined") init();
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { BUILDINGS:BUILDINGS, ROLE_ORDER:ROLE_ORDER, TYPE_OF:TYPE_OF, TEAM_OF:TEAM_OF, RESPONSE:RESPONSE, ROLE_MAP:ROLE_MAP, MAP_NODES:MAP_NODES, I18N:I18N, LEGACY_ROLES:LEGACY_ROLES };
+  module.exports = { BUILDINGS:BUILDINGS, ROLE_ORDER:ROLE_ORDER, TYPE_OF:TYPE_OF, TEAM_OF:TEAM_OF, RESPONSE:RESPONSE, ROLE_MAP:ROLE_MAP, MAP_NODES:MAP_NODES, LOW_ATTENDANCE:LOW_ATTENDANCE, I18N:I18N, LEGACY_ROLES:LEGACY_ROLES };
 }
 </script>
 </body>
