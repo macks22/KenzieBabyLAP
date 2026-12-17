@@ -1,0 +1,156 @@
+server,rank,player,uid,squad,squad_might,soldiers,heroes
+410,1,Nova0ne,463996699034,1,19108713,1970,Arthur T9 lv150 star50; Daskal T9 lv150 star50; Marlena T9 lv150 star50; Red Lady T9 lv150 star50; Harper T9 lv150 star50
+410,1,Nova0ne,463996699034,2,14128523,1869,Shadow T9 lv150 star50 hon22; Bella T9 lv103 star38; Cynthia T9 lv150 star50 hon15; Griffith T9 lv100 star33; Ash T9 lv105 star32
+410,1,Nova0ne,463996699034,3,12910093,1833,Lucius T9 lv100 star41; Hastar T9 lv100 star35; Joker T9 lv140 star26; Grenwald T9 lv100 star30; Annie T9 lv150 star31
+410,1,Nova0ne,463996699034,4,11090574,1533,Kafa T9 lv32 star32; Celia T9 lv100 star44; Kesso T9 lv100 star32; Bestar T9 lv100 star33; Stellar T9 lv100 star32
+410,2,Jneils,463096021402,1,16248152,2052,Arthur T9 lv135 star50 hon38; Daskal T9 lv135 star50 hon8; Marlena T9 lv135 star50 hon18; Harper T9 lv135 star50 hon36; Cynthia T9 lv135 star50 hon8
+410,2,Jneils,463096021402,2,9105095,1793,Shadow T8 lv130 star40; Bella T8 lv101 star32; Joker T8 lv113 star37; Claire T8 lv111 star44; Celia T8 lv113 star38
+410,2,Jneils,463096021402,3,6489192,5,Griffith T9 lv111 star32; Durant T9 lv91 star35; Kesso T9 lv113 star34; Ash T9 lv107 star33; Bestar T9 lv111 star33
+410,2,Jneils,463096021402,4,12551026,1934,Shadow T9 lv135 star40; Lucius T9 lv120 star42; Claire T9 lv120 star48; Celia T9 lv118 star41; Red Lady T9 lv132 star50 hon2
+410,3,Ѧlpha,462620434842,1,16149894,2059,Arthur T9 lv136 star50 hon36; Daskal T9 lv135 star50; Marlena T9 lv140 star50 hon9; Harper T9 lv135 star50 hon18; Cynthia T9 lv135 star50
+410,3,Ѧlpha,462620434842,2,9714929,1661,Lucius T9 lv100 star42; Griffith T9 lv100 star31; Joker T9 lv106 star11; Celia T9 lv100 star45; Bestar T9 lv100 star32
+410,3,Ѧlpha,462620434842,3,8457370,1398,Hastar T9 lv105 star33; Durant T9 lv48 star34; Sivir T9 lv82 star31; Kesso T9 lv80 star31; Grenwald T9 lv80 star31
+410,3,Ѧlpha,462620434842,4,11541289,1873,Shadow T9 lv126 star30; Bella T9 lv100 star40; Claire T9 lv139 star50 hon33; Red Lady T9 lv126 star31; Annie T9 lv121 star30
+410,4,Bratty-Tali,464971792794,1,14128580,2010,Arthur T9 lv135 star50 hon31; Daskal T9 lv135 star50; Marlena T9 lv135 star50; Cynthia T9 lv135 star50; Harper T9 lv135 star50
+410,4,Bratty-Tali,464971792794,2,7812615,1490,Lucius T9 lv68 star41; Bestar T9 lv90 star31; Ash T9 lv105 star35; Annie T9 lv100 star25; Joker T9 lv85 star10
+410,4,Bratty-Tali,464971792794,3,6648742,1192,Durant T9 lv50 star40; Hastar T9 lv55 star33; Grenwald T9 lv83 star32; Sivir T9 lv53 star31; Stellar T9 lv55 star31
+410,4,Bratty-Tali,464971792794,4,9831275,1778,Shadow T9 lv130 star40; Bella T9 lv100 star44; Claire T9 lv117 star46; Red Lady T9 lv104 star35; Celia T9 lv111 star45
+410,5,uncleShark,464243941786,1,13507107,1991,Arthur T9 lv135 star50 hon16; Daskal T9 lv135 star45; Marlena T9 lv135 star50 hon7; Cynthia T9 lv135 star45; Harper T9 lv135 star46
+410,5,uncleShark,464243941786,2,8995052,1607,Shadow T9 lv132 star35; Ulfrid T9 lv100 star25; Joker T9 lv106 star35; Red Lady T9 lv102 star35; Annie T9 lv100 star35
+410,5,uncleShark,464243941786,3,5970118,1096,Bella T9 lv90 star36; Grenwald T9 lv66 star32; Celia T9 lv90 star42; Stellar T9 lv66 star32
+410,5,uncleShark,464243941786,4,6602449,1237,Hastar T9 lv56 star33; Griffith T9 lv80 star30; Kesso T9 lv50 star30; Ash T9 lv95 star31; Bestar T9 lv56 star32
+410,6,OracleMouse,463530353050,1,13243564,2006,Arthur T9 lv135 star50 hon38; Daskal T9 lv135 star49; Marlena T9 lv135 star50 hon13; Harper T9 lv135 star43; Cynthia T9 lv135 star43
+410,6,OracleMouse,463530353050,2,7731791,1547,Bella T9 lv83 star42; Shadow T9 lv125 star40; Annie T9 lv100 star31; Grenwald T9 lv68 star31; Stellar T9 lv83 star35
+410,6,OracleMouse,463530353050,3,7312212,1502,Griffith T6 lv59 star30; Lucius T6 lv66 star42; Claire T6 lv126 star50; Celia T6 lv120 star46; Sivir T6 lv52 star32
+410,6,OracleMouse,463530353050,4,6305017,1310,Kesso T6 lv62 star35; Durant T6 lv50 star37; Ash T6 lv58 star31; Joker T6 lv100 star20; Hastar T6 lv66 star32
+410,7,crac38,464797720986,1,13138750,1954,Arthur T9 lv130 star50 hon21; Daskal T9 lv130 star50; Marlena T9 lv132 star50 hon6; Cynthia T9 lv130 star50; Harper T9 lv130 star50 hon2
+410,7,crac38,464797720986,2,9277968,1724,Shadow T9 lv120 star45; Ulfrid T9 lv100 star25; Annie T9 lv110 star30; Claire T9 lv130 star50 hon2; Celia T9 lv101 star46
+410,7,crac38,464797720986,3,7265581,1537,Bella T9 lv100 star38; Lucius T9 lv100 star42; Red Lady T9 lv100 star25; Joker T9 lv100 star25; Bestar T9 lv63 star35
+410,7,crac38,464797720986,4,5939948,1241,Griffith T9 lv100 star30; Hastar T9 lv81 star32; Kesso T9 lv50 star33; Ash T9 lv44 star31; Grenwald T9 lv53 star30
+410,8,BoloBoy,465313505690,1,12925998,1979,Arthur T9 lv130 star50 hon21; Daskal T9 lv130 star50; Marlena T9 lv130 star50; Harper T9 lv130 star46; Cynthia T9 lv130 star50
+410,8,BoloBoy,465313505690,2,9661436,1805,Shadow T9 lv121 star41; Bella T9 lv121 star45; Annie T9 lv110 star40; Red Lady T9 lv110 star25; Claire T9 lv110 star45
+410,8,BoloBoy,465313505690,3,6985739,1437,Lucius T9 lv90 star42; Kesso T9 lv90 star30; Hastar T9 lv75 star30; Griffith T9 lv67 star30; Ash T9 lv66 star31
+410,8,BoloBoy,465313505690,4,6157108,1195,Sivir T9 lv50 star31; Celia T9 lv83 star41; Bestar T9 lv58 star29; Stellar T9 lv25 star30; Grenwald T9 lv55 star27
+410,9,CatWhoWalksAlone,463242125722,1,12916018,2065,Arthur T9 lv140 star50 hon1; Daskal T9 lv140 star30; Marlena T9 lv140 star50 hon76; Claire T9 lv140 star50 hon9; Harper T9 lv140 star36
+410,9,CatWhoWalksAlone,463242125722,2,10283163,1826,Shadow T9 lv118 star30; Cynthia T9 lv117 star39; Sivir T9 lv124 star34; Red Lady T9 lv130 star30; Celia T9 lv114 star43
+410,9,CatWhoWalksAlone,463242125722,3,8592320,1531,Ulfrid T9 lv91 star29; Lucius T9 lv95 star40; Annie T9 lv106 star28; Joker T9 lv105 star19; Grenwald T9 lv90 star36
+410,9,CatWhoWalksAlone,463242125722,4,7681929,1426,Kesso T9 lv73 star33; Griffith T9 lv81 star30; Ash T9 lv90 star33; Hastar T9 lv75 star34; Bella T9 lv90 star32
+410,10,K4J7,463309291930,1,12411234,1962,Arthur T9 lv130 star50 hon14; Daskal T9 lv130 star41; Marlena T9 lv131 star50 hon2; Harper T9 lv130 star35; Claire T9 lv130 star50 hon20
+410,10,K4J7,463309291930,2,6339508,1352,Bella T9 lv80 star31; Durant T9 lv71 star34; Kesso T9 lv80 star32; Stellar T9 lv70 star28; Joker T9 lv78 star10
+410,10,K4J7,463309291930,3,5652675,1144,Griffith T9 lv61 star25; Hastar T9 lv60 star28; Bestar T9 lv60 star28; William T9 lv70 star30; Grenwald T9 lv51 star21
+410,10,K4J7,463309291930,4,7547998,1521,Shadow T9 lv122 star26; Lucius T9 lv80 star40; Cynthia T9 lv86 star26; Celia T9 lv97 star41; Red Lady T9 lv86 star26
+410,11,ㅤArtㅤ,464059310490,1,12362272,1969,Arthur T9 lv130 star50 hon14; Daskal T9 lv130 star37; Marlena T9 lv130 star50; Claire T9 lv127 star46; Harper T9 lv130 star43
+410,11,ㅤArtㅤ,464059310490,2,9818919,1743,Shadow T9 lv120 star32; Griffith T9 lv110 star32; Cynthia T9 lv120 star40; Bestar T9 lv94 star32; Red Lady T9 lv120 star36
+410,11,ㅤArtㅤ,464059310490,3,8333121,1665,Bella T9 lv108 star42; Hastar T9 lv100 star35; Joker T9 lv110 star31; Annie T9 lv110 star32; Stellar T9 lv91 star33
+410,11,ㅤArtㅤ,464059310490,4,7492554,1549,Lucius T9 lv100 star43; Durant T9 lv74 star31; Celia T9 lv100 star42; Sivir T9 lv85 star32; Kesso T9 lv78 star31
+410,12,SpyMaster,464326541722,1,12212514,1953,Arthur T9 lv130 star50 hon1; Daskal T9 lv130 star40; Marlena T9 lv134 star50 hon4; Claire T9 lv120 star50 hon27; Harper T9 lv130 star35
+410,12,SpyMaster,464326541722,2,6040871,1217,Griffith T9 lv62 star30; Hastar T9 lv65 star28; Ash T9 lv61 star31; Joker T9 lv91 star10; Bestar T9 lv69 star29
+410,12,SpyMaster,464326541722,3,5588559,983,Lucius T9 lv1 star40; Durant T9 lv25 star30; Sivir T9 lv32 star28; Grenwald T9 lv49 star28; Annie T9 lv92 star26
+410,12,SpyMaster,464326541722,4,8198721,1641,Shadow T9 lv115 star26; Bella T9 lv87 star37; Cynthia T9 lv120 star30; Red Lady T9 lv120 star26; Celia T9 lv82 star44
+410,13,Prеаchеr,462965383578,1,11736775,1872,Arthur T8 lv127 star49; Shadow T8 lv127 star40; Red Lady T8 lv127 star45; Marlena T8 lv127 star49; Cynthia T8 lv127 star40
+410,13,Prеаchеr,462965383578,2,6879323,1521,Bella T8 lv88 star30; Griffith T8 lv87 star31; Harper T8 lv85 star32; Ash T8 lv84 star30; Claire T8 lv105 star50 hon1
+410,13,Prеаchеr,462965383578,3,6260177,1361,Lucius T8 lv70 star39; Hastar T8 lv77 star33; Celia T8 lv89 star44; Sivir T8 lv74 star32; Stellar T8 lv77 star31
+410,14,PunchyPuff,463153627546,1,11259460,1920,Daskal T8 lv125 star50; Arthur T8 lv125 star50 hon25; Marlena T8 lv125 star50 hon18; Harper T8 lv125 star50 hon2; Claire T8 lv125 star50 hon20
+410,14,PunchyPuff,463153627546,2,7265452,566,Shadow T0 lv120 star35; Griffith T0 lv100 star30; Cynthia T8 lv125 star30; Ash T8 lv100 star30; Bestar T8 lv100 star28
+410,14,PunchyPuff,463153627546,3,6167260,1429,Ulfrid T8 lv105 star30; Annie T8 lv110 star32; Stellar T8 lv70 star32; Grenwald T8 lv70 star32; Joker T8 lv92 star15
+410,14,PunchyPuff,463153627546,4,5727121,1402,Bella T8 lv88 star36; Lucius T8 lv70 star41; Celia T8 lv85 star40; Sivir T8 lv71 star26; Kesso T8 lv52 star29
+410,15,Gеminus,462584414618,1,10842223,1922,Arthur T8 lv130 star47; Daskal T8 lv130 star26; Marlena T8 lv131 star50; Claire T8 lv110 star50 hon11; Harper T8 lv130 star41
+410,15,Gеminus,462584414618,2,4686008,972,Lucius T8 lv20 star41; Celia T8 lv90 star42; Sivir T8 lv20 star30; Kesso T8 lv20 star29; William T8 lv10 star42
+410,15,Gеminus,462584414618,3,5749320,1272,Robin T8 lv10 star30; Shadow T8 lv95 star26; Ash T8 lv72 star37; Cynthia T8 lv100 star25; Red Lady T8 lv105 star26
+410,15,Gеminus,462584414618,4,5210734,1214,Joker T8 lv80 star17; Bella T8 lv91 star39; Grenwald T8 lv24 star23; Stellar T8 lv60 star34; Annie T8 lv83 star25
+410,16,TwistedDreamer,465466024346,1,10814719,1915,Arthur T8 lv125 star50 hon11; Daskal T8 lv125 star50; Marlena T8 lv125 star50 hon4; Harper T8 lv125 star42; Claire T8 lv125 star45
+410,16,TwistedDreamer,465466024346,2,7991415,1639,Shadow T8 lv125 star40; Bella T8 lv84 star35; Cynthia T8 lv125 star40; Red Lady T8 lv105 star26; Ash T8 lv90 star38
+410,16,TwistedDreamer,465466024346,3,5805898,1232,Lucius T8 lv31 star40; Hastar T8 lv51 star32; Annie T8 lv70 star26; Grenwald T8 lv64 star33; Celia T8 lv100 star41
+410,16,TwistedDreamer,465466024346,4,4961683,1035,Griffith T8 lv37 star28; Durant T8 lv30 star30; Sivir T8 lv45 star29; Joker T8 lv68 star5; Kesso T8 lv30 star30
+410,17,Alagon,463483224474,1,10706208,1919,Arthur T8 lv126 star50 hon15; Daskal T8 lv125 star35; Harper T8 lv125 star37; Marlena T8 lv126 star50 hon4; Claire T8 lv125 star48
+410,17,Alagon,463483224474,2,7434652,1617,Griffith T8 lv83 star30; Shadow T8 lv113 star34; Red Lady T8 lv103 star30; Cynthia T8 lv111 star32; Celia T8 lv102 star43
+410,17,Alagon,463483224474,3,6504777,1471,Bella T8 lv90 star37; Ulfrid T8 lv101 star11; Annie T8 lv107 star30; Grenwald T8 lv74 star30; Sivir T8 lv76 star27
+410,17,Alagon,463483224474,4,5902416,1343,Hastar T8 lv76 star31; Lucius T8 lv88 star41; Ash T8 lv72 star29; Stellar T8 lv81 star31; Bestar T8 lv70 star26
+410,18,ItBurnsWhenIShit,465397465498,1,10650899,1835,Arthur T8 lv120 star50 hon10; Shadow T8 lv120 star35; Cynthia T8 lv120 star36; Harper T8 lv120 star35; Marlena T8 lv120 star42
+410,18,ItBurnsWhenIShit,465397465498,2,7178202,1564,Lucius T8 lv71 star40; Daskal T8 lv118 star26; Bestar T8 lv72 star28; Celia T8 lv104 star43; Claire T8 lv92 star45
+410,18,ItBurnsWhenIShit,465397465498,3,6940149,1516,Bella T8 lv91 star31; Griffith T8 lv90 star28; Joker T8 lv100 star30; Stellar T8 lv68 star27; Annie T8 lv120 star30
+410,18,ItBurnsWhenIShit,465397465498,4,5851212,1314,Ash T8 lv90 star30; Hastar T8 lv71 star31; Grenwald T8 lv65 star32; Sivir T8 lv65 star26; William T8 lv65 star33
+410,19,Agraynel,463450710426,1,10623272,1871,Arthur T8 lv125 star50; Daskal T8 lv125 star45; Marlena T8 lv125 star50 hon22; Harper T8 lv125 star35; Claire T8 lv103 star50 hon6
+410,19,Agraynel,463450710426,2,6436079,1418,Shadow T7 lv99 star25; Griffith T7 lv73 star31; Cynthia T7 lv99 star25; Ash T7 lv62 star30; Red Lady T7 lv96 star25
+410,19,Agraynel,463450710426,3,5957173,1300,Hastar T8 lv69 star34; Grenwald T8 lv54 star30; Joker T8 lv97 star12; Stellar T8 lv67 star32; Annie T8 lv98 star28
+410,19,Agraynel,463450710426,4,6978550,1629,Bella T8 lv100 star43; Lucius T8 lv100 star42; Kesso T8 lv99 star32; Celia T8 lv105 star45; Sivir T8 lv78 star32
+410,20,DEADEMPRESS,465028678042,1,10602381,1892,Arthur T8 lv125 star50 hon26; Daskal T8 lv125 star46; Marlena T8 lv125 star50 hon30; Harper T8 lv125 star37; Cynthia T8 lv125 star36
+410,20,DEADEMPRESS,465028678042,2,8143037,1724,Shadow T8 lv125 star36; Bella T8 lv101 star38; Red Lady T8 lv115 star43; Claire T8 lv109 star45; Celia T8 lv100 star41
+410,20,DEADEMPRESS,465028678042,3,6085604,1382,Griffith T8 lv90 star35; Lucius T8 lv82 star42; Ash T8 lv81 star31; Grenwald T8 lv73 star31; Stellar T8 lv76 star34
+410,20,DEADEMPRESS,465028678042,4,5423958,1241,Hastar T8 lv71 star33; Durant T8 lv57 star33; Kesso T8 lv65 star31; Sivir T8 lv60 star30; Bestar T8 lv57 star25
+409,1,X-WOMAN,459848720793,1,16035790,2148,Arthur T9 lv145 star50 hon113; Daskal T9 lv145 star46; Marlena T9 lv145 star50 hon94; Shadow T9 lv145 star50 hon8; Harper T9 lv145 star50 hon1
+409,1,X-WOMAN,459848720793,2,12140660,1908,Bella T9 lv100 star39; Claire T9 lv145 star48; Annie T9 lv137 star50; Joker T9 lv130 star47; Celia T9 lv110 star45
+409,1,X-WOMAN,459848720793,3,10452216,1111,Lucius T9 lv100 star43; Hastar T9 lv100 star36; Sivir T9 lv96 star34; Cynthia T9 lv141 star42; Kesso T9 lv90 star32
+409,1,X-WOMAN,459848720793,4,8810148,1475,Durant T9 lv70 star40; Griffith T9 lv80 star32; Bestar T9 lv80 star36; Ash T9 lv100 star32; Stellar T9 lv75 star32
+409,2,PrincessaLeya,461568532889,1,15381245,2073,Arthur T9 lv140 star50; Daskal T9 lv140 star50; Marlena T9 lv140 star50; Cynthia T9 lv140 star50; Harper T9 lv140 star50
+409,2,PrincessaLeya,461568532889,2,11733824,1971,Shadow T9 lv136 star50; Bella T9 lv121 star41; Claire T9 lv140 star48; Red Lady T9 lv137 star50; Celia T9 lv121 star46
+409,2,PrincessaLeya,461568532889,3,11396127,1870,Ulfrid T9 lv136 star47; Hastar T9 lv114 star39; Joker T9 lv140 star50; Annie T9 lv135 star50; Stellar T9 lv105 star32
+409,2,PrincessaLeya,461568532889,4,5946906,1460,Durant T8 lv63 star33; Hastar T8 lv90 star31; Claire T8 lv125 star43; Kafa T8 lv76 star35; Stellar T8 lv82 star27
+409,3,godrIc,459559969177,1,14749175,2031,Arthur T9 lv135 star50 hon61; Daskal T9 lv135 star45; Marlena T9 lv135 star50 hon25; Cynthia T9 lv135 star50; Harper T9 lv135 star45
+409,3,godrIc,459559969177,2,10551224,1819,Lucius T9 lv105 star45; Shadow T9 lv130 star35; Red Lady T9 lv120 star32; Joker T9 lv105 star30; Claire T9 lv130 star50 hon14
+409,3,godrIc,459559969177,3,8709628,1540,Ulfrid T9 lv100 star27; Celia T9 lv111 star45; Bestar T9 lv70 star35; Ash T9 lv81 star33; Annie T9 lv105 star32
+409,3,godrIc,459559969177,4,7536291,1333,Bella T9 lv94 star39; Durant T9 lv55 star32; Stellar T9 lv69 star35; Kesso T9 lv65 star32; Sivir T9 lv55 star32
+409,4,〇,460813681049,1,14191199,2012,Arthur T9 lv135 star50 hon34; Daskal T9 lv135 star50; Marlena T9 lv135 star50 hon11; Harper T9 lv135 star46; Cynthia T9 lv135 star50
+409,4,〇,460813681049,2,10611060,1766,Shadow T9 lv112 star50; Hastar T9 lv117 star43; Red Lady T9 lv115 star50; Annie T9 lv117 star40; Joker T9 lv115 star35
+409,4,〇,460813681049,3,6686595,1157,Griffith T9 lv71 star29; Bella T9 lv110 star36; Claire T9 lv110 star48; Bestar T9 lv115 star35; Celia T9 lv87 star40
+409,4,〇,460813681049,4,1694223,120,Kafa T9 lv2 star32
+409,5,KatiekitkatAZ,461992911257,1,13902695,1988,Marlena T9 lv135 star50; Cynthia T9 lv132 star50; Arthur T9 lv135 star50; Daskal T9 lv135 star50; Harper T9 lv135 star50
+409,5,KatiekitkatAZ,461992911257,2,8691147,1550,Bella T9 lv99 star42; Lucius T9 lv87 star42; Stellar T9 lv102 star40; Celia T9 lv87 star40; Sivir T9 lv75 star33
+409,5,KatiekitkatAZ,461992911257,3,7698353,1384,Griffith T9 lv85 star32; Hastar T9 lv90 star34; Ash T9 lv78 star31; Grenwald T9 lv78 star30; Kafa T9 lv66 star41
+409,5,KatiekitkatAZ,461992911257,4,11563605,1813,Ulfrid T9 lv102 star45; Shadow T9 lv120 star43; Red Lady T9 lv117 star45; Annie T9 lv130 star50 hon13; Claire T9 lv135 star50 hon18
+409,6,Kerrıgan,461646832025,1,13817823,2004,Arthur T9 lv135 star50 hon9; Daskal T9 lv135 star45; Cynthia T9 lv135 star40; Harper T9 lv135 star40; Marlena T9 lv135 star50 hon1
+409,6,Kerrıgan,461646832025,2,6306123,1138,Griffith T8 lv55 star25; Sivir T8 lv55 star26; Ash T8 lv36 star25; Bestar T8 lv62 star33; Kesso T8 lv61 star30
+409,6,Kerrıgan,461646832025,3,7435801,1389,Lucius T9 lv80 star40; Hastar T9 lv61 star30; Annie T9 lv101 star25; Grenwald T9 lv91 star31; Joker T9 lv90 star10
+409,6,Kerrıgan,461646832025,4,8378213,1773,Bella T7 lv100 star38; Shadow T7 lv110 star27; Harper T0 lv135 star40; Claire T7 lv125 star50 hon22; Red Lady T7 lv105 star25
+409,7,DamDan2,460875932057,1,13794296,2080,Arthur T9 lv140 star50 hon13; Daskal T9 lv140 star50 hon9; Marlena T9 lv140 star50 hon10; Harper T9 lv140 star50 hon15; Claire T9 lv140 star50 hon23
+409,7,DamDan2,460875932057,2,7635197,1472,Bella T9 lv115 star40; Lucius T9 lv70 star42; Celia T9 lv111 star44; Sivir T9 lv63 star31; Kesso T9 lv38 star28
+409,7,DamDan2,460875932057,3,6808516,1220,Ulfrid T9 lv72 star35; Hastar T9 lv66 star33; Annie T9 lv80 star30; Joker T9 lv74 star30; Stellar T9 lv68 star30
+409,7,DamDan2,460875932057,4,9983796,1768,Shadow T9 lv127 star47; Griffith T9 lv108 star31; Cynthia T9 lv127 star50; Red Lady T9 lv127 star47; Bestar T9 lv100 star31
+409,8,ぺぇさん,460858311065,1,12777796,1973,Arthur T0 lv135 star46; Daskal T0 lv135 star41; Claire T0 lv135 star50; Harper T0 lv135 star50; Marlena T9 lv135 star50
+409,8,ぺぇさん,460858311065,2,9490024,1674,Griffith T9 lv64 star29; Shadow T9 lv135 star45; Cynthia T9 lv135 star50; Ash T9 lv78 star41; Red Lady T9 lv135 star30
+409,8,ぺぇさん,460858311065,3,6574349,1030,Lucius T9 lv1 star41; Bella T9 lv82 star32; Kesso T9 lv1 star30; Celia T9 lv83 star38; Sivir T9 lv1 star31
+409,8,ぺぇさん,460858311065,4,5514050,693,Hastar T9 lv3 star33; Durant T9 lv15 star30; Grenwald T9 lv5 star32; Stellar T9 lv2 star30; Bestar T9 lv55 star30
+409,9,xGODxFREEx,459433951641,1,12773579,1986,Arthur T9 lv135 star50 hon14; Daskal T9 lv135 star40; Marlena T9 lv135 star50 hon9; Cynthia T9 lv135 star36; Harper T9 lv135 star50 hon12
+409,9,xGODxFREEx,459433951641,2,8142824,1646,Shadow T9 lv126 star30; Bella T9 lv89 star35; Annie T9 lv111 star32; Claire T9 lv100 star45; Celia T9 lv91 star41
+409,9,xGODxFREEx,459433951641,3,6104503,1218,Lucius T9 lv55 star41; Hastar T9 lv54 star34; Red Lady T9 lv84 star26; Joker T9 lv84 star5; Grenwald T9 lv50 star31
+409,9,xGODxFREEx,459433951641,4,4938080,880,Griffith T9 lv30 star30; Kesso T9 lv27 star30; Sivir T9 lv28 star30; Bestar T9 lv36 star30; Stellar T9 lv30 star32
+409,10,●●Yura●●,459932369305,1,11501326,1944,Arthur T8 lv130 star50 hon13; Daskal T8 lv130 star40; Marlena T8 lv130 star50 hon8; Harper T8 lv130 star40; Cynthia T8 lv130 star40
+409,10,●●Yura●●,459932369305,2,7582922,1671,Shadow T8 lv115 star35; Bella T8 lv94 star40; Claire T8 lv101 star50 hon10; Celia T8 lv110 star45; Red Lady T8 lv104 star33
+409,10,●●Yura●●,459932369305,3,6109832,1325,Ulfrid T6 lv80 star25; Griffith T6 lv77 star35; Joker T6 lv82 star30; Ash T6 lv84 star30; Annie T6 lv82 star26
+409,11,Raël,460917588377,1,11190420,1965,Arthur T8 lv130 star50 hon21; Daskal T8 lv130 star37; Marlena T8 lv130 star50 hon1; Harper T8 lv130 star40; Claire T8 lv130 star50 hon8
+409,11,Raël,460917588377,2,7178013,1556,Shadow T8 lv120 star30; Bella T8 lv94 star35; Cynthia T8 lv120 star33; Griffith T8 lv76 star31; Celia T8 lv94 star45
+409,11,Raël,460917588377,3,5459408,1173,Hastar T8 lv66 star32; Lucius T8 lv47 star39; Annie T8 lv108 star21; Durant T8 lv45 star32; Sivir T8 lv45 star30
+409,11,Raël,460917588377,4,4147752,1054,Durant T8 lv45 star28; William T8 lv45 star29; Ash T8 lv58 star29; Bestar T8 lv48 star32; Kesso T8 lv46 star16
+409,12,OmenKhb,461046284697,1,10608980,1925,Arthur T8 lv125 star47; Daskal T8 lv125 star50; Marlena T8 lv125 star50; Claire T8 lv125 star50; Harper T8 lv125 star41
+409,12,OmenKhb,461046284697,2,5236962,1307,Bella T8 lv102 star35; Bestar T8 lv56 star27; Ash T8 lv63 star30; Cynthia T8 lv100 star15; Griffith T8 lv55 star29
+409,12,OmenKhb,461046284697,3,5051234,1325,Durant T8 lv60 star33; Lucius T8 lv55 star40; Sivir T8 lv60 star26; Celia T8 lv90 star35; William T8 lv60 star29
+409,12,OmenKhb,461046284697,4,4325659,1051,Kesso T8 lv50 star25; Grenwald T8 lv55 star26; Kafa T8 lv50 star25; Stellar T8 lv61 star27; Annie T8 lv56 star25
+409,13,RangerMichi,461833978265,1,10599877,1935,Arthur T8 lv125 star50; Daskal T8 lv125 star40; Marlena T8 lv130 star35; Claire T8 lv125 star50; Harper T8 lv130 star35
+409,13,RangerMichi,461833978265,2,6819450,1403,Lucius T8 lv90 star41; Ulfrid T8 lv75 star28; Annie T8 lv95 star30; Joker T8 lv97 star26; Stellar T8 lv72 star33
+409,13,RangerMichi,461833978265,3,6050212,1239,Bella T8 lv76 star40; Hastar T8 lv57 star35; Ash T8 lv76 star30; Sivir T8 lv50 star31; Bestar T8 lv58 star31
+409,13,RangerMichi,461833978265,4,8233864,1569,Shadow T8 lv115 star35; Griffith T8 lv51 star25; Cynthia T8 lv120 star35; Red Lady T8 lv116 star35; Celia T8 lv80 star41
+409,14,lord-blödwolf,459661566361,1,10499885,1894,Arthur T8 lv125 star49; Daskal T8 lv121 star30; Claire T8 lv121 star50 hon1; Marlena T8 lv125 star50; Harper T8 lv125 star35
+409,14,lord-blödwolf,459661566361,2,7603975,1707,Shadow T8 lv115 star30; Bella T8 lv100 star35; Red Lady T8 lv111 star26; Cynthia T8 lv112 star30; Annie T8 lv111 star30
+409,14,lord-blödwolf,459661566361,3,6597101,1587,Griffith T8 lv93 star32; Lucius T8 lv101 star41; Grenwald T8 lv90 star31; Ash T8 lv91 star33; Celia T8 lv111 star43
+409,15,YoAsakuraa,460150186393,1,10416970,1960,Arthur T8 lv130 star47; Daskal T8 lv130 star35; Marlena T8 lv130 star50; Harper T8 lv130 star36; Claire T8 lv130 star50 hon6
+409,15,YoAsakuraa,460150186393,2,4558776,957,Hastar T9 lv52 star30; Kafa T9 lv50 star33; Joker T9 lv69 star5; Stellar T9 lv48 star27; Grenwald T9 lv44 star29
+409,15,YoAsakuraa,460150186393,3,4660720,1003,Durant T9 lv15 star30; William T9 lv15 star32; Bestar T9 lv69 star28; Ash T9 lv54 star25; Robin T9 lv61 star27
+409,15,YoAsakuraa,460150186393,4,7096908,1559,Shadow T9 lv120 star30; Bella T9 lv77 star33; Cynthia T9 lv120 star30; Celia T9 lv92 star50; Red Lady T9 lv81 star25
+409,16,●AngryLis●,459460067737,1,10158846,1829,Arthur T8 lv125 star50; Shadow T8 lv125 star45; Marlena T8 lv125 star50; Cynthia T8 lv125 star50; Harper T8 lv125 star46
+409,16,●AngryLis●,459460067737,2,5066759,870,Daskal T8 lv115 star26; Bella T8 lv90 star40; Claire T8 lv115 star45; Kesso T8 lv55 star30; Celia T8 lv90 star41
+409,16,●AngryLis●,459460067737,3,4654421,1245,Griffith T8 lv90 star28; Hastar T8 lv53 star27; Ash T8 lv91 star28; Annie T8 lv80 star30; Joker T8 lv82 star26
+409,16,●AngryLis●,459460067737,4,5219110,1249,Ulfrid T8 lv80 star25; Hastar T8 lv81 star32; Annie T8 lv82 star30; Joker T8 lv84 star26; Grenwald T8 lv80 star31
+409,17,ConfusedPigeon,460270993817,1,10083678,1830,Arthur T8 lv120 star50 hon25; Daskal T8 lv120 star32; Marlena T8 lv120 star50; Claire T8 lv120 star50 hon28; Harper T8 lv120 star34
+409,17,ConfusedPigeon,460270993817,2,6853902,1582,Shadow T8 lv105 star30; Griffith T8 lv104 star32; Red Lady T8 lv105 star30; Cynthia T8 lv105 star35; Ash T8 lv102 star30
+409,17,ConfusedPigeon,460270993817,3,6021461,1476,Ulfrid T8 lv87 star23; Bella T0 lv105 star36; Annie T8 lv86 star25; Joker T8 lv86 star5; Celia T0 lv98 star41
+409,18,B4TM4N781,460965167513,1,10082462,1908,Arthur T8 lv129 star47; Daskal T8 lv125 star35; Marlena T8 lv130 star50 hon1; Harper T8 lv125 star32; Red Lady T8 lv130 star40
+409,18,B4TM4N781,460965167513,2,7023387,1638,Shadow T8 lv108 star26; Bella T8 lv87 star33; Cynthia T8 lv115 star36; Claire T8 lv109 star50 hon11; Celia T8 lv100 star42
+409,18,B4TM4N781,460965167513,3,5835502,1393,Ulfrid T8 lv100 star32; Lucius T8 lv55 star40; Joker T8 lv101 star30; Annie T8 lv100 star25; Sivir T8 lv60 star27
+409,19,Killazilla,460481003929,1,10074762,1885,Arthur T8 lv125 star43; Daskal T8 lv125 star30; Marlena T8 lv125 star46; Harper T8 lv125 star31; Red Lady T8 lv125 star41
+409,19,Killazilla,460481003929,2,6698773,1449,Shadow T8 lv95 star30; Bella T8 lv73 star31; Cynthia T8 lv100 star35; Celia T8 lv70 star36; Claire T8 lv84 star45
+409,19,Killazilla,460481003929,3,4863809,1012,Hastar T8 lv71 star28; Stellar T8 lv53 star26; Sivir T8 lv18 star17; Bestar T8 lv45 star24; Joker T8 lv80 star6
+409,19,Killazilla,460481003929,4,5031146,1056,Kesso T8 lv48 star19; Lucius T8 lv50 star39; Griffith T8 lv71 star29; Grenwald T8 lv44 star27; Ash T8 lv41 star30
+409,20,AlexNoo,459373543833,1,10003453,1894,Arthur T8 lv124 star47; Daskal T8 lv123 star32; Marlena T8 lv124 star40; Claire T8 lv123 star50 hon18; Harper T8 lv123 star38
+409,20,AlexNoo,459373543833,2,6563146,1564,Ulfrid T8 lv92 star26; Hastar T8 lv92 star34; Annie T8 lv106 star30; Joker T8 lv92 star20; Stellar T8 lv85 star30
+409,20,AlexNoo,459373543833,3,6348822,1529,Bella T8 lv101 star35; Lucius T8 lv68 star40; Celia T8 lv105 star43; Bestar T8 lv80 star26; Grenwald T8 lv85 star30
+409,20,AlexNoo,459373543833,4,7328194,1703,Shadow T8 lv110 star32; Griffith T8 lv100 star30; Red Lady T8 lv111 star31; Cynthia T8 lv116 star30; Ash T8 lv92 star32

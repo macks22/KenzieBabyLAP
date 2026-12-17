@@ -1,0 +1,15 @@
+# secrets
+.api_key
+
+# raw API dumps — large, regenerable with scripts 02/04/07/08/10
+data/raw/
+
+# python
+__pycache__/
+*.pyc
+
+# local render previews and artifact fragments (published pages live at the repo root)
+data/out/preview-*.html
+data/out/kingdom-war-briefing.html
+data/out/recruits.html
+data/out/*-standalone.html
