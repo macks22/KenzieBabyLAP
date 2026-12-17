@@ -374,8 +374,8 @@ var ROLE_MAP = {
   WA2:{ highlights:[{ b:"observatory", n:1 }] },
   WA3:{ highlights:[{ b:"workshopW", n:1 }] },
   WA4:{ highlights:[{ b:"workshopE", n:1 }] },
-  WR1:{ highlights:[{ b:"observatory", n:1 },{ b:"workshopW", n:1 },{ b:"castle", n:2 }] },
-  WR2:{ highlights:[{ b:"portal", n:1 },{ b:"workshopE", n:1 },{ b:"castle", n:2 }] },
+  WR1:{ highlights:[{ b:"portal", n:1 },{ b:"workshopE", n:1 },{ b:"castle", n:2 }] },
+  WR2:{ highlights:[{ b:"observatory", n:1 },{ b:"workshopW", n:1 },{ b:"castle", n:2 }] },
   BA1:{ highlights:[{ b:"tentTopA", n:1 },{ b:"tentTopB", n:1 }] },
   BA2:{ highlights:[{ b:"tentBotA", n:1 },{ b:"tentBotB", n:1 }] },
   BR1:{ highlights:[{ b:"tentTopA", n:1 },{ b:"tentTopB", n:1 },{ b:"relics", n:2 }] },
@@ -384,13 +384,13 @@ var ROLE_MAP = {
 
 var RESPONSE = [
   { key:"portal", label:"Migration Portal", anchor:"WA1",
-    opening:{ primary:"WR2", backup:"WR1" }, mid:{ primary:"WR2", backup:"WR1 if available" } },
+    opening:{ primary:"WR1", backup:"WR2" }, mid:{ primary:"WR2", backup:"WR1 if available" } },
   { key:"observatory", label:"Observatory", anchor:"WA2",
-    opening:{ primary:"WR1", backup:"WR2" }, mid:{ primary:"WR2", backup:"WR1 if available" } },
-  { key:"workshopW", label:"West Alchemy Workshop", anchor:"WA3",
-    opening:{ primary:"WR1", backup:"WR2" }, mid:{ primary:"WR2", backup:"WR1 if available" } },
-  { key:"workshopE", label:"East Alchemy Workshop", anchor:"WA4",
     opening:{ primary:"WR2", backup:"WR1" }, mid:{ primary:"WR2", backup:"WR1 if available" } },
+  { key:"workshopW", label:"West Alchemy Workshop", anchor:"WA3",
+    opening:{ primary:"WR2", backup:"WR1" }, mid:{ primary:"WR2", backup:"WR1 if available" } },
+  { key:"workshopE", label:"East Alchemy Workshop", anchor:"WA4",
+    opening:{ primary:"WR1", backup:"WR2" }, mid:{ primary:"WR2", backup:"WR1 if available" } },
   { key:"tentsTop", label:"Top Healing Tents", anchor:"BA1",
     opening:{ primary:"BR1", backup:"BR2" }, mid:{ primary:"WR2", backup:"BR1 if War Relics is safe" } },
   { key:"tentsBot", label:"Bottom Healing Tents", anchor:"BA2",
@@ -738,12 +738,12 @@ var I18N = {
    },
    "WR1": {
     "title": "Responder → Castle",
-    "summary": "Watch the Observatory and West Workshop. Relocate when they are linked or need help. Then attack the Castle at 10:00.",
+    "summary": "Watch the Migration Portal and East Workshop. Relocate when they are linked or need help. Then attack the Castle at 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
-      "title": "Observatory + West Workshop",
+      "title": "Migration Portal + East Workshop",
       "meta": "Opening response · 00:00–10:00",
       "note": "Watch the buildings. Move on a link or when needed. Stay for the fight."
      },
@@ -755,7 +755,7 @@ var I18N = {
     ],
     "phases": [
      [
-      "At 00:00, stay in the safe zone spawn and watch the Observatory and West Workshop.",
+      "At 00:00, stay in the safe zone spawn and watch the Migration Portal and East Workshop.",
       "Relocate straight to a building when it is linked or when you see it needs help. Fight together.",
       "Stay after the fight until the next call. No relocations from 09:00."
      ],
@@ -772,12 +772,12 @@ var I18N = {
    },
    "WR2": {
     "title": "Roaming responder",
-    "summary": "Watch the Portal and East Workshop. Relocate when they are linked or need help. From 10:00, answer every call.",
+    "summary": "Watch the Observatory and West Workshop. Relocate when they are linked or need help. From 10:00, answer every call.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
-      "title": "Migration Portal + East Workshop",
+      "title": "Observatory + West Workshop",
       "meta": "Opening response · 00:00–10:00",
       "note": "Watch the buildings. Move on a link or when needed. Stay for the fight."
      },
@@ -791,7 +791,7 @@ var I18N = {
     ],
     "phases": [
      [
-      "At 00:00, stay in the safe zone spawn and watch the Portal and East Workshop.",
+      "At 00:00, stay in the safe zone spawn and watch the Observatory and West Workshop.",
       "Relocate straight to a building when it is linked or when you see it needs help. Fight together.",
       "Stay after the fight. Never patrol or chase."
      ],
@@ -1506,12 +1506,12 @@ var I18N = {
    },
    "WR1": {
     "title": "Реагирующие → Эликсирный замок",
-    "summary": "Следите за Обсерваторией и Западной мастерской. Переселяйтесь, когда появится ссылка или нужна помощь. Затем атакуйте Замок в 10:00.",
+    "summary": "Следите за Порталом миграции и Восточной мастерской. Переселяйтесь, когда появится ссылка или нужна помощь. Затем атакуйте Замок в 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
-      "title": "Обсерватория + Западная мастерская",
+      "title": "Портал миграции + Восточная мастерская",
       "meta": "Ответ на вызов · 00:00–10:00",
       "note": "Следите за зданиями. Идите по ссылке или когда нужна помощь. Оставайтесь на бой."
      },
@@ -1523,7 +1523,7 @@ var I18N = {
     ],
     "phases": [
      [
-      "В 00:00 оставайтесь на спавне в безопасной зоне и следите за Обсерваторией и Западной мастерской.",
+      "В 00:00 оставайтесь на спавне в безопасной зоне и следите за Порталом миграции и Восточной мастерской.",
       "Переселяйтесь прямо к зданию по ссылке или когда увидите, что нужна помощь. Сражайтесь вместе.",
       "Оставайтесь после боя до следующего вызова. С 09:00 не переселяйтесь."
      ],
@@ -1540,12 +1540,12 @@ var I18N = {
    },
    "WR2": {
     "title": "Мобильные реагирующие",
-    "summary": "Следите за Порталом и Восточной мастерской. Переселяйтесь, когда появится ссылка или нужна помощь. С 10:00 отвечайте на все вызовы.",
+    "summary": "Следите за Обсерваторией и Западной мастерской. Переселяйтесь, когда появится ссылка или нужна помощь. С 10:00 отвечайте на все вызовы.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
-      "title": "Портал миграции + Восточная мастерская",
+      "title": "Обсерватория + Западная мастерская",
       "meta": "Ответ на вызов · 00:00–10:00",
       "note": "Следите за зданиями. Идите по ссылке или когда нужна помощь. Оставайтесь на бой."
      },
@@ -1559,7 +1559,7 @@ var I18N = {
     ],
     "phases": [
      [
-      "В 00:00 оставайтесь на спавне в безопасной зоне и следите за Порталом и Восточной мастерской.",
+      "В 00:00 оставайтесь на спавне в безопасной зоне и следите за Обсерваторией и Западной мастерской.",
       "Переселяйтесь прямо к зданию по ссылке или когда увидите, что нужна помощь. Сражайтесь вместе.",
       "Оставайтесь после боя. Не патрулируйте и не гоняйтесь за врагом."
      ],
@@ -2274,12 +2274,12 @@ var I18N = {
    },
    "WR1": {
     "title": "Responder → Elixirburg",
-    "summary": "Behaltet Observatorium und Westwerkstatt im Blick. Zieht um, wenn sie verlinkt werden oder Hilfe brauchen. Greift dann um 10:00 die Burg an.",
+    "summary": "Behaltet das Migrationsportal und die Ostwerkstatt im Blick. Zieht um, wenn sie verlinkt werden oder Hilfe brauchen. Greift dann um 10:00 die Burg an.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
-      "title": "Observatorium + Westwerkstatt",
+      "title": "Migrationsportal + Ostwerkstatt",
       "meta": "Responder zu Beginn · 00:00–10:00",
       "note": "Behaltet die Gebäude im Blick. Zieht bei einem Link oder bei Bedarf um. Bleibt für den Kampf."
      },
@@ -2291,7 +2291,7 @@ var I18N = {
     ],
     "phases": [
      [
-      "Bleib um 00:00 am Spawn in der sicheren Zone und behalte Observatorium und Westwerkstatt im Blick.",
+      "Bleib um 00:00 am Spawn in der sicheren Zone und behalte das Migrationsportal und die Ostwerkstatt im Blick.",
       "Zieh direkt zu einem Gebäude um, wenn es verlinkt wird oder du siehst, dass es Hilfe braucht. Kämpft zusammen.",
       "Nach dem Kampf bis zum nächsten Ruf bleiben. Ab 09:00 nicht mehr umsiedeln."
      ],
@@ -2308,12 +2308,12 @@ var I18N = {
    },
    "WR2": {
     "title": "Mobile Responder",
-    "summary": "Behaltet Portal und Ostwerkstatt im Blick. Zieht um, wenn sie verlinkt werden oder Hilfe brauchen. Ab 10:00 beantwortet WR2 jeden Ruf.",
+    "summary": "Behaltet Observatorium und Westwerkstatt im Blick. Zieht um, wenn sie verlinkt werden oder Hilfe brauchen. Ab 10:00 beantwortet WR2 jeden Ruf.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
-      "title": "Migrationsportal + Ostwerkstatt",
+      "title": "Observatorium + Westwerkstatt",
       "meta": "Responder zu Beginn · 00:00–10:00",
       "note": "Behaltet die Gebäude im Blick. Zieht bei einem Link oder bei Bedarf um. Bleibt für den Kampf."
      },
@@ -2327,7 +2327,7 @@ var I18N = {
     ],
     "phases": [
      [
-      "Bleib um 00:00 am Spawn in der sicheren Zone und behalte Portal und Ostwerkstatt im Blick.",
+      "Bleib um 00:00 am Spawn in der sicheren Zone und behalte Observatorium und Westwerkstatt im Blick.",
       "Zieh direkt zu einem Gebäude um, wenn es verlinkt wird oder du siehst, dass es Hilfe braucht. Kämpft zusammen.",
       "Nach dem Kampf bleiben. Nicht patrouillieren oder jagen."
      ],
@@ -3042,12 +3042,12 @@ var I18N = {
    },
    "WR1": {
     "title": "المستجيبون إلى القلعة",
-    "summary": "راقب المرصد والورشة الغربية. انتقل عندما يُرسل رابطهما أو عند الحاجة للمساعدة. ثم اهجم على القلعة عند 10:00.",
+    "summary": "راقب بوابة الترحيل والورشة الشرقية. انتقل عندما يُرسل رابطهما أو عند الحاجة للمساعدة. ثم اهجم على القلعة عند 10:00.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
-      "title": "المرصد + الورشة الغربية",
+      "title": "بوابة الترحيل + الورشة الشرقية",
       "meta": "المستجيبون في البداية · ⁦00:00–10:00⁩",
       "note": "راقب المباني. تحرّك عند الرابط أو عند الحاجة. ابقَ للقتال."
      },
@@ -3059,7 +3059,7 @@ var I18N = {
     ],
     "phases": [
      [
-      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة وراقب المرصد والورشة الغربية.",
+      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة وراقب بوابة الترحيل والورشة الشرقية.",
       "انتقل مباشرة إلى المبنى عند وصول رابطه أو عندما ترى أنه يحتاج مساعدة. قاتلوا معًا.",
       "ابقَ بعد القتال حتى النداء التالي. لا انتقالات من 09:00."
      ],
@@ -3076,12 +3076,12 @@ var I18N = {
    },
    "WR2": {
     "title": "المستجيبون المتجولون",
-    "summary": "راقب البوابة والورشة الشرقية. انتقل عندما يُرسل رابطهما أو عند الحاجة للمساعدة. من 10:00 استجب لكل النداءات.",
+    "summary": "راقب المرصد والورشة الغربية. انتقل عندما يُرسل رابطهما أو عند الحاجة للمساعدة. من 10:00 استجب لكل النداءات.",
     "objectives": [
      {
       "n": 1,
       "kind": "wolves",
-      "title": "بوابة الترحيل + الورشة الشرقية",
+      "title": "المرصد + الورشة الغربية",
       "meta": "المستجيبون في البداية · ⁦00:00–10:00⁩",
       "note": "راقب المباني. تحرّك عند الرابط أو عند الحاجة. ابقَ للقتال."
      },
@@ -3095,7 +3095,7 @@ var I18N = {
     ],
     "phases": [
      [
-      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة وراقب البوابة والورشة الشرقية.",
+      "عند 00:00 ابقَ في نقطة الظهور داخل المنطقة الآمنة وراقب المرصد والورشة الغربية.",
       "انتقل مباشرة إلى المبنى عند وصول رابطه أو عندما ترى أنه يحتاج مساعدة. قاتلوا معًا.",
       "ابقَ بعد القتال. لا تتجول ولا تطارد."
      ],
