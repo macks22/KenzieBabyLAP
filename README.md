@@ -9,6 +9,7 @@ them.
 |---|---|
 | `index.html`, `kvk-409-261212.html` | the war briefing page (same page at two URLs) |
 | `recruits.html` | the recruit-targets page |
+| `elixir-scramble.html` | Elixir Scramble role guide (Language + Role selectors; inline I18N dictionary ready for translations) |
 | `scripts/` | generators 01–11 + `store.py` (shared observation store) + `06_publish_pages.sh` |
 | `data/candidates_*.csv` | leaderboard snapshots (top 100 per kingdom by total hero might) |
 | `data/history/observations.jsonl` | append-only observation store — grows past the API's rolling 40-entry history on every fetch |
@@ -18,7 +19,8 @@ Not committed (see `.gitignore`): `.api_key` (the tracker API key), `data/raw/`
 (raw API dumps, regenerable), local render previews.
 
 Live site: https://macks22.github.io/KenzieBabyLAP/kvk-409-261212.html
-(recruits: https://macks22.github.io/KenzieBabyLAP/recruits.html)
+(recruits: https://macks22.github.io/KenzieBabyLAP/recruits.html ·
+Elixir Scramble role guide: https://macks22.github.io/KenzieBabyLAP/elixir-scramble.html)
 
 ## Data sources
 
